@@ -1,0 +1,99 @@
+:root {
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+  --light: #fffff1;
+  --dark: #444;
+  --light-gray: #f8f9fa;
+  --dark-gray: #666;
+  --accent: #171717;
+  --card-background: white;
+  --card-border: #cccc;
+  --success-background: #1a533c;
+  --success-border: #2a7e5c;
+  --error-background: #5c1a1a;
+  --error-border: #8b2e2e;
+  --info-background: #1a3c5c;
+  --info-border: #2e5c8b;
+
+  --shadow-1: 0 0 12px 5px rgba(0, 0, 0, .7);
+  --shadow-2: 0 4px 10px rgba(0, 0, 0, .3);
+
+  --font-size-0: 14px;
+  --font-size-1: 16px;
+  --font-size-2: 18px;
+  --font-size-3: 21px;
+
+}
+
+body {
+  font-family: var(--font-inter);
+  padding-top: 5rem;
+  line-height: 1.6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ========== CLASES GLOBALES REUTILIZABLES ========== */
+h3,
+h4,
+h5 {
+  font-size: var(--font-size-2);
+  padding: .5rem 0;
+}
+
+button {
+  font-family: var(--font-inter);
+  font-size: var(--font-size-1);
+  display: flex;
+  flex: 1;
+  padding: 1rem;
+  min-width: 5rem;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.card {
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid var(--card-border);
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: #171717;
+  color: #fffff1;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid #ccc;
+  color: #171717;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0;
+  }
+}

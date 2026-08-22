@@ -1,0 +1,16 @@
+useTransition averiguar que es en BrowserRouter
+comentarios con !
+eliminar componente con el effecto appear
+css en cascada
+el store de navbar es resumible
+en navbar hay js resumible y el texto podria estar directo a la url con switch
+navstore eliminable
+apifetch en services hace dos request
+servicesSelector cambiar el retorno por loading a Skeleton
+Selector.tsx div con clase vacía podria ser eliminado
+if error linea 44 availableStaffSelector cualquier error podria presentar un modal y un mismo componente error
+bookingStore canProceedToStaff, canProceedToForm métodos que si no se usan podrían eliminarse
+availableStaffSelector.tsx isLoading y error podrian reemplazarse por Skeleton y modal
+date-selector y service-selector button con los mismos estilos, podria proveer desde index
+ver el log de eventos del backend durante el flujo completo de una reserva
+limpiar los valores posteriores del elemento que cambie, si cambia el elemento b limpiar de b en adelante a-b-c-d -> a-b
