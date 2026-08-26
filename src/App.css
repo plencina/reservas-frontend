@@ -3,10 +3,10 @@
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 8;
     height: 4rem;
     border-bottom: 1px solid var(--card-border);
     backdrop-filter: blur(5px);
+    z-index: 2 !important;
 }
 
 .navbar div {
@@ -38,12 +38,6 @@
 }
 
 /* Cliente: Selector de servicio */
-
-.selector {
-    flex-direction: column;
-    width: 50%;
-    gap: 2rem;
-}
 
 .service-selector {
     flex-direction: column;
@@ -81,6 +75,7 @@
 
 .client-form {
     width: 100%;
+    margin-bottom: 10rem;
 }
 
 .client-form input {
@@ -92,12 +87,86 @@
 
 .client-form button {
     margin-top: 2rem;
-    margin-bottom: 6rem;
     width: 100%;
 }
 
+.reservations button {
+    width: 100%;
+}
+
+.sidebar {
+    width: 30%;
+    height: 100%;
+    position: fixed;
+    top: 4rem;
+    right: -30%;
+    z-index: 9;
+    padding: 1rem;
+    border-left: 1px solid var(--card-border);
+    transition: all .5s ease;
+    background: white;
+}
+
+.sidebar button {
+    width: 100%;
+    margin-bottom: .2rem;
+}
+
+.sidebar svg {
+    color: black;
+    height: 2rem;
+    width: 4rem;
+    position: fixed;
+    top: 1rem;
+    right: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.sidebar svg:active {
+    color: gray;
+}
+
+.open {
+    right: 0;
+}
+
+.dashboard {
+    background-color: orange;
+}
+
+.appointments {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: .5rem;
+    justify-items: stretch;
+    align-items: stretch;
+}
+
+.appointment {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.appointment p {
+    margin: 0;
+    padding: 0;
+}
+
+.appointment button {
+    padding: .2rem 0;
+    width: 100%;
+    margin-bottom: .2rem;
+}
+
 @media (max-width: 768px) {
-    .selector {
-        width: 95%;
+    .sidebar {
+        width: 80%;
+        right: -80%;
+    }
+
+    .open {
+        right: 0;
     }
 }

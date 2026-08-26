@@ -14,3 +14,7 @@ availableStaffSelector.tsx isLoading y error podrian reemplazarse por Skeleton y
 date-selector y service-selector button con los mismos estilos, podria proveer desde index
 ver el log de eventos del backend durante el flujo completo de una reserva
 limpiar los valores posteriores del elemento que cambie, si cambia el elemento b limpiar de b en adelante a-b-c-d -> a-b
+retorno por loading en MyAppointment que no es Skeleton
+sidebar svg con height negativo porque por blur es relativo al contenedor padre
+appointmentsPanel retorno loading sin Skeleton
+import { useNavStore } from '../store/navStore'; en que lugar tiene utilidad este componente?

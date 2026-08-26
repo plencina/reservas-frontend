@@ -1,33 +1,20 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '../hooks/useToast';
-import { useNavStore } from '../store/navStore';
 import { type Appointment } from '../types';
 import { translate, sortAppointments, getStatus } from '../lib/utils';
 import { apiFetch } from '../api/client';
 import AppointmentQR from '../components/booking/AppointmentQR';
-import Button from '../components/ui/Button';
-import styles from './MyAppointment.module.css'; // ajustá el path si es necesario
 
 export default function MyAppointment() {
     const [appointments, setAppointments] = useState<Appointment[]>([]);
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
     const { addToast } = useToast();
-    const { setData } = useNavStore();
-
-    useEffect(() => {
-        setData({
-            logo: true,
-            title: 'Mis Reservas',
-            description: 'Historial de turnos',
-        });
-    }, [setData]);
 
     // Cargar desde localStorage
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-
         const saved = localStorage.getItem('appointments');
         if (saved) {
             try {
@@ -52,17 +39,18 @@ export default function MyAppointment() {
                         const data = await apiFetch(`/api/appointments/${element._id}`);
                         return data;
                     } catch (error) {
+                        console.log('Error actualizando el estado de la reserva en updateAppointmentsStatus()')
+                        console.log(error)
                         return { ...element, status: 'expired' };
                     }
                 })
             );
-
             const [expired, pending] = getStatus(updatedPending);
-            const finalList = pending.concat(expired).concat(expired_storage);
-            setAppointments(finalList);
+            const resultList = pending.concat(expired).concat(expired_storage);
+            setAppointments(resultList);
 
             // Actualizar también localStorage
-            localStorage.setItem('appointments', JSON.stringify(finalList));
+            localStorage.setItem('appointments', JSON.stringify(resultList));
 
             if (pending[0]?.status) {
                 addToast(
@@ -74,7 +62,8 @@ export default function MyAppointment() {
                 );
             }
         } catch (error) {
-            console.error(error);
+            console.log("Error en updateAppointmentsStatus()")
+            console.log(error);
         }
     };
 
@@ -102,30 +91,22 @@ export default function MyAppointment() {
     }
 
     return (
-        <div className={styles.main}>
-            {appointments.length > 0 ? (
-                <div className={styles.cards}>
-                    {appointments.map((app) => (
-                        <AppointmentQR
-                            key={app._id}
-                            appointment={app}
-                            deleteThis={deleteThis}
-                        />
-                    ))}
-
-                    <button className={styles.newBooking} onClick={goToNewBooking}>
-                        Hacer otra reserva
-                    </button>
-                </div>
-            ) : (
-                <div className={styles.empty}>
-                    <h2>Sin reservas</h2>
-                    <p>Reservá tu primer turno ahora</p>
-                    <Button disabled={false} type={2} onClick={goToNewBooking}>
-                        Hacer una reserva
-                    </Button>
-                </div>
-            )}
+        <div className="container flex-center column reservations">
+            {appointments.length > 0 ? <>
+                {appointments.map((app) => (
+                    <AppointmentQR
+                        key={app._id}
+                        appointment={app}
+                        deleteThis={deleteThis}
+                    />
+                ))}
+            </> : <>
+                <h2>Sin reservas</h2>
+                <p>Reservá tu primer turno ahora</p>
+            </>}
+            <button
+                onClick={goToNewBooking}
+            >{appointments.length > 0 ? 'Hacer otra reserva' : 'Hacer una reserva'}</button>
         </div>
-    );
+    )
 }

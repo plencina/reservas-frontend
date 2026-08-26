@@ -14,7 +14,7 @@ export default function Selector() {
     }, []);
 
     return (
-        <div className="container flex-center selector">
+        <div className="container flex-center column">
             <ServiceSelector />
 
             {selectedService && <DateSelector />}

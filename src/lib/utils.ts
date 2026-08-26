@@ -85,6 +85,18 @@ export function getHeaderInformation(url: string) {
             title: 'Reservar Turno',
             description: 'Elegí tu servicio y horario',
         }
+        case "/my-appointment": return {
+            title: 'Mis Reservas',
+            description: 'Historial de turnos',
+        }
+        case "/login": return {
+            title: 'Staff',
+            description: 'Iniciar sesión como personal'
+        }
+        case "/dashboard": return {
+            title: 'Panel de Staff',
+            description: `Bienvenido - sección de personal`,
+        }
         default:
             return {}
     }

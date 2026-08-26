@@ -81,79 +81,78 @@ export default function AppointmentsPanel() {
         return <div className={styles.container}>Cargando turnos...</div>;
     }
 
-    return (
-        <div className={styles.container}>
-            <h2 className={styles.title}>Turnos</h2>
+    return (<>
+        <h2>Turnos</h2>
+        {appointments.length === 0 ? (
+            <p>No hay turnos registrados.</p>
+        ) : (
+            <div className="flex-center appointments">
+                {appointments.map((app) => (
+                    <div key={app._id} className="card appointment">
+                        <h4>{app.serviceName}</h4>
+                        <p>Cliente:</p>
+                        <p>{app.clientName}</p>
+                        <p>Teléfono:</p>
+                        <p>{app.clientPhone}</p>
+                        <p>Fecha:</p>
+                        <p>{app.date}</p>
+                        <p>Horario:</p>
+                        <p>{`${app.startTime} ${Number(app.startTime.slice(0, 2)) < 12 ? 'AM' : 'PM'}`}</p>
+                        <p>Profesional electo:</p>
+                        <p>{app.staffName}</p>
+                        <p>Estado:</p>
+                        <p>{translate({ component: 'status', value: app.status })}</p>
 
-            {appointments.length === 0 ? (
-                <p>No hay turnos registrados.</p>
-            ) : (
-                <div className={styles.list}>
-                    {appointments.map((app) => (
-                        <div key={app._id} className={styles.card}>
-                            <div className={styles.info}>
-                                <strong>{app.clientName}</strong>
-                                <span>{app.clientPhone}</span>
-                                <span>{app.serviceName}</span>
-                                <span>
-                                    {app.date} — {app.startTime}
-                                </span>
-                                <span>Profesional: {app.staffName}</span>
-                                <span className={styles.status}>
-                                    {translate({ component: 'status', value: app.status })}
-                                </span>
-                            </div>
-
-                            <div className={styles.actions}>
-                                {app.status === 'pending' && (
-                                    <>
-                                        <Button
-                                            type={2}
-                                            disabled={false}
-                                            onClick={() => updateStatus(app._id!, 'confirmed')}
-                                        >
-                                            Confirmar
-                                        </Button>
-                                        <Button
-                                            type={3}
-                                            disabled={false}
-                                            onClick={() => updateStatus(app._id!, 'canceled')}
-                                        >
-                                            Cancelar
-                                        </Button>
-                                    </>
-                                )}
-
-                                {app.status === 'confirmed' && (
+                        <div className={styles.actions}>
+                            {app.status === 'pending' && (
+                                <>
                                     <Button
                                         type={2}
                                         disabled={false}
-                                        onClick={() => updateStatus(app._id!, 'paid')}
+                                        onClick={() => updateStatus(app._id!, 'confirmed')}
                                     >
-                                        Cobrado
+                                        Confirmar
                                     </Button>
-                                )}
+                                    <Button
+                                        type={3}
+                                        disabled={false}
+                                        onClick={() => updateStatus(app._id!, 'canceled')}
+                                    >
+                                        Cancelar
+                                    </Button>
+                                </>
+                            )}
 
+                            {app.status === 'confirmed' && (
                                 <Button
-                                    type={3}
+                                    type={2}
                                     disabled={false}
-                                    onClick={() => deleteAppointment(app._id!)}
+                                    onClick={() => updateStatus(app._id!, 'paid')}
                                 >
-                                    Eliminar
+                                    Cobrado
                                 </Button>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            )}
+                            )}
 
-            {hasMore && (
-                <div className={styles.loadMore}>
-                    <Button type={2} disabled={loading} onClick={loadMore}>
-                        {loading ? 'Cargando...' : 'Cargar más'}
-                    </Button>
-                </div>
-            )}
-        </div>
-    );
+                            <Button
+                                type={3}
+                                disabled={false}
+                                onClick={() => deleteAppointment(app._id!)}
+                            >
+                                Eliminar
+                            </Button>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        )}
+
+        {hasMore && (
+            <div className={styles.loadMore}>
+                <Button type={2} disabled={loading} onClick={loadMore}>
+                    {loading ? 'Cargando...' : 'Cargar más'}
+                    token inválido o expirado por auth middleware
+                </Button>
+            </div>
+        )}
+    </>);
 }

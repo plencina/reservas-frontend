@@ -44,6 +44,8 @@ h5 {
   padding: .5rem 0;
 }
 
+/* a prueba */
+
 button {
   font-family: var(--font-inter);
   font-size: var(--font-size-1);
@@ -52,18 +54,6 @@ button {
   padding: 1rem;
   min-width: 5rem;
   flex-direction: column;
-}
-
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-.card {
-  border-radius: 12px;
-  padding: 1.5rem;
-  border: 1px solid var(--card-border);
 }
 
 .btn {
@@ -86,14 +76,38 @@ button {
   color: #171717;
 }
 
+/* en uso*/
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
 .flex-center {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.column {
+  flex-direction: column;
+  width: 50%;
+  gap: 2rem;
+}
+
+.card {
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid var(--card-border);
+}
+
+
 @media (max-width: 768px) {
   .container {
     padding: 0;
+  }
+
+  .column {
+    width: 95%;
   }
 }

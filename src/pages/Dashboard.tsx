@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useNavStore } from '../store/navStore';
 import { LuSquareMenu } from 'react-icons/lu';
 import AppointmentsPanel from '../components/staff/AppointmentsPanel';
 import ServicesPanel from '../components/staff/ServicesPanel';
@@ -8,11 +7,10 @@ import StaffManagementPanel from '../components/staff/StaffManagementPanel';
 import StaffSchedulePanel from '../components/staff/StaffSchedulePanel';
 import styles from './Dashboard.module.css'; // o el path que uses
 
-
 export default function Dashboard() {
+    const [activeTab, setActiveTab] = useState('appointments')
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const [staff, setStaff] = useState<any>(null);
-    const { setData, activeTab, setActiveTab } = useNavStore();
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -34,16 +32,6 @@ export default function Dashboard() {
             navigate('/login');
         }
     }, [navigate]);
-
-    useEffect(() => {
-        if (staff) {
-            setData({
-                logo: true,
-                title: 'Panel de Staff',
-                description: `Bienvenido, ${staff.name} (${staff.role})`,
-            });
-        }
-    }, [staff, setData]);
 
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -70,50 +58,44 @@ export default function Dashboard() {
     const isAdmin = staff.role === 'admin';
 
     return (
-        <div className={styles.container}>
+        <div className="container">
 
-            <button
-                className={styles.sidebarButton}
-                onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            >
-                <LuSquareMenu className={styles.icon} />
-            </button>
-            <div className={`${styles.sidebar} ${isSidebarOpen ? styles.isOpen : ''}`}>
+            <div className={`sidebar ${isSidebarOpen && "open"}`}>
+                <LuSquareMenu className={styles.icon}
+                    onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+                />
                 <button
-                    className={activeTab === 'appointments' ? styles.active : ''}
+                    className={activeTab === 'appointments' ? "active" : ""}
                     onClick={() => changeTab('appointments')}
                 >
                     Turnos
                 </button>
                 <button
-                    className={activeTab === 'services' ? styles.active : ''}
+                    className={activeTab === 'services' ? "active" : ''}
                     onClick={() => changeTab('services')}
                 >
                     Servicios
                 </button>
                 <button
-                    className={activeTab === 'schedule' ? styles.active : ''}
+                    className={activeTab === 'schedule' ? "active" : ''}
                     onClick={() => changeTab('schedule')}
                 >
                     Horario laboral
                 </button>
                 <button
-                    className={activeTab === 'staff' ? styles.active : ''}
+                    className={activeTab === 'staff' ? "active" : ''}
                     onClick={() => changeTab('staff')}
                 >
                     Personal
                 </button>
-
-                <button onClick={handleLogout} className={styles.logoutBtn}>
+                <button onClick={handleLogout}>
                     Cerrar Sesión
                 </button>
             </div>
-            <div className={styles.content}>
-                {activeTab === 'appointments' && <AppointmentsPanel />}
-                {activeTab === 'services' && <ServicesPanel currentStaff={staff} />}
-                {activeTab === 'schedule' && <StaffSchedulePanel currentStaff={staff} />}
-                {activeTab === 'staff' && isAdmin && <StaffManagementPanel />}
-            </div>
+            {activeTab === 'appointments' && <AppointmentsPanel />}
+            {activeTab === 'services' && <ServicesPanel currentStaff={staff} />}
+            {activeTab === 'schedule' && <StaffSchedulePanel currentStaff={staff} />}
+            {activeTab === 'staff' && isAdmin && <StaffManagementPanel />}
         </div>
     );
 }
