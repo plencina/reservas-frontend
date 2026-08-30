@@ -18,3 +18,15 @@ retorno por loading en MyAppointment que no es Skeleton
 sidebar svg con height negativo porque por blur es relativo al contenedor padre
 appointmentsPanel retorno loading sin Skeleton
 import { useNavStore } from '../store/navStore'; en que lugar tiene utilidad este componente?
+appointmentsPanel.tsx catch de loadAppointments en lugar de includes texto por código de error
+my-appointment definir padding bottom que se utiliza en toda la aplicacion
+gap comun .5rem
+cancelar turno y eliminar turno, en los eventos que disparan modal que eventos se pueden deshacer y cuales no
+cargar mas turnos no tiene efecto
+posible agregar reset en horarios y que los devuelva al horario normal que podria ser configurado por admin,
+    o hacer algo con el objeto DEFAULT  en schedules que tiene los horarios por defecto
+# todos los retornos loading o error que tienen css display container, reemplazar por elemento de carga
+    con las propiedades css de la rubia de instagram en mg - if(loading)
+definir tipos de toast con colores
+interface navState ?????????
+en StaffManagementPanel.tsx en rol podría mapear los rol que provee admin pero esto es medio late

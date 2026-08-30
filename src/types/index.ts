@@ -60,6 +60,7 @@ export interface BookingState {
     canProceedToForm: () => boolean;
 }
 
+
 export interface NavState {
     title?: string;
     description?: string;

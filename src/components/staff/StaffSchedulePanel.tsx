@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
-import Button from '../ui/Button';
-import styles from './StaffSchedulePanel.module.css';
 
 interface Props {
     currentStaff: any;
@@ -17,7 +15,18 @@ const DAYS = [
     { key: 'saturday', label: 'Sábado' },
     { key: 'sunday', label: 'Domingo' },
 ];
-
+/*
+const DEFAULT = {
+    morning: {
+        start: "08:00",
+        end: "01:00"
+    },
+    afternoon: {
+        start: "17:00",
+        end: "21:00"
+    }
+}
+    */
 export default function StaffSchedulePanel({ currentStaff }: Props) {
     const [schedule, setSchedule] = useState<any>({});
     const [loading, setLoading] = useState(true);
@@ -45,6 +54,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
     }, [staffId]);
 
     const updateDay = (day: string, field: string, value: string) => {
+        console.log(field, value)
         setSchedule((prev: any) => ({
             ...prev,
             [day]: {
@@ -70,43 +80,50 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
     };
 
     if (loading) {
-        return <div className={styles.container}>Cargando horario...</div>;
+        return <div className="container">Cargando horario...</div>;
     }
 
-    return (
-        <div className={styles.container}>
-            <h2 className={styles.title}>Mi Horario Laboral</h2>
-
-            <div className={styles.days}>
-                {DAYS.map(({ key, label }) => {
-                    const day = schedule[key] || {};
-                    return (
-                        <div key={key} className={styles.dayCard}>
-                            <h3>{label}</h3>
-
-                            <div className={styles.row}>
-                                <label>Mañana</label>
+    return (<>
+        <h2>Mi horario laboral</h2>
+        <div className="grid">
+            {DAYS.map(({ key, label }) => {
+                const day = schedule[key] || {};
+                return (
+                    <div key={key} className="card">
+                        <h3>{label}</h3>
+                        <p>Horario de mañana</p>
+                        <div className="flex-between">
+                            <div>
+                                <p>Inicio</p>
                                 <input
                                     type="time"
                                     value={day.startMorning || ''}
                                     onChange={(e) => updateDay(key, 'startMorning', e.target.value)}
                                 />
-                                <span>a</span>
+                            </div>
+                            <div>
+                                <p>Final</p>
                                 <input
                                     type="time"
                                     value={day.endMorning || ''}
                                     onChange={(e) => updateDay(key, 'endMorning', e.target.value)}
                                 />
                             </div>
-
-                            <div className={styles.row}>
-                                <label>Tarde</label>
+                        </div>
+                        <span>
+                            <p>Horario de tarde/noche</p>
+                        </span>
+                        <div className="flex-between">
+                            <div>
+                                <p>Inicio</p>
                                 <input
                                     type="time"
                                     value={day.startAfternoon || ''}
                                     onChange={(e) => updateDay(key, 'startAfternoon', e.target.value)}
                                 />
-                                <span>a</span>
+                            </div>
+                            <div>
+                                <p>Final</p>
                                 <input
                                     type="time"
                                     value={day.endAfternoon || ''}
@@ -114,15 +131,14 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
                                 />
                             </div>
                         </div>
-                    );
-                })}
-            </div>
-
-            <div className={styles.actions}>
-                <Button type={2} disabled={saving} onClick={handleSave}>
-                    {saving ? 'Guardando...' : 'Guardar horario'}
-                </Button>
-            </div>
-        </div>
-    );
+                    </div>
+                );
+            })}
+        </div >
+        <button
+            disabled={saving}
+            onClick={handleSave}>
+            {saving ? 'Guardando...' : 'Guardar horario'}
+        </button>
+    </>);
 }

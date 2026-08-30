@@ -2,8 +2,13 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
 import { type Staff, type Service } from '../../types';
-import Button from '../ui/Button';
-import styles from './StaffManagementPanel.module.css';
+
+interface Payload {
+    name: string,
+    username: string,
+    role: string,
+    servicesProvided: Service[],
+}
 
 export default function StaffManagementPanel() {
     const [staffList, setStaffList] = useState<Staff[]>([]);
@@ -132,104 +137,101 @@ export default function StaffManagementPanel() {
     };
 
     if (loading) {
-        return <div className={styles.container}>Cargando personal...</div>;
+        return <div className={"container"}>Cargando personal...</div>;
     }
 
     return (
-        <div className={styles.container}>
-            <div className={styles.header}>
-                <h2 className={styles.title}>Gestión de Personal</h2>
-                <Button type={2} disabled={false} onClick={() => setShowForm(true)}>
+        <div className="service-panel">
+            <span className='r-column'>
+                <h2>Gestión de Personal</h2>
+                <button
+                    onClick={() => setShowForm(true)}
+                >
                     + Nuevo personal
-                </Button>
-            </div>
+                </button>
+            </span>
+            {
+                showForm && (<>
 
-            {showForm && (
-                <form className={styles.form} onSubmit={handleSubmit}>
-                    <input
-                        className={styles.input}
-                        placeholder="Nombre completo"
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        required
-                    />
-                    <input
-                        className={styles.input}
-                        placeholder="Usuario"
-                        value={form.username}
-                        onChange={(e) => setForm({ ...form, username: e.target.value })}
-                        required
-                    />
-                    <input
-                        className={styles.input}
-                        type="password"
-                        placeholder={editingId ? 'Nueva contraseña (opcional)' : 'Contraseña'}
-                        value={form.password}
-                        onChange={(e) => setForm({ ...form, password: e.target.value })}
-                        required={!editingId}
-                    />
+                    <div className='card client-form'>
+                        <p>Nombre completo</p>
+                        <input
+                            placeholder="Rebecca Purple"
+                            value={form.name}
+                            onChange={(e) => setForm({ ...form, name: e.target.value })}
+                            required
+                        />
+                        <p>Usuario</p>
+                        <input
+                            placeholder="rebeccap"
+                            value={form.username}
+                            onChange={(e) => setForm({ ...form, username: e.target.value })}
+                            required
+                        />
+                        <p>Contraseña</p>
+                        <input
+                            type="password"
+                            placeholder={editingId ? 'Nueva contraseña (opcional)' : '************'}
+                            value={form.password}
+                            onChange={(e) => setForm({ ...form, password: e.target.value })}
+                            required={!editingId}
+                        />
+                        <p>Rol</p>
+                        <select
+                            value={form.role}
+                            onChange={(e) => setForm({ ...form, role: e.target.value })}
+                        >
+                            <option value="empleado">Empleado</option>
+                            <option value="admin">Administrador</option>
+                        </select>
 
-                    <select
-                        className={styles.input}
-                        value={form.role}
-                        onChange={(e) => setForm({ ...form, role: e.target.value })}
-                    >
-                        <option value="empleado">Empleado</option>
-                        <option value="admin">Administrador</option>
-                    </select>
-
-                    <div className={styles.services}>
                         <p>Servicios que realiza:</p>
                         {services.map((service) => (
-                            <label key={service._id} className={styles.checkbox}>
+                            <div key={service._id}>
                                 <input
                                     type="checkbox"
                                     checked={form.servicesProvided.includes(service._id)}
                                     onChange={() => toggleService(service._id)}
                                 />
-                                {service.name}
-                            </label>
-                        ))}
-                    </div>
-
-                    <div className={styles.formActions}>
-                        <Button type={2} disabled={false} onClick={() => { }}>
-                            {editingId ? 'Guardar cambios' : 'Crear personal'}
-                        </Button>
-                        <Button type={3} disabled={false} onClick={resetForm}>
-                            Cancelar
-                        </Button>
-                    </div>
-                </form>
-            )}
-
-            <div className={styles.list}>
-                {staffList.map((staff) => (
-                    <div key={staff._id} className={styles.card}>
-                        <div className={styles.info}>
-                            <strong>{staff.name}</strong>
-                            <span>@{staff.username}</span>
-                            <span className={styles.role}>{staff.role}</span>
-                            <div className={styles.servicesList}>
-                                {staff.servicesProvided?.map((s: any) => (
-                                    <span key={s._id || s} className={styles.tag}>
-                                        {s.name || s}
-                                    </span>
-                                ))}
+                                <p>{service.name}</p>
                             </div>
+                        ))}
+                        <button onClick={handleSubmit}>
+                            {editingId ? 'Guardar cambios' : 'Crear personal'}
+                        </button>
+                        <button onClick={resetForm}>
+                            Cancelar
+                        </button>
+                    </div>
+                </>)
+            }
+
+            <div className="grid">
+                {staffList.map((staff) => (
+                    <div key={staff._id} className="card flex-column-between">
+                        <h3>{staff.name} </h3>
+                        <div>
+                            <p>Usuario: @{staff.username}</p>
+                            <p>Rol: {staff.role}</p>
+                            <p>{!staff.servicesProvided?.length ? "Sin servicios" : "Servicios"} habilitados</p>
+                            {
+                                staff.servicesProvided?.map((s: any) => (
+                                    <p key={s._id || s}>
+                                        {s.name || s}
+                                    </p>
+                                ))}
                         </div>
 
-                        <div className={styles.actions}>
-                            <Button type={2} disabled={false} onClick={() => startEdit(staff)}>
+                        <span className="flex-center">
+                            <button onClick={() => startEdit(staff)}>
                                 Editar
-                            </Button>
-                            <Button type={3} disabled={false} onClick={() => handleDelete(staff._id)}>
+                            </button>
+                            <button onClick={() => handleDelete(staff._id)}>
                                 Eliminar
-                            </Button>
-                        </div>
+                            </button>
+                        </span>
                     </div>
                 ))}
             </div>
-        </div>
-    );
+        </div>);
 }

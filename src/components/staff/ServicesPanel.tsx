@@ -2,19 +2,18 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
 import { type Service } from '../../types';
-import Button from '../ui/Button';
-import styles from './ServicesPanel.module.css';
+import { useConfirmationStore } from '../../store/confirmationStore';
 
 interface Props {
     currentStaff: any;
 }
 
 export default function ServicesPanel({ currentStaff }: Props) {
+    const { addToast } = useToast();
     const [services, setServices] = useState<Service[]>([]);
     const [loading, setLoading] = useState(true);
     const [showForm, setShowForm] = useState(false);
     const [editingId, setEditingId] = useState<string | null>(null);
-
     const [form, setForm] = useState({
         name: '',
         description: '',
@@ -22,7 +21,6 @@ export default function ServicesPanel({ currentStaff }: Props) {
         duration: '45',
     });
 
-    const { addToast } = useToast();
     const isAdmin = currentStaff?.role === 'admin';
 
     const loadServices = async () => {
@@ -47,8 +45,7 @@ export default function ServicesPanel({ currentStaff }: Props) {
         setShowForm(false);
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
+    const handleSubmit = async () => {
 
         if (!form.name || !form.price || !form.duration) {
             addToast('Completá los campos obligatorios', 'error');
@@ -96,97 +93,98 @@ export default function ServicesPanel({ currentStaff }: Props) {
     };
 
     const handleDelete = async (id: string) => {
-        if (!confirm('¿Eliminar este servicio?')) return;
-
-        try {
-            await apiFetch(`/api/services/${id}`, { method: 'DELETE' });
-            addToast('Servicio eliminado', 'success');
-            loadServices();
-        } catch (error: any) {
-            addToast(error.message || 'Error al eliminar', 'error');
+        useConfirmationStore.getState().open({
+            title: "Eliminar servicio",
+            message: "¿Estás seguro? Esta acción no se puede deshacer.",
+            type: "danger",
+            confirmText: "Sí, eliminar",
+            onConfirm: async () => remove()
+        });
+        const remove = async () => {
+            try {
+                await apiFetch(`/api/services/${id}`, { method: 'DELETE' });
+                addToast('Servicio eliminado', 'success');
+                loadServices();
+            } catch (error: any) {
+                addToast(error.message || 'Error al eliminar', 'error');
+            }
         }
     };
 
     if (loading) {
-        return <div className={styles.container}>Cargando servicios...</div>;
+        return <div className="container">Cargando servicios...</div>;
     }
 
     return (
-        <div className={styles.container}>
-            <div className={styles.header}>
-                <h2 className={styles.title}>Servicios</h2>
+        <>
+            <span className='r-column'>
+                <h2>Servicios</h2>
                 {isAdmin && (
-                    <Button type={2} disabled={false} onClick={() => setShowForm(true)}>
-                        + Nuevo servicio
-                    </Button>
+                    <button
+                        onClick={() => setShowForm(true)}
+                    >+ Nuevo servicio</button>
                 )}
-            </div>
+            </span>
 
-            {showForm && isAdmin && (
-                <form className={styles.form} onSubmit={handleSubmit}>
-                    <input
-                        className={styles.input}
-                        placeholder="Nombre del servicio"
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        required
-                    />
-                    <input
-                        className={styles.input}
-                        placeholder="Descripción (opcional)"
-                        value={form.description}
-                        onChange={(e) => setForm({ ...form, description: e.target.value })}
-                    />
-                    <input
-                        className={styles.input}
-                        type="number"
-                        placeholder="Precio"
-                        value={form.price}
-                        onChange={(e) => setForm({ ...form, price: e.target.value })}
-                        required
-                    />
-                    <input
-                        className={styles.input}
-                        type="number"
-                        placeholder="Duración (minutos)"
-                        value={form.duration}
-                        onChange={(e) => setForm({ ...form, duration: e.target.value })}
-                        required
-                    />
+            {showForm && isAdmin && (<div className="column client-form card">
+                <h3>Crear nuevo servicio</h3>
+                <p>Nombre o título</p>
+                <input
+                    placeholder="Corte de pelo clásico"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    required
+                />
+                <p>Descripción</p>
+                <textarea
+                    placeholder="Equilibrar la barba para estar más presentable. El servicio se hace con máquina y afeitadora. Incluye espuma y cosméticos."
+                    value={form.description}
+                    onChange={(e) => setForm({ ...form, description: e.target.value })}
+                />
+                <p>Precio</p>
+                <input
+                    type="number"
+                    placeholder="10000"
+                    value={form.price}
+                    onChange={(e) => setForm({ ...form, price: e.target.value })}
+                    required
+                />
+                <p>Duración</p>
+                <input
+                    type="number"
+                    placeholder="Por defecto 45 minutos"
+                    value={form.duration}
+                    onChange={(e) => setForm({ ...form, duration: e.target.value })}
+                    required
+                />
+                <span>
+                    <button
+                        onClick={handleSubmit}
+                    >{editingId ? 'Guardar cambios' : 'Crear servicio'}
+                    </button>
+                    <button onClick={resetForm}> Cancelar </button>
+                </span>
+            </div>)}
 
-                    <div className={styles.formActions}>
-                        <Button type={2} disabled={false} onClick={() => { }}>
-                            {editingId ? 'Guardar cambios' : 'Crear servicio'}
-                        </Button>
-                        <Button type={3} disabled={false} onClick={resetForm}>
-                            Cancelar
-                        </Button>
-                    </div>
-                </form>
-            )}
-
-            <div className={styles.list}>
+            <div className="grid">
                 {services.map((service) => (
-                    <div key={service._id} className={styles.card}>
-                        <div className={styles.info}>
-                            <strong>{service.name}</strong>
-                            {service.description && <p>{service.description}</p>}
-                            <span>${service.price} — {service.duration} min</span>
+                    <div key={service._id} className="card">
+                        <h3>{service.name}</h3>
+                        {service.description && <p>{service.description}</p>}
+                        <div>
+                            <h3>${service.price} — {service.duration} min</h3>
+                            <span className='flex-center'>
+                                {isAdmin && (<>
+                                    <button onClick={() => startEdit(service)}
+                                    >Editar</button>
+                                    <button onClick={() => handleDelete(service._id)}
+                                    >Eliminar</button>
+                                </>)}
+                            </span>
                         </div>
-
-                        {isAdmin && (
-                            <div className={styles.actions}>
-                                <Button type={2} disabled={false} onClick={() => startEdit(service)}>
-                                    Editar
-                                </Button>
-                                <Button type={3} disabled={false} onClick={() => handleDelete(service._id)}>
-                                    Eliminar
-                                </Button>
-                            </div>
-                        )}
                     </div>
                 ))}
             </div>
-        </div>
+        </>
     );
 }

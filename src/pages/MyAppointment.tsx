@@ -91,22 +91,24 @@ export default function MyAppointment() {
     }
 
     return (
-        <div className="container flex-center column reservations">
-            {appointments.length > 0 ? <>
-                {appointments.map((app) => (
-                    <AppointmentQR
-                        key={app._id}
-                        appointment={app}
-                        deleteThis={deleteThis}
-                    />
-                ))}
-            </> : <>
-                <h2>Sin reservas</h2>
-                <p>Reservá tu primer turno ahora</p>
-            </>}
-            <button
-                onClick={goToNewBooking}
-            >{appointments.length > 0 ? 'Hacer otra reserva' : 'Hacer una reserva'}</button>
+        <div className="container flex-center column">
+            <div className="flex-center reservations">
+                {appointments.length > 0 ? <>
+                    {appointments.map((app) => (
+                        <AppointmentQR
+                            key={app._id}
+                            appointment={app}
+                            deleteThis={deleteThis}
+                        />
+                    ))}
+                </> : <>
+                    <h2>Sin reservas</h2>
+                    <p>Reservá tu primer turno ahora</p>
+                </>}
+                <button
+                    onClick={goToNewBooking}
+                >{appointments.length > 0 ? 'Hacer otra reserva' : 'Hacer una reserva'}</button>
+            </div>
         </div>
     )
 }

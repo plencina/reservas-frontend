@@ -56,6 +56,10 @@ button {
   flex-direction: column;
 }
 
+.small {
+  padding: .5rem 0;
+}
+
 .btn {
   padding: 0.75rem 1.5rem;
   border-radius: 10px;
@@ -87,6 +91,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: .5rem;
 }
 
 .column {
@@ -99,15 +104,18 @@ button {
   border-radius: 12px;
   padding: 1.5rem;
   border: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card span {
+  padding-top: 1rem;
 }
 
 
 @media (max-width: 768px) {
-  .container {
-    padding: 0;
-  }
-
   .column {
-    width: 95%;
+    width: 100%;
   }
 }

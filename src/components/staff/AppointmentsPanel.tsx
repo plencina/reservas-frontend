@@ -3,8 +3,7 @@ import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
 import { translate } from '../../lib/utils';
 import { type Appointment } from '../../types';
-import Button from '../ui/Button';
-import styles from './AppointmentsPanel.module.css';
+import { useConfirmationStore } from '../../store/confirmationStore';
 
 export default function AppointmentsPanel() {
     const [appointments, setAppointments] = useState<Appointment[]>([]);
@@ -13,17 +12,15 @@ export default function AppointmentsPanel() {
     const [hasMore, setHasMore] = useState(true);
     const { addToast } = useToast();
 
+
     const loadAppointments = async (pageNumber: number, reset = false) => {
         try {
             setLoading(true);
             const data = await apiFetch(`/api/staff/appointments?requestNumber=${pageNumber}`);
 
-            if (Array.isArray(data)) {
-                setAppointments((prev) => (reset ? data : [...prev, ...data]));
-                setHasMore(data.length === 10);
-            } else {
-                setHasMore(false);
-            }
+            if (Array.isArray(data)) setAppointments((prev) => (reset ? data : [...prev, ...data]));
+            setHasMore(data.length === 10);
+
         } catch (error: any) {
             if (error.message?.includes('No hay más')) {
                 setHasMore(false);
@@ -41,7 +38,7 @@ export default function AppointmentsPanel() {
 
     const loadMore = () => {
         const nextPage = page + 1;
-        setPage(nextPage);
+        hasMore && setPage(nextPage);
         loadAppointments(nextPage);
     };
 
@@ -63,22 +60,31 @@ export default function AppointmentsPanel() {
     };
 
     const deleteAppointment = async (id: string) => {
-        if (!confirm('¿Eliminar este turno?')) return;
 
-        try {
-            await apiFetch(`/api/appointments/${id}`, {
-                method: 'DELETE',
-            });
+        useConfirmationStore.getState().open({
+            title: "Eliminar turno",
+            message: "¿Estás seguro? Esta acción no se puede deshacer.",
+            type: "danger",
+            confirmText: "Sí, eliminar",
+            onConfirm: async () => remove()
+        });
 
-            setAppointments((prev) => prev.filter((app) => app._id !== id));
-            addToast('Turno eliminado', 'success');
-        } catch (error: any) {
-            addToast(error.message || 'Error al eliminar', 'error');
+        const remove = async () => {
+            try {
+                await apiFetch(`/api/appointments/${id}`, {
+                    method: 'DELETE',
+                });
+                setAppointments((prev) => prev.filter((app) => app._id !== id));
+                addToast('Turno eliminado', 'success');
+            } catch (error: any) {
+                addToast(error.message || 'Error al eliminar', 'error');
+            }
         }
+
     };
 
     if (loading && appointments.length === 0) {
-        return <div className={styles.container}>Cargando turnos...</div>;
+        return <div>Cargando turnos...</div>;
     }
 
     return (<>
@@ -86,73 +92,54 @@ export default function AppointmentsPanel() {
         {appointments.length === 0 ? (
             <p>No hay turnos registrados.</p>
         ) : (
-            <div className="flex-center appointments">
+            <div className="grid">
                 {appointments.map((app) => (
-                    <div key={app._id} className="card appointment">
-                        <h4>{app.serviceName}</h4>
-                        <p>Cliente:</p>
-                        <p>{app.clientName}</p>
-                        <p>Teléfono:</p>
-                        <p>{app.clientPhone}</p>
-                        <p>Fecha:</p>
-                        <p>{app.date}</p>
-                        <p>Horario:</p>
-                        <p>{`${app.startTime} ${Number(app.startTime.slice(0, 2)) < 12 ? 'AM' : 'PM'}`}</p>
-                        <p>Profesional electo:</p>
-                        <p>{app.staffName}</p>
-                        <p>Estado:</p>
-                        <p>{translate({ component: 'status', value: app.status })}</p>
-
-                        <div className={styles.actions}>
-                            {app.status === 'pending' && (
-                                <>
-                                    <Button
-                                        type={2}
-                                        disabled={false}
-                                        onClick={() => updateStatus(app._id!, 'confirmed')}
-                                    >
-                                        Confirmar
-                                    </Button>
-                                    <Button
-                                        type={3}
-                                        disabled={false}
-                                        onClick={() => updateStatus(app._id!, 'canceled')}
-                                    >
-                                        Cancelar
-                                    </Button>
-                                </>
-                            )}
-
-                            {app.status === 'confirmed' && (
-                                <Button
-                                    type={2}
-                                    disabled={false}
-                                    onClick={() => updateStatus(app._id!, 'paid')}
-                                >
-                                    Cobrado
-                                </Button>
-                            )}
-
-                            <Button
-                                type={3}
-                                disabled={false}
-                                onClick={() => deleteAppointment(app._id!)}
+                    <div key={app._id} className="card">
+                        <h3>{app.serviceName}</h3>
+                        <p>Cliente: {app.clientName}</p>
+                        <p>Teléfono: {app.clientPhone}</p>
+                        <p>Fecha: {app.date}</p>
+                        <p>Horario: {`${app.startTime} ${Number(app.startTime.slice(0, 2)) < 12 ? 'AM' : 'PM'}`}</p>
+                        <p>Profesional electo: {app.staffName}</p>
+                        <p>Estado: {translate({ component: 'status', value: app.status })}</p>
+                        <span className='flex-center'>
+                            <button
+                                disabled={app.status == 'canceled' ||
+                                    app.status == 'expired' ||
+                                    app.status == 'paid' ||
+                                    app.status == 'confirmed'
+                                }
+                                onClick={() => updateStatus(app._id!, app.status == 'pending' ?
+                                    'confirmed' : 'paid')}
                             >
-                                Eliminar
-                            </Button>
-                        </div>
+                                {app.status == 'pending' ? 'Confirmar' :
+                                    app.status == 'canceled' ? 'Cancelado' :
+                                        app.status == 'expired' ? 'Expiró' :
+                                            app.status == 'paid' ? 'Cobrado' :
+                                                app.status == 'confirmed' ? 'Confirmado' :
+                                                    'Trabajo realizado'}
+                            </button>
+                            <button
+                                onClick={() => {
+                                    if (app.status == 'pending') {
+                                        updateStatus(app._id!, 'canceled')
+                                    } else {
+                                        deleteAppointment(app._id!)
+                                    }
+                                }}
+                            >
+                                {app.status == 'pending' ? 'Cancelar' :
+                                    app.status == 'confirmed' ? 'Cancelar' :
+                                        'Eliminar'}
+                            </button>
+                        </span>
                     </div>
                 ))}
             </div>
         )}
-
-        {hasMore && (
-            <div className={styles.loadMore}>
-                <Button type={2} disabled={loading} onClick={loadMore}>
-                    {loading ? 'Cargando...' : 'Cargar más'}
-                    token inválido o expirado por auth middleware
-                </Button>
-            </div>
-        )}
+        <button disabled={loading} onClick={loadMore}>
+            {loading ? 'Cargando...' : 'Cargar más'}
+            . token inválido o expirado por auth middleware
+        </button>
     </>);
 }

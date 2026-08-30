@@ -1,4 +1,3 @@
-"use client";
 import { useState, useEffect } from "react";
 import { useConfirmationStore } from "../../store/confirmationStore";
 import styles from "./Confirmation.module.css";
@@ -28,18 +27,12 @@ export default function Confirmation() {
     } = options;
 
     return (
-        <div className={styles.overlay}>
-            <div className={`${styles.card} ${styles[type]}`}>
+        <div className="modal flex-center">
+            <div className="card">
                 <h3>{title}</h3>
                 <p>{message}</p>
-                <div className={styles.buttons}>
-                    {showCancel && (
-                        <button onClick={close} className={styles.cancel}>
-                            {cancelText}
-                        </button>
-                    )}
+                <span>
                     <button
-                        className={`${styles.confirm} ${disabled && styles.disabled}`}
                         disabled={disabled}
                         onClick={async () => {
                             setDisabled(true)
@@ -48,7 +41,12 @@ export default function Confirmation() {
                         }}>
                         {confirmText}
                     </button>
-                </div>
+                    {showCancel && (
+                        <button onClick={close}>
+                            {cancelText}
+                        </button>
+                    )}
+                </span>
             </div>
         </div>
     );
