@@ -141,19 +141,20 @@ export default function StaffManagementPanel() {
     }
 
     return (
-        <div className="service-panel">
-            <span className='r-column'>
+        <>
+            <div className='responsive-column'>
                 <h2>Gestión de Personal</h2>
                 <button
                     onClick={() => setShowForm(true)}
                 >
                     + Nuevo personal
                 </button>
-            </span>
+            </div>
             {
                 showForm && (<>
 
-                    <div className='card client-form'>
+                    <div className='card client-form responsive'>
+                        <h3>Crear cuenta</h3>
                         <p>Nombre completo</p>
                         <input
                             placeholder="Rebecca Purple"
@@ -187,28 +188,31 @@ export default function StaffManagementPanel() {
 
                         <p>Servicios que realiza:</p>
                         {services.map((service) => (
-                            <div key={service._id}>
+                            <div key={service._id} className="flex-between gap05">
                                 <input
+                                    className='checkbox'
                                     type="checkbox"
                                     checked={form.servicesProvided.includes(service._id)}
                                     onChange={() => toggleService(service._id)}
                                 />
-                                <p>{service.name}</p>
+                                <p className="t-left">{service.name}</p>
                             </div>
                         ))}
-                        <button onClick={handleSubmit}>
-                            {editingId ? 'Guardar cambios' : 'Crear personal'}
-                        </button>
-                        <button onClick={resetForm}>
-                            Cancelar
-                        </button>
+                        <div className="flex-center padding-t-1">
+                            <button onClick={handleSubmit}>
+                                {editingId ? 'Guardar cambios' : 'Crear personal'}
+                            </button>
+                            <button onClick={resetForm}>
+                                Cancelar
+                            </button>
+                        </div>
                     </div>
                 </>)
             }
 
             <div className="grid">
                 {staffList.map((staff) => (
-                    <div key={staff._id} className="card flex-column-between">
+                    <div key={staff._id} className="card">
                         <h3>{staff.name} </h3>
                         <div>
                             <p>Usuario: @{staff.username}</p>
@@ -216,22 +220,22 @@ export default function StaffManagementPanel() {
                             <p>{!staff.servicesProvided?.length ? "Sin servicios" : "Servicios"} habilitados</p>
                             {
                                 staff.servicesProvided?.map((s: any) => (
-                                    <p key={s._id || s}>
-                                        {s.name || s}
-                                    </p>
-                                ))}
+                                    <p key={s._id || s}># {s.name || s}</p>
+                                ))
+                            }
                         </div>
 
-                        <span className="flex-center">
+                        <div className="flex-center padding-t-1">
                             <button onClick={() => startEdit(staff)}>
                                 Editar
                             </button>
                             <button onClick={() => handleDelete(staff._id)}>
                                 Eliminar
                             </button>
-                        </span>
-                    </div>
-                ))}
-            </div>
-        </div>);
+                        </div>
+                    </div >
+                ))
+                }
+            </div >
+        </>);
 }

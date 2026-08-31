@@ -4,7 +4,7 @@ import SubmitButton from '../booking/SubmitButton';
 export default function ClientForm() {
     const { formData, setFormData } = useBookingStore()
     return (<>
-        <h3>Completá con tus datos</h3>
+        <h3 className="t-center">Completá con tus datos</h3>
         <div className="client-form">
             <p>Nombre completo</p>
             <input

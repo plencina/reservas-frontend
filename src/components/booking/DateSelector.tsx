@@ -6,8 +6,8 @@ export default function DateSelector() {
     const dates = generateDates(); // 14 días
 
     return (<>
-        <h3>Elegí la fecha</h3>
-        <div className='date-selector'>
+        <h3 className="t-center">Elegí la fecha</h3>
+        <div className='flex wrap gap05'>
             {dates.map((date) => (
                 <button
                     key={date}

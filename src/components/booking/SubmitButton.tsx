@@ -72,12 +72,3 @@ export default function SubmitButton() {
         disabled={loading}
         onClick={handleSubmit}>Confirmar reserva</button>
 }
-
-/*
-<div>
-            <p><strong>Servicio:</strong> {selectedService?.name}</p>
-            <p><strong>Fecha:</strong> {selectedDate}</p>
-            <p><strong>Hora:</strong> {selectedTime}</p>
-            <p><strong>Profesional:</strong> {selectedStaff?.name}</p>
-        </div>
-*/

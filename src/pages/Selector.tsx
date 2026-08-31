@@ -5,7 +5,6 @@ import DateSelector from '../components/booking/DateSelector';
 import AvailableStaffSelector from '../components/booking/AvailableStaffSelector';
 import ClientForm from '../components/booking/ClientForm';
 
-
 export default function Selector() {
     const { selectedService, selectedDate, selectedStaff, selectedTime } = useBookingStore();
 
@@ -14,7 +13,7 @@ export default function Selector() {
     }, []);
 
     return (
-        <div className="container flex-center column">
+        <div className="container responsive flex column gap05">
             <ServiceSelector />
 
             {selectedService && <DateSelector />}

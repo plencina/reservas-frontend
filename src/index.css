@@ -96,8 +96,44 @@ button {
 
 .column {
   flex-direction: column;
+}
+
+.responsive {
   width: 50%;
-  gap: 2rem;
+}
+
+.flex {
+  display: flex;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.gap05 {
+  gap: .5rem;
+}
+
+.t-center {
+  width: 100%;
+  text-align: center;
+}
+
+.t-left {
+  width: 100%;
+  text-align: left;
+}
+
+.min-content {
+  width: min-content;
+}
+
+.padding-b-1 {
+  padding-bottom: 1rem;
+}
+
+.padding-t-1 {
+  padding-top: 1rem;
 }
 
 .card {
@@ -109,13 +145,28 @@ button {
   justify-content: space-between;
 }
 
+.card input[type="time"] {
+  font-family: var(--font-inter);
+  padding: .2rem;
+}
+
+.card div input[type="checkbox"] {
+  padding: 1rem;
+  background: red !important;
+}
+
+.card input[type="checkbox"] {
+  padding: 1rem;
+  width: 1.5rem;
+}
+
 .card span {
   padding-top: 1rem;
 }
 
 
 @media (max-width: 768px) {
-  .column {
+  .responsive {
     width: 100%;
   }
 }

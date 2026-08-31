@@ -65,25 +65,25 @@ export default function Dashboard() {
                     onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                 />
                 <button
-                    className={activeTab === 'appointments' ? "active" : ""}
+                    className={`${activeTab === 'appointments' && "active"}`}
                     onClick={() => changeTab('appointments')}
                 >
                     Turnos
                 </button>
                 <button
-                    className={activeTab === 'services' ? "active" : ''}
+                    className={`${activeTab === 'services' && "active"}`}
                     onClick={() => changeTab('services')}
                 >
                     Servicios
                 </button>
                 <button
-                    className={activeTab === 'schedule' ? "active" : ''}
+                    className={`${activeTab === 'schedule' && "active"}`}
                     onClick={() => changeTab('schedule')}
                 >
                     Horario laboral
                 </button>
                 <button
-                    className={activeTab === 'staff' ? "active" : ''}
+                    className={`${activeTab === 'staff' && "active"}`}
                     onClick={() => changeTab('staff')}
                 >
                     Personal
@@ -98,4 +98,4 @@ export default function Dashboard() {
             {activeTab === 'staff' && isAdmin && <StaffManagementPanel />}
         </div>
     );
-}
+} 

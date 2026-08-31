@@ -117,16 +117,16 @@ export default function ServicesPanel({ currentStaff }: Props) {
 
     return (
         <>
-            <span className='r-column'>
+            <div className='responsive-column'>
                 <h2>Servicios</h2>
                 {isAdmin && (
                     <button
                         onClick={() => setShowForm(true)}
                     >+ Nuevo servicio</button>
                 )}
-            </span>
+            </div>
 
-            {showForm && isAdmin && (<div className="column client-form card">
+            {showForm && isAdmin && (<div className="card client-form responsive">
                 <h3>Crear nuevo servicio</h3>
                 <p>Nombre o título</p>
                 <input
@@ -157,13 +157,13 @@ export default function ServicesPanel({ currentStaff }: Props) {
                     onChange={(e) => setForm({ ...form, duration: e.target.value })}
                     required
                 />
-                <span>
+                <div className="flex-center padding-t-1">
                     <button
                         onClick={handleSubmit}
                     >{editingId ? 'Guardar cambios' : 'Crear servicio'}
                     </button>
                     <button onClick={resetForm}> Cancelar </button>
-                </span>
+                </div>
             </div>)}
 
             <div className="grid">

@@ -34,9 +34,8 @@ export default function ServiceSelector() {
     }
 
     return (
-        <div className="flex-center service-selector">
-            <h3>Elegí el servicio</h3>
-
+        <>
+            <h3 className="t-center">Elegí el servicio</h3>
             {services.map((service) => (
                 <button
                     key={service._id}
@@ -48,6 +47,5 @@ export default function ServiceSelector() {
                     <p>${service.price} - {service.duration} min</p>
                 </button>
             ))}
-        </div>
-    );
+        </>);
 }   

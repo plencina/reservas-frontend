@@ -102,7 +102,7 @@ export default function AppointmentsPanel() {
                         <p>Horario: {`${app.startTime} ${Number(app.startTime.slice(0, 2)) < 12 ? 'AM' : 'PM'}`}</p>
                         <p>Profesional electo: {app.staffName}</p>
                         <p>Estado: {translate({ component: 'status', value: app.status })}</p>
-                        <span className='flex-center'>
+                        <div className='flex-center padding-t-1'>
                             <button
                                 disabled={app.status == 'canceled' ||
                                     app.status == 'expired' ||
@@ -132,7 +132,7 @@ export default function AppointmentsPanel() {
                                     app.status == 'confirmed' ? 'Cancelar' :
                                         'Eliminar'}
                             </button>
-                        </span>
+                        </div>
                     </div>
                 ))}
             </div>

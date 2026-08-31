@@ -32,8 +32,9 @@ export default function Login() {
             setLoading(false);
         }
     };
+
     return (
-        <div className='container column'>
+        <div className='container responsive'>
             <div className='card client-form'>
                 <h3>The Salon</h3>
                 <p>Iniciar sesión como personal</p>

@@ -31,7 +31,7 @@ export default function Confirmation() {
             <div className="card">
                 <h3>{title}</h3>
                 <p>{message}</p>
-                <span>
+                <div className="flex-center padding-t-1">
                     <button
                         disabled={disabled}
                         onClick={async () => {
@@ -46,7 +46,7 @@ export default function Confirmation() {
                             {cancelText}
                         </button>
                     )}
-                </span>
+                </div>
             </div>
         </div>
     );

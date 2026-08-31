@@ -84,14 +84,14 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
     }
 
     return (<>
-        <h2>Mi horario laboral</h2>
+        <h2>Mi horario aboral</h2>
         <div className="grid">
             {DAYS.map(({ key, label }) => {
                 const day = schedule[key] || {};
                 return (
                     <div key={key} className="card">
                         <h3>{label}</h3>
-                        <p>Horario de mañana</p>
+                        <p>Mañana</p>
                         <div className="flex-between">
                             <div>
                                 <p>Inicio</p>
@@ -111,7 +111,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
                             </div>
                         </div>
                         <span>
-                            <p>Horario de tarde/noche</p>
+                            <p>Tarde/noche</p>
                         </span>
                         <div className="flex-between">
                             <div>

@@ -74,16 +74,30 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
     }
 
     return (
-        <div className='card qr'>
+        <div className="card">
             {expired && <h4>Reserva caducada</h4>}
-            <h2>The Salon</h2>
-            <p>Mostrá este código QR al llegar</p>
-            <QRCode value={qrValue} size={260} />
-            <p><strong>Servicio:</strong> {appointment.serviceName}</p>
-            <p><strong>Barbero:</strong> {appointment.staffName}</p>
-            <p><strong>Fecha:</strong> {new Date(appointment.date).toLocaleDateString('es-ES')}</p>
-            <p><strong>Hora:</strong> {appointment.startTime}</p>
-            <p><strong>Estado: {translate({ component: 'status', value: appointment.status })}</strong></p>
+            <h2 className="t-center">The Salon</h2>
+            <p className="t-center">Mostrá este código QR al llegar</p>
+            <div className='flex-center padding-t-1'>
+                <QRCode value={qrValue} size={260} />
+            </div>
+            <div className="padding-t-1 padding-b-1">
+                <p>Barbero/Peluquero - {appointment.staffName}</p>
+                <p>Servicio - {appointment.serviceName}</p>
+                <p>Día - {new Date(appointment.date).toLocaleDateString('es-AR', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                })}</p >
+                <p>Horario -  {appointment.startTime}</p>
+                <p>Momento de creación -  {new Date(appointment.createdAt).toLocaleDateString('es-AR', {
+                    day: 'numeric',
+                    month: 'long',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })}</p>
+                <p>Estado - {translate({ component: 'status', value: appointment.status })}</p>
+            </div>
             <button
                 disabled={isCancelling}
                 onClick={cancelOrDelete}

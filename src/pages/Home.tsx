@@ -13,14 +13,6 @@ export default function Home() {
     const [design, setDesign] = useState(0);
     const ref = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        setData({
-            logo: true,
-            title: '',
-            description: '',
-        });
-    }, [setData]);
-
     // Redirección automática si ya tiene turnos
     useEffect(() => {
         const saved = localStorage.getItem('appointments');
@@ -40,10 +32,10 @@ export default function Home() {
     if (redirecting) {
         return (
             <div className={styles.redirect}>
-                <span>
+                <div>
                     <SiLinkerd />
                     <p>Redirigiendo...</p>
-                </span>
+                </div>
             </div>
         );
     }

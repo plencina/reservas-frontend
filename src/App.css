@@ -75,41 +75,7 @@
     text-align: center;
 }
 
-/* Cliente: Selector de  */
-
-.service-selector {
-    flex-direction: column;
-    gap: .5rem;
-}
-
-.service-selector button p:last-of-type {
-    padding-top: .5rem;
-}
-
-.service-selector button h5 {
-    padding-top: 0;
-}
-
-.date-selector {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
-}
-
-.staff-selector {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.staff-selector p:last-of-type {
-    padding-bottom: 1rem;
-}
-
-.staff-selector div {
-    flex-wrap: wrap;
-    gap: .5rem;
-}
+/* Cliente: Selector */
 
 .client-form {
     width: 100%;
@@ -159,6 +125,10 @@
     width: 100%;
 }
 
+
+/*
+Administrador
+*/
 .reservations {
     flex-direction: column;
     gap: .5rem;
@@ -201,14 +171,14 @@
     backdrop-filter: blur(5px);
 }
 
-.r-column {
+.responsive-column {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: .5rem;
 }
 
-.r-column button {
+.responsive-column button {
     max-width: 12rem;
 }
 
@@ -238,7 +208,7 @@
         right: 0;
     }
 
-    .r-column {
+    .responsive-column {
         flex-direction: column;
     }
 
