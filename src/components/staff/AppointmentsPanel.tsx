@@ -10,6 +10,7 @@ export default function AppointmentsPanel() {
     const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(0);
     const [hasMore, setHasMore] = useState(false);
+    const [filter, setFilter] = useState('all')
     const { addToast } = useToast();
 
     const loadAppointments = async (pageNumber: number) => {
@@ -62,7 +63,8 @@ export default function AppointmentsPanel() {
                 prev.map((app) => (app._id === id ? { ...app, status: status as any } : app))
             );
 
-            addToast(`Turno marcado como ${translate({ component: 'status', value: status })}`, 'success');
+            addToast(`Turno marcado como ${translate({ component: 'status', value: status })
+                .toLowerCase()}`, 'success');
         } catch (error: any) {
             addToast(error.message || 'Error al actualizar', 'error');
         }
@@ -96,21 +98,44 @@ export default function AppointmentsPanel() {
         return <div>Cargando turnos...</div>;
     }
 
+    const filteredAppointments = appointments
+        .filter(element => filter === 'all' || element.status === filter)
+
     return (<>
-        <h2 className="padding-b-1">Turnos</h2>
-        {appointments.length === 0 ? (
+        <div className='flex between'>
+            <h2 className="padding-b-1">Turnos</h2>
+            <select
+                onChange={(e) => setFilter(e.target.value)}
+                id="filter">
+                <option className='testt' value="all">Todo</option>
+                <option value="confirmed">Confirmado</option>
+                <option value="pending">Pendiente</option>
+                <option value="canceled">Cancelado</option>
+                <option value="expired">Expirado</option>
+                <option value="paid">Cobrado</option>
+            </select>
+        </div>
+        {filteredAppointments.length === 0 ? (
             <p>No hay turnos registrados.</p>
         ) : (
             <div className="flex wrap gap-05">
-                {appointments.map((app) => (
+                {filteredAppointments.map((app) => (
                     <div key={app._id} className="card">
                         <h3 className="padding-b-1">{app.serviceName}</h3>
-                        <p>Cliente: {app.clientName}</p>
-                        <p>Teléfono: {app.clientPhone}</p>
-                        <p>Fecha: {app.date}</p>
-                        <p>Horario: {`${app.startTime} ${Number(app.startTime.slice(0, 2)) < 12 ? 'AM' : 'PM'}`}</p>
-                        <p>Profesional electo: {app.staffName}</p>
-                        <p>Estado: {translate({ component: 'status', value: app.status })}</p>
+                        <p>Cliente - {app.clientName}</p>
+                        <p>Teléfono - {app.clientPhone}</p>
+                        <p>Fecha - {new Date(app.date).toLocaleDateString('es-AR', {
+                            weekday: 'long',
+                            day: 'numeric',
+                            month: 'long',
+                        })}</p>
+                        <p>Horario - {app.startTime} {Number(app.startTime.slice(0, 2)) > 12 ? 'PM' : 'AM'}</p>
+                        <p>Reserva creada -  {new Date(app.createdAt!).toLocaleDateString('es-AR', {
+                            day: 'numeric',
+                            month: 'long',
+                        })}</p>
+                        <p>Profesional electo - {app.staffName}</p>
+                        <p>Estado - {translate({ component: 'status', value: app.status })}</p>
                         <div className='flex gap-05 padding-t-1'>
                             <button
                                 disabled={app.status == 'canceled' ||

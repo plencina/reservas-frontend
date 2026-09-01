@@ -92,7 +92,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
                     <div key={key} className="card">
                         <h3>{label}</h3>
                         <p>Mañana</p>
-                        <div className="flex-between">
+                        <div className="flex between">
                             <div>
                                 <p>Inicio</p>
                                 <input
@@ -111,7 +111,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
                             </div>
                         </div>
                         <p className='padding-t-1'>Tarde/noche</p>
-                        <div className="flex-between">
+                        <div className="flex between">
                             <div>
                                 <p>Inicio</p>
                                 <input

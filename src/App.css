@@ -140,9 +140,7 @@ Administrador
     height: 4rem;
     position: fixed;
     top: 4rem;
-    width: 100%;
     border-bottom: 1px solid var(--card-border);
-    backdrop-filter: blur(5px);
 }
 
 .responsive-column {
@@ -159,11 +157,6 @@ Administrador
 .flex-column-between {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-}
-
-.flex-between {
-    display: flex;
     justify-content: space-between;
 }
 

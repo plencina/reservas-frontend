@@ -13,7 +13,7 @@ export default function Selector() {
     }, []);
 
     return (
-        <div className="container flex column gap-05 responsive center">
+        <div className="container flex column gap-05 responsive center padding-b-1  ">
             <ServiceSelector />
 
             {selectedService && <DateSelector />}
