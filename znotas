@@ -30,3 +30,7 @@ posible agregar reset en horarios y que los devuelva al horario normal que podri
 definir tipos de toast con colores
 interface navState ?????????
 en StaffManagementPanel.tsx en rol podría mapear los rol que provee admin pero esto es medio late
+turno marcado como cancelado sin modal
+cancelar reserva y lo que pasa en backend
+login failed to fetch o NetworkError when attempting to fetch resource en /selector 
+    podria armar un gestor de errores que me avise si pasa algo

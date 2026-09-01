@@ -41,7 +41,6 @@ h3,
 h4,
 h5 {
   font-size: var(--font-size-2);
-  padding: .5rem 0;
 }
 
 /* a prueba */
@@ -49,11 +48,10 @@ h5 {
 button {
   font-family: var(--font-inter);
   font-size: var(--font-size-1);
-  display: flex;
   flex: 1;
   padding: 1rem;
   min-width: 5rem;
-  flex-direction: column;
+  max-width: 30rem;
 }
 
 .small {
@@ -87,40 +85,41 @@ button {
   padding: 0 1rem;
 }
 
-.flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-}
-
 .column {
   flex-direction: column;
 }
 
 .responsive {
   width: 50%;
+  max-width: 30rem;
 }
 
 .flex {
   display: flex;
 }
 
+.center {
+  align-items: center;
+  justify-content: center;
+}
+
 .wrap {
   flex-wrap: wrap;
 }
 
-.gap05 {
+.gap-0 {
+  gap: 0;
+}
+
+.gap-05 {
   gap: .5rem;
 }
 
-.t-center {
-  width: 100%;
+.text-center {
   text-align: center;
 }
 
-.t-left {
-  width: 100%;
+.text-left {
   text-align: left;
 }
 
@@ -128,12 +127,49 @@ button {
   width: min-content;
 }
 
+.padding-1 {
+  padding: 1rem;
+}
+
+.padding-0 {
+  padding: 0 !important;
+}
+
+.margin-0 {
+  margin: 0 !important;
+}
+
 .padding-b-1 {
   padding-bottom: 1rem;
 }
 
+.padding-b-05 {
+  padding-bottom: .5rem;
+}
+
 .padding-t-1 {
   padding-top: 1rem;
+}
+
+.m-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.margin-t-1 {
+  margin-top: 1rem !important;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.border {
+  border: 1px solid var(--card-border);
+}
+
+.blur {
+  backdrop-filter: blur(5px);
 }
 
 .card {
@@ -143,6 +179,9 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  flex: 1;
+  min-width: 20rem;
+  max-width: 30rem;
 }
 
 .card input[type="time"] {
@@ -150,20 +189,17 @@ button {
   padding: .2rem;
 }
 
-.card div input[type="checkbox"] {
-  padding: 1rem;
-  background: red !important;
-}
-
 .card input[type="checkbox"] {
-  padding: 1rem;
-  width: 1.5rem;
+  width: 1.2rem;
 }
 
 .card span {
   padding-top: 1rem;
 }
 
+.red {
+  background: red;
+}
 
 @media (max-width: 768px) {
   .responsive {

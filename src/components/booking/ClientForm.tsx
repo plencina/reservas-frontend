@@ -4,8 +4,8 @@ import SubmitButton from '../booking/SubmitButton';
 export default function ClientForm() {
     const { formData, setFormData } = useBookingStore()
     return (<>
-        <h3 className="t-center">Completá con tus datos</h3>
-        <div className="client-form">
+        <h3 className="text-center padding-t-1 padding-b-05">Completá con tus datos</h3>
+        <div className="form">
             <p>Nombre completo</p>
             <input
                 type="text"
@@ -22,6 +22,7 @@ export default function ClientForm() {
                 onChange={(e) => setFormData({ clientPhone: e.target.value })}
                 required
             />
+            <p>Tus datos se guardan totalmente cifrados</p>
             <SubmitButton />
         </div>
     </>

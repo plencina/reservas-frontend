@@ -143,7 +143,7 @@ export default function StaffManagementPanel() {
     return (
         <>
             <div className='responsive-column'>
-                <h2>Gestión de Personal</h2>
+                <h2 className='padding-b-1'>Personal</h2>
                 <button
                     onClick={() => setShowForm(true)}
                 >
@@ -153,7 +153,7 @@ export default function StaffManagementPanel() {
             {
                 showForm && (<>
 
-                    <div className='card client-form responsive'>
+                    <div className='card form'>
                         <h3>Crear cuenta</h3>
                         <p>Nombre completo</p>
                         <input
@@ -188,17 +188,16 @@ export default function StaffManagementPanel() {
 
                         <p>Servicios que realiza:</p>
                         {services.map((service) => (
-                            <div key={service._id} className="flex-between gap05">
+                            <div key={service._id} className="flex gap-05">
                                 <input
-                                    className='checkbox'
                                     type="checkbox"
                                     checked={form.servicesProvided.includes(service._id)}
                                     onChange={() => toggleService(service._id)}
                                 />
-                                <p className="t-left">{service.name}</p>
+                                <p>{service.name}</p>
                             </div>
                         ))}
-                        <div className="flex-center padding-t-1">
+                        <div className="flex center gap-05 padding-t-1">
                             <button onClick={handleSubmit}>
                                 {editingId ? 'Guardar cambios' : 'Crear personal'}
                             </button>
@@ -210,7 +209,7 @@ export default function StaffManagementPanel() {
                 </>)
             }
 
-            <div className="grid">
+            <div className="flex wrap gap-05">
                 {staffList.map((staff) => (
                     <div key={staff._id} className="card">
                         <h3>{staff.name} </h3>
@@ -225,7 +224,7 @@ export default function StaffManagementPanel() {
                             }
                         </div>
 
-                        <div className="flex-center padding-t-1">
+                        <div className="flex gap-05 padding-t-1">
                             <button onClick={() => startEdit(staff)}>
                                 Editar
                             </button>

@@ -9,17 +9,25 @@ export default function AppointmentsPanel() {
     const [appointments, setAppointments] = useState<Appointment[]>([]);
     const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(0);
-    const [hasMore, setHasMore] = useState(true);
+    const [hasMore, setHasMore] = useState(false);
     const { addToast } = useToast();
 
+    const loadAppointments = async (pageNumber: number) => {
 
-    const loadAppointments = async (pageNumber: number, reset = false) => {
         try {
+            let length = appointments.length
             setLoading(true);
             const data = await apiFetch(`/api/staff/appointments?requestNumber=${pageNumber}`);
 
-            if (Array.isArray(data)) setAppointments((prev) => (reset ? data : [...prev, ...data]));
+            if (Array.isArray(data)) {
+                const map = new Map(appointments.map(b => [b._id, b]))
+                for (let element of data) {
+                    map.set(element._id, element)
+                }
+                setAppointments(Array.from(map.values()))
+            }
             setHasMore(data.length === 10);
+            if (appointments.length === length) addToast('Sin nuevas reservas', 'info')
 
         } catch (error: any) {
             if (error.message?.includes('No hay más')) {
@@ -33,16 +41,17 @@ export default function AppointmentsPanel() {
     };
 
     useEffect(() => {
-        loadAppointments(0, true);
+        loadAppointments(0);
     }, []);
 
     const loadMore = () => {
         const nextPage = page + 1;
         hasMore && setPage(nextPage);
-        loadAppointments(nextPage);
+        loadAppointments(hasMore ? nextPage : page);
     };
 
     const updateStatus = async (id: string, status: string) => {
+
         try {
             await apiFetch(`/api/appointments/${id}`, {
                 method: 'PATCH',
@@ -88,21 +97,21 @@ export default function AppointmentsPanel() {
     }
 
     return (<>
-        <h2>Turnos</h2>
+        <h2 className="padding-b-1">Turnos</h2>
         {appointments.length === 0 ? (
             <p>No hay turnos registrados.</p>
         ) : (
-            <div className="grid">
+            <div className="flex wrap gap-05">
                 {appointments.map((app) => (
                     <div key={app._id} className="card">
-                        <h3>{app.serviceName}</h3>
+                        <h3 className="padding-b-1">{app.serviceName}</h3>
                         <p>Cliente: {app.clientName}</p>
                         <p>Teléfono: {app.clientPhone}</p>
                         <p>Fecha: {app.date}</p>
                         <p>Horario: {`${app.startTime} ${Number(app.startTime.slice(0, 2)) < 12 ? 'AM' : 'PM'}`}</p>
                         <p>Profesional electo: {app.staffName}</p>
                         <p>Estado: {translate({ component: 'status', value: app.status })}</p>
-                        <div className='flex-center padding-t-1'>
+                        <div className='flex gap-05 padding-t-1'>
                             <button
                                 disabled={app.status == 'canceled' ||
                                     app.status == 'expired' ||
@@ -137,9 +146,10 @@ export default function AppointmentsPanel() {
                 ))}
             </div>
         )}
-        <button disabled={loading} onClick={loadMore}>
+        <button
+            disabled={loading}
+            onClick={loadMore}>
             {loading ? 'Cargando...' : 'Cargar más'}
-            . token inválido o expirado por auth middleware
         </button>
     </>);
 }

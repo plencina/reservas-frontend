@@ -35,16 +35,16 @@ export default function ServiceSelector() {
 
     return (
         <>
-            <h3 className="t-center">Elegí el servicio</h3>
+            <h3 className="text-center">Elegí el servicio</h3>
             {services.map((service) => (
                 <button
                     key={service._id}
                     className={`${(selectedService?._id === service._id) && "active"}`}
                     onClick={() => setService(service)}
                 >
-                    <h5>{service.name}</h5>
+                    <h5 className="padding-b-05">{service.name}</h5>
                     <p>{service.description}</p>
-                    <p>${service.price} - {service.duration} min</p>
+                    <h3 className="padding-t-1">${service.price} - {service.duration} min</h3>
                 </button>
             ))}
         </>);

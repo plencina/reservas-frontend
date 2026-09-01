@@ -34,19 +34,18 @@ export default function AvailableStaffSelector() {
 
     return (
         <>
-            <h3 className="t-center">Elegí profesional y horario</h3>
+            <h3 className="text-center padding-t-1 padding-b-1">Elegí profesional y horario</h3>
             {availableStaff.map((staff) => (
-                <div key={staff._id}>
+                <div key={staff._id} className="w-100">
                     <p>{staff.name}</p>
-                    <p>Horarios disponibles:</p>
-                    <div className="flex wrap gap05">
+                    <p className="padding-b-1">Horarios disponibles:</p>
+                    <div className="flex wrap gap-05">
                         {staff.availableSlots?.map((slot: any) => (
                             <button
                                 key={slot}
                                 className={`${selectedTime === slot && "slotActive"}`}
                                 onClick={() => select(staff, slot)}
-                            >
-                                {slot}
+                            > {slot}
                             </button>
                         ))}
                     </div>

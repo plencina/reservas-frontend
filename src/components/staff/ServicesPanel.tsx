@@ -118,7 +118,7 @@ export default function ServicesPanel({ currentStaff }: Props) {
     return (
         <>
             <div className='responsive-column'>
-                <h2>Servicios</h2>
+                <h2 className='padding-b-1'>Servicios</h2>
                 {isAdmin && (
                     <button
                         onClick={() => setShowForm(true)}
@@ -126,7 +126,7 @@ export default function ServicesPanel({ currentStaff }: Props) {
                 )}
             </div>
 
-            {showForm && isAdmin && (<div className="card client-form responsive">
+            {showForm && isAdmin && (<div className="card form responsive">
                 <h3>Crear nuevo servicio</h3>
                 <p>Nombre o título</p>
                 <input
@@ -157,7 +157,7 @@ export default function ServicesPanel({ currentStaff }: Props) {
                     onChange={(e) => setForm({ ...form, duration: e.target.value })}
                     required
                 />
-                <div className="flex-center padding-t-1">
+                <div className="flex padding-t-1 gap-05">
                     <button
                         onClick={handleSubmit}
                     >{editingId ? 'Guardar cambios' : 'Crear servicio'}
@@ -166,21 +166,21 @@ export default function ServicesPanel({ currentStaff }: Props) {
                 </div>
             </div>)}
 
-            <div className="grid">
+            <div className="flex wrap gap-05">
                 {services.map((service) => (
                     <div key={service._id} className="card">
                         <h3>{service.name}</h3>
                         {service.description && <p>{service.description}</p>}
                         <div>
                             <h3>${service.price} — {service.duration} min</h3>
-                            <span className='flex-center'>
+                            <div className='flex gap-05 padding-t-1'>
                                 {isAdmin && (<>
                                     <button onClick={() => startEdit(service)}
                                     >Editar</button>
                                     <button onClick={() => handleDelete(service._id)}
                                     >Eliminar</button>
                                 </>)}
-                            </span>
+                            </div>
                         </div>
                     </div>
                 ))}

@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useConfirmationStore } from "../../store/confirmationStore";
-import styles from "./Confirmation.module.css";
 
 export default function Confirmation() {
     const [disabled, setDisabled] = useState(false)
@@ -27,11 +26,11 @@ export default function Confirmation() {
     } = options;
 
     return (
-        <div className="modal flex-center">
+        <div className="modal flex center padding-1">
             <div className="card">
                 <h3>{title}</h3>
                 <p>{message}</p>
-                <div className="flex-center padding-t-1">
+                <div className="flex gap-05 padding-t-1">
                     <button
                         disabled={disabled}
                         onClick={async () => {

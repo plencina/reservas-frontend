@@ -34,10 +34,10 @@ export default function Login() {
     };
 
     return (
-        <div className='container responsive'>
-            <div className='card client-form'>
-                <h3>The Salon</h3>
-                <p>Iniciar sesión como personal</p>
+        <div className='container responsive padding-t-1'>
+            <div className='card form m-center'>
+                <h3 className='text-center'>The Salon</h3>
+                <p className="text-center padding-0">Iniciar sesión como personal</p>
                 <p>Usuario</p>
                 <input
                     type="text"

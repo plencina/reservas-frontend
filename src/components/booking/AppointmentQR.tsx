@@ -75,10 +75,9 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
 
     return (
         <div className="card">
-            {expired && <h4>Reserva caducada</h4>}
-            <h2 className="t-center">The Salon</h2>
-            <p className="t-center">Mostrá este código QR al llegar</p>
-            <div className='flex-center padding-t-1'>
+            <h2 className="text-center">{expired ? 'Reserva expirada' : 'The Salon'}</h2>
+            <p className="text-center">Mostrá este código QR al llegar</p>
+            <div className='flex padding-t-1 center'>
                 <QRCode value={qrValue} size={260} />
             </div>
             <div className="padding-t-1 padding-b-1">

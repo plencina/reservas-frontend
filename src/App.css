@@ -1,22 +1,15 @@
 .navbar {
-    width: 100%;
     position: fixed;
     top: 0;
     left: 0;
     height: 4rem;
     border-bottom: 1px solid var(--card-border);
-    backdrop-filter: blur(5px);
     z-index: 2 !important;
 }
 
-.navbar div {
-    margin-top: -.4rem;
-    flex-direction: column;
-    line-height: var(--font-size-3);
-}
-
 .navbar div h3 {
-    padding-bottom: 0;
+    height: calc(var(--font-size-2) + .2rem);
+    padding: 0;
 }
 
 .navbar a {
@@ -38,7 +31,7 @@
     z-index: 9;
     padding: 1rem;
     border-left: 1px solid var(--card-border);
-    transition: all .5s ease;
+    transition: all .1s ease;
     background: white;
 }
 
@@ -48,7 +41,6 @@
 }
 
 .sidebar svg {
-    color: black;
     height: 2rem;
     width: 4rem;
     position: fixed;
@@ -56,6 +48,8 @@
     right: 0;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    color: black;
+
 }
 
 .sidebar svg:active {
@@ -66,42 +60,38 @@
     right: 0;
 }
 
-
 .footer {
-    width: 100%;
     height: 15rem;
     border-top: 1px solid var(--card-border);
-    flex-direction: column;
-    text-align: center;
 }
 
 /* Cliente: Selector */
 
-.client-form {
+.form {
     width: 100%;
     margin-bottom: 10rem;
 }
 
-.client-form p {
+.form p {
     padding: .5rem 0;
 }
 
-.client-form textarea {
+.form textarea {
     width: 100%;
     resize: vertical;
     min-height: 6rem;
     font-family: var(--font-inter);
     font-size: var(--font-size-1);
-    padding: .2rem;
+    padding: .5rem;
 }
 
-.client-form input {
+.form input {
     font-size: var(--font-size-1);
     width: 100%;
     padding: .5rem;
 }
 
-.client-form select {
+.form select {
     width: 100%;
     font-size: var(--font-size-1);
     font-family: var(--font-inter);
@@ -109,42 +99,26 @@
     margin-bottom: 1rem;
 }
 
-.client-form span {
+.form span {
     display: flex;
     gap: .5rem;
 }
 
-.client-form span input {
+.form span input {
     width: auto;
     margin: 0;
     padding: 0;
 }
 
-.client-form button {
+.form button {
     margin-top: .5rem;
     width: 100%;
 }
 
-
+buscar en que parte hay la clase form y reemplazar
 /*
 Administrador
 */
-.reservations {
-    flex-direction: column;
-    gap: .5rem;
-}
-
-.reservations button {
-    width: 100%;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(323px, 25rem));
-    gap: .5rem;
-    justify-items: stretch;
-    align-items: stretch;
-}
 
 .modal {
     position: fixed;

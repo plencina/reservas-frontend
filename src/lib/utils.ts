@@ -89,10 +89,6 @@ export function getHeaderInformation(url: string) {
             title: 'Mis Reservas',
             description: 'Historial de turnos',
         }
-        case "/login": return {
-            title: 'Staff',
-            description: 'Iniciar sesión como personal'
-        }
         case "/dashboard": return {
             title: 'Panel de Staff',
             description: `Bienvenido - sección de personal`,

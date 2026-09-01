@@ -90,7 +90,7 @@ export default function MyAppointment() {
         );
     }
 
-    return (<div className='container responsive flex column gap05'>
+    return (<div className='container flex column responsive center gap-05 padding-b-1'>
         {appointments.length > 0 ? <>
             {appointments.map((app) => (
                 <AppointmentQR
@@ -104,8 +104,9 @@ export default function MyAppointment() {
             <p>Reservá tu primer turno ahora</p>
         </>}
         <button
+            className="w-100"
             onClick={goToNewBooking}
         >{appointments.length > 0 ? 'Hacer otra reserva' : 'Hacer una reserva'}</button>
     </div>
     )
-}
+} 

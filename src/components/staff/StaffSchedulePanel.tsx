@@ -84,8 +84,8 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
     }
 
     return (<>
-        <h2>Mi horario aboral</h2>
-        <div className="grid">
+        <h2 className="padding-b-1">Horas</h2>
+        <div className="flex wrap gap-05">
             {DAYS.map(({ key, label }) => {
                 const day = schedule[key] || {};
                 return (
@@ -110,9 +110,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
                                 />
                             </div>
                         </div>
-                        <span>
-                            <p>Tarde/noche</p>
-                        </span>
+                        <p className='padding-t-1'>Tarde/noche</p>
                         <div className="flex-between">
                             <div>
                                 <p>Inicio</p>
