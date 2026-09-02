@@ -23,15 +23,15 @@
 }
 
 .sidebar {
-    width: 40%;
+    width: 31rem;
     height: 100%;
     position: fixed;
     top: 4rem;
-    right: -40%;
+    right: -31rem;
     z-index: 9;
     padding: 1rem;
     border-left: 1px solid var(--card-border);
-    transition: all .1s ease;
+    transition: all .9s ease;
     background: white;
 }
 
@@ -115,7 +115,6 @@
     width: 100%;
 }
 
-buscar en que parte hay la clase form y reemplazar
 /*
 Administrador
 */
@@ -126,7 +125,7 @@ Administrador
     height: 100vh;
     width: 100%;
     backdrop-filter: blur(5px);
-    z-index: 11;
+    z-index: 3;
 }
 
 .modal span {
@@ -154,16 +153,7 @@ Administrador
     max-width: 12rem;
 }
 
-.flex-column-between {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.staff-management span {
-    display: flex;
-    background-color: orange;
-}
+.active {}
 
 @media (max-width: 768px) {
     .sidebar {

@@ -41,8 +41,8 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
 
             if (res.ok) {
                 addToast('Turno cancelado correctamente', 'success');
-                window.scrollTo({ behavior: 'smooth', top: 0 });
                 deleteThis(appointment._id!);
+                window.scrollTo({ behavior: 'smooth', top: 0 });
             } else {
                 addToast('No se pudo cancelar el turno', 'error');
             }

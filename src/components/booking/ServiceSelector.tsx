@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { useBookingStore } from '../../store/bookingStore';
 import { apiFetch } from '../../api/client';
 import { type Service } from '../../types';
+import { scrollTo } from '../../lib/utils';
 
 export default function ServiceSelector() {
-    const { selectedService, setService } = useBookingStore();
+    const { selectedService, setService, reset } = useBookingStore();
     const [services, setServices] = useState<Service[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -25,14 +26,15 @@ export default function ServiceSelector() {
         loadServices();
     }, []);
 
-    if (loading) {
-        return <div className="container">Cargando servicios...</div>;
-    }
 
-    if (error) {
-        return <div className="container">{error}</div>;
+    if (loading || error) {
+        return <div className="flex center w-100 ">{error ? error : loading ? 'Cargando servicios...' : ''}</div>;
     }
-
+    const select = (service: Service) => {
+        reset()
+        setService(service)
+        scrollTo('date')
+    }
     return (
         <>
             <h3 className="text-center">Elegí el servicio</h3>
@@ -40,12 +42,12 @@ export default function ServiceSelector() {
                 <button
                     key={service._id}
                     className={`${(selectedService?._id === service._id) && "active"}`}
-                    onClick={() => setService(service)}
+                    onClick={() => select(service)}
                 >
                     <h5 className="padding-b-05">{service.name}</h5>
                     <p>{service.description}</p>
-                    <h3 className="padding-t-1">${service.price} - {service.duration} min</h3>
+                    <h3 className="padding-t-05">${service.price} - {service.duration} min</h3>
                 </button>
             ))}
         </>);
-}   
+}

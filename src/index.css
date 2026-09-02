@@ -91,7 +91,7 @@ button {
 
 .responsive {
   width: 50%;
-  max-width: 30rem;
+  max-width: 32rem;
 }
 
 .flex {
@@ -106,7 +106,6 @@ button {
 .between {
   justify-content: space-between;
 }
-
 
 .wrap {
   flex-wrap: wrap;
@@ -154,6 +153,10 @@ button {
 
 .padding-t-1 {
   padding-top: 1rem;
+}
+
+.padding-t-05 {
+  padding-top: .5rem;
 }
 
 .m-center {

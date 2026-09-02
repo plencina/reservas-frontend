@@ -15,16 +15,9 @@ export default function Selector() {
     return (
         <div className="container flex column gap-05 responsive center padding-b-1  ">
             <ServiceSelector />
-
             {selectedService && <DateSelector />}
-
-            {selectedService && selectedDate && (
-                <AvailableStaffSelector />
-            )}
-
-            {selectedService && selectedDate && selectedStaff && selectedTime && (
-                <ClientForm />
-            )}
+            {selectedService && selectedDate && <AvailableStaffSelector />}
+            {selectedService && selectedDate && selectedStaff && selectedTime && <ClientForm />}
         </div>
     );
-} 
+}  

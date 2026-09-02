@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
+import { LuTimerReset } from "react-icons/lu";
 
 interface Props {
     currentStaff: any;
@@ -83,6 +84,9 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
         return <div className="container">Cargando horario...</div>;
     }
 
+    const resetSchedule = () => {
+    }
+
     return (<>
         <h2 className="padding-b-1">Horas</h2>
         <div className="flex wrap gap-05">
@@ -101,8 +105,10 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
                                     onChange={(e) => updateDay(key, 'startMorning', e.target.value)}
                                 />
                             </div>
+
                             <div>
                                 <p>Final</p>
+
                                 <input
                                     type="time"
                                     value={day.endMorning || ''}

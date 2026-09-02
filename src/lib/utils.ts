@@ -120,3 +120,20 @@ export const formatDisplay = (dateStr: string) => {
         month: 'short',
     });
 };
+
+export const scrollTo = (id: string) => {
+    try {
+        const timeOutId = setTimeout(() => {
+            console.log('dentro del timeOut, inicio de la función')
+            const element = document.getElementById(id)
+            element && element.scrollIntoView({ behavior: 'smooth' })
+            console.log(element)
+            clearTimeout(timeOutId)
+            console.log('fin de la función')
+        }, 500)
+    } catch (error) {
+        console.log('error por try/catch')
+        console.log(error)
+    }
+
+}

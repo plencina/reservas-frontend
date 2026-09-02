@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
 import { type Staff, type Service } from '../../types';
+import { useConfirmationStore } from '../../store/confirmationStore';
 
 interface Payload {
     name: string,
     username: string,
     role: string,
-    servicesProvided: Service[],
+    servicesProvided: String[],
+    password?: string
 }
 
 export default function StaffManagementPanel() {
@@ -59,15 +61,14 @@ export default function StaffManagementPanel() {
         setShowForm(false);
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
+    const handleSubmit = async () => {
 
         if (!form.name || !form.username || (!editingId && !form.password)) {
             addToast('Completá los campos obligatorios', 'error');
             return;
         }
 
-        const payload: any = {
+        const payload: Payload = {
             name: form.name.trim(),
             username: form.username.trim(),
             role: form.role,
@@ -101,6 +102,7 @@ export default function StaffManagementPanel() {
     };
 
     const startEdit = (staff: Staff) => {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
         setForm({
             name: staff.name,
             username: staff.username || '',
@@ -113,15 +115,24 @@ export default function StaffManagementPanel() {
     };
 
     const handleDelete = async (id: string) => {
-        if (!confirm('¿Eliminar este miembro del personal?')) return;
+        useConfirmationStore.getState().open({
+            title: "Eliminar miembro del personal",
+            message: "¿Estás seguro? Esta acción no se puede deshacer.",
+            type: "danger",
+            confirmText: "Sí, eliminar",
+            onConfirm: async () => repudio()
+        });
 
-        try {
-            await apiFetch(`/api/staff/${id}`, { method: 'DELETE' });
-            addToast('Personal eliminado', 'success');
-            loadData();
-        } catch (error: any) {
-            addToast(error.message || 'Error al eliminar', 'error');
+        const repudio = async () => {
+            try {
+                await apiFetch(`/api/staff/${id}`, { method: 'DELETE' });
+                addToast('Personal eliminado', 'success');
+                loadData();
+            } catch (error: any) {
+                addToast(error.message || 'Error al eliminar', 'error');
+            }
         }
+
     };
 
     const toggleService = (serviceId: string) => {
@@ -197,7 +208,7 @@ export default function StaffManagementPanel() {
                                 <p>{service.name}</p>
                             </div>
                         ))}
-                        <div className="flex center gap-05 padding-t-1">
+                        <div className="flex padding-t-1 gap-05">
                             <button onClick={handleSubmit}>
                                 {editingId ? 'Guardar cambios' : 'Crear personal'}
                             </button>

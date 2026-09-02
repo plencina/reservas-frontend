@@ -58,7 +58,7 @@ export default function Dashboard() {
     const isAdmin = staff.role === 'admin';
 
     return (
-        <div className=" flex column container gap-05 padding-b-1">
+        <div className="flex column container gap-05 padding-b-1">
 
             <div className={`sidebar ${isSidebarOpen && "open"}`}>
                 <LuSquareMenu className={styles.icon}
@@ -98,4 +98,4 @@ export default function Dashboard() {
             {activeTab === 'staff' && isAdmin && <StaffManagementPanel />}
         </div>
     );
-}  
+}   

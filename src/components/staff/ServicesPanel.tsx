@@ -82,6 +82,7 @@ export default function ServicesPanel({ currentStaff }: Props) {
     };
 
     const startEdit = (service: Service) => {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
         setForm({
             name: service.name,
             description: service.description || '',

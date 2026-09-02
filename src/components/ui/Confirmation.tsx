@@ -27,7 +27,7 @@ export default function Confirmation() {
 
     return (
         <div className="modal flex center padding-1">
-            <div className="card">
+            <div className={`card ${type}`}>
                 <h3>{title}</h3>
                 <p>{message}</p>
                 <div className="flex gap-05 padding-t-1">

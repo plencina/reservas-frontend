@@ -1,18 +1,27 @@
 import { useBookingStore } from '../../store/bookingStore';
-import { generateDates, formatDisplay } from '../../lib/utils';
+import { generateDates, formatDisplay, scrollTo } from '../../lib/utils';
 
 export default function DateSelector() {
-    const { selectedDate, setDate } = useBookingStore();
+    const { selectedDate, setDate, setStaff, setTime, setFormData } = useBookingStore();
     const dates = generateDates(); // 14 días
 
+    const select = (date: string) => {
+        setDate(date)
+        setStaff(null)
+        setTime(null)
+        setFormData({ clientName: '', clientPhone: '' })
+        scrollTo('appointment')
+    }
+
+
     return (<>
-        <h3 className="text-center padding-t-1 padding-b-1">Elegí la fecha</h3>
+        <h3 className="text-center padding-t-1 padding-b-1" id="date">Elegí la fecha</h3>
         <div className='flex wrap gap-05'>
             {dates.map((date) => (
                 <button
                     key={date}
                     className={`${selectedDate === date && "active"}`}
-                    onClick={() => setDate(date)}
+                    onClick={() => select(date)}
                 >
                     {formatDisplay(date)}
                 </button>

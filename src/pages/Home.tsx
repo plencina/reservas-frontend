@@ -1,6 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useNavStore } from '../store/navStore';
 import { SiLinkerd } from 'react-icons/si';
 import { FaArrowRight, FaArrowLeft } from 'react-icons/fa';
 import { BsPaperclip } from 'react-icons/bs';
@@ -9,7 +8,6 @@ import styles from './Home.module.css';
 export default function Home() {
     const navigate = useNavigate();
     const [redirecting, setRedirecting] = useState(false);
-    const { setData } = useNavStore();
     const [design, setDesign] = useState(0);
     const ref = useRef<HTMLDivElement>(null);
 

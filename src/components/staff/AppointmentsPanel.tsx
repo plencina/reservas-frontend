@@ -43,6 +43,8 @@ export default function AppointmentsPanel() {
 
     useEffect(() => {
         loadAppointments(0);
+        console.log('Efecto ejecutado')
+        return () => console.log('Limpieza del efecto')
     }, []);
 
     const loadMore = () => {

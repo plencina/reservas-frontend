@@ -1,30 +1,14 @@
 useTransition averiguar que es en BrowserRouter
-comentarios con !
-eliminar componente con el effecto appear
-css en cascada
-el store de navbar es resumible
-en navbar hay js resumible y el texto podria estar directo a la url con switch
-navstore eliminable
-apifetch en services hace dos request
-servicesSelector cambiar el retorno por loading a Skeleton
-Selector.tsx div con clase vacía podria ser eliminado
-if error linea 44 availableStaffSelector cualquier error podria presentar un modal y un mismo componente error
+servicesSelector cambiar el retorno por loading a Skeleton 
 bookingStore canProceedToStaff, canProceedToForm métodos que si no se usan podrían eliminarse
-availableStaffSelector.tsx isLoading y error podrian reemplazarse por Skeleton y modal
-date-selector y service-selector button con los mismos estilos, podria proveer desde index
+en general loading, isLoading y/o error podrian reemplazarse por Skeleton y modal
 ver el log de eventos del backend durante el flujo completo de una reserva
-limpiar los valores posteriores del elemento que cambie, si cambia el elemento b limpiar de b en adelante a-b-c-d -> a-b
-retorno por loading en MyAppointment que no es Skeleton
-sidebar svg con height negativo porque por blur es relativo al contenedor padre
-appointmentsPanel retorno loading sin Skeleton
-import { useNavStore } from '../store/navStore'; en que lugar tiene utilidad este componente?
+
 appointmentsPanel.tsx catch de loadAppointments en lugar de includes texto por código de error
-my-appointment definir padding bottom que se utiliza en toda la aplicacion
-gap comun .5rem
-cancelar turno y eliminar turno, en los eventos que disparan modal que eventos se pueden deshacer y cuales no
-cargar mas turnos no tiene efecto
+    es un error de trycatch q es raro
 posible agregar reset en horarios y que los devuelva al horario normal que podria ser configurado por admin,
     o hacer algo con el objeto DEFAULT  en schedules que tiene los horarios por defecto
+
 # todos los retornos loading o error que tienen css display container, reemplazar por elemento de carga
     con las propiedades css de la rubia de instagram en mg - if(loading)
 definir tipos de toast con colores
@@ -34,3 +18,4 @@ turno marcado como cancelado sin modal
 cancelar reserva y lo que pasa en backend
 login failed to fetch o NetworkError when attempting to fetch resource en /selector 
     podria armar un gestor de errores que me avise si pasa algo
+type style sin definir en Modal y en Toast, recibe la clase pero la clase no existe

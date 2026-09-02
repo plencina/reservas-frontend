@@ -14,7 +14,7 @@ export default function Toast({ id, message, type }: {
     }, [id, removeToast]);
 
     return (
-        <div className="toast blur w-100 flex center">
+        <div className={`toast blur w-100 flex center ${type}`}>
             <p>{message}</p>
         </div>
     );
