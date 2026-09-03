@@ -56,15 +56,4 @@ export interface BookingState {
     setFormData: (data: Partial<BookingForm>) => void;
     reset: () => void;
 
-    canProceedToStaff: () => boolean;
-    canProceedToForm: () => boolean;
-}
-
-
-export interface NavState {
-    title?: string;
-    description?: string;
-    setData: (data: Partial<NavState>) => void;
-    activeTab?: 'appointments' | 'services' | 'staff' | 'schedule';
-    setActiveTab: (tab: 'appointments' | 'services' | 'staff' | 'schedule') => void;
 }

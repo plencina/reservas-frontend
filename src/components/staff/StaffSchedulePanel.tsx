@@ -16,18 +16,7 @@ const DAYS = [
     { key: 'saturday', label: 'Sábado' },
     { key: 'sunday', label: 'Domingo' },
 ];
-/*
-const DEFAULT = {
-    morning: {
-        start: "08:00",
-        end: "01:00"
-    },
-    afternoon: {
-        start: "17:00",
-        end: "21:00"
-    }
-}
-    */
+
 export default function StaffSchedulePanel({ currentStaff }: Props) {
     const [schedule, setSchedule] = useState<any>({});
     const [loading, setLoading] = useState(true);
@@ -55,7 +44,6 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
     }, [staffId]);
 
     const updateDay = (day: string, field: string, value: string) => {
-        console.log(field, value)
         setSchedule((prev: any) => ({
             ...prev,
             [day]: {
@@ -84,10 +72,14 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
         return <div className="container">Cargando horario...</div>;
     }
 
-    const resetSchedule = () => {
+    const resetSchedule = (key: string, dayPeriod: string) => {
+        updateDay(key, `start${dayPeriod}`, dayPeriod == "Morning" ? "08:00" : "17:00")
+        updateDay(key, `end${dayPeriod}`, dayPeriod == "Morning" ? "13:00" : "21:00")
     }
-
     return (<>
+        <button
+            onClick={() => console.log(schedule)}
+        >ok</button>
         <h2 className="padding-b-1">Horas</h2>
         <div className="flex wrap gap-05">
             {DAYS.map(({ key, label }) => {
@@ -97,37 +89,43 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
                         <h3>{label}</h3>
                         <p>Mañana</p>
                         <div className="flex between">
-                            <div>
-                                <p>Inicio</p>
-                                <input
-                                    type="time"
-                                    value={day.startMorning || ''}
-                                    onChange={(e) => updateDay(key, 'startMorning', e.target.value)}
-                                />
+                            <p>Inicio</p>
+                            <p>Final</p>
+                        </div>
+                        <div className="flex between">
+                            <input
+                                type="time"
+                                value={day.startMorning || ''}
+                                onChange={(e) => updateDay(key, 'startMorning', e.target.value)}
+                            />
+                            <div
+                                className="icon flex center"
+                                onClick={() => resetSchedule(key, 'Morning')}>
+                                <LuTimerReset />
                             </div>
-
-                            <div>
-                                <p>Final</p>
-
-                                <input
-                                    type="time"
-                                    value={day.endMorning || ''}
-                                    onChange={(e) => updateDay(key, 'endMorning', e.target.value)}
-                                />
-                            </div>
+                            <input
+                                type="time"
+                                value={day.endMorning || ''}
+                                onChange={(e) => updateDay(key, 'endMorning', e.target.value)}
+                            />
                         </div>
                         <p className='padding-t-1'>Tarde/noche</p>
-                        <div className="flex between">
-                            <div>
+                        <div>
+                            <div className="flex between">
                                 <p>Inicio</p>
+                                <p>Final</p>
+                            </div>
+                            <div className="flex between">
                                 <input
                                     type="time"
                                     value={day.startAfternoon || ''}
                                     onChange={(e) => updateDay(key, 'startAfternoon', e.target.value)}
                                 />
-                            </div>
-                            <div>
-                                <p>Final</p>
+                                <div
+                                    className="icon flex center"
+                                    onClick={() => resetSchedule(key, 'Afternoon')}>
+                                    <LuTimerReset />
+                                </div>
                                 <input
                                     type="time"
                                     value={day.endAfternoon || ''}

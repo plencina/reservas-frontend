@@ -1,21 +1,19 @@
 useTransition averiguar que es en BrowserRouter
-servicesSelector cambiar el retorno por loading a Skeleton 
-bookingStore canProceedToStaff, canProceedToForm métodos que si no se usan podrían eliminarse
-en general loading, isLoading y/o error podrian reemplazarse por Skeleton y modal
-ver el log de eventos del backend durante el flujo completo de una reserva
 
 appointmentsPanel.tsx catch de loadAppointments en lugar de includes texto por código de error
     es un error de trycatch q es raro
-posible agregar reset en horarios y que los devuelva al horario normal que podria ser configurado por admin,
-    o hacer algo con el objeto DEFAULT  en schedules que tiene los horarios por defecto
 
-# todos los retornos loading o error que tienen css display container, reemplazar por elemento de carga
+configurar horario default desde admin panel tipo lo normal de la semana en ese local
+en StaffManagementPanel.tsx en rol podría mapear los rol que provee admin
+
+todos los retornos loading o error que tienen css display container, reemplazar por elemento de carga
     con las propiedades css de la rubia de instagram en mg - if(loading)
 definir tipos de toast con colores
-interface navState ?????????
-en StaffManagementPanel.tsx en rol podría mapear los rol que provee admin pero esto es medio late
-turno marcado como cancelado sin modal
-cancelar reserva y lo que pasa en backend
+type style sin definir en Modal y en Toast
+
+cliente no puede cancelar reserva
+
 login failed to fetch o NetworkError when attempting to fetch resource en /selector 
     podria armar un gestor de errores que me avise si pasa algo
-type style sin definir en Modal y en Toast, recibe la clase pero la clase no existe
+
+ver el log de eventos del backend durante el flujo completo de la aplicación

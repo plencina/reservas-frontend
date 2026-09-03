@@ -2,7 +2,7 @@
 import { create } from 'zustand';
 import { type BookingState, type Service, type Staff } from '../types';
 
-export const useBookingStore = create<BookingState>((set, get) => ({
+export const useBookingStore = create<BookingState>((set) => ({
     selectedService: null,
     selectedDate: null,
     selectedStaff: null,
@@ -45,13 +45,4 @@ export const useBookingStore = create<BookingState>((set, get) => ({
         formData: { clientName: '', clientPhone: '' },
     }),
 
-    canProceedToStaff: () => {
-        const { selectedService, selectedDate } = get();
-        return Boolean(selectedService && selectedDate);
-    },
-
-    canProceedToForm: () => {
-        const { selectedService, selectedDate, selectedStaff, selectedTime } = get();
-        return Boolean(selectedService && selectedDate && selectedStaff && selectedTime);
-    }
 }));

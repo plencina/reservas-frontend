@@ -155,6 +155,18 @@ Administrador
 
 .active {}
 
+.icon {
+    border: 1px solid var(--gray);
+    height: 2rem;
+    width: 3rem;
+    border-radius: 3px;
+}
+
+.icon svg {
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
 @media (max-width: 768px) {
     .sidebar {
         width: 80%;

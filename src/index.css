@@ -2,9 +2,8 @@
   --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
   --light: #fffff1;
   --dark: #444;
-  --light-gray: #f8f9fa;
-  --dark-gray: #666;
   --accent: #171717;
+  --gray: #8f8f9d;
   --card-background: white;
   --card-border: #cccc;
   --success-background: #1a533c;
@@ -193,6 +192,7 @@ button {
 }
 
 .card input[type="time"] {
+  height: 2rem;
   font-family: var(--font-inter);
   padding: .2rem;
 }
