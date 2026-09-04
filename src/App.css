@@ -167,6 +167,10 @@ Administrador
     font-size: 1.2rem;
 }
 
+.jbottom {
+    align-items: flex-end;
+}
+
 @media (max-width: 768px) {
     .sidebar {
         width: 80%;

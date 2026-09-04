@@ -16,4 +16,4 @@ cliente no puede cancelar reserva
 login failed to fetch o NetworkError when attempting to fetch resource en /selector 
     podria armar un gestor de errores que me avise si pasa algo
 
-ver el log de eventos del backend durante el flujo completo de la aplicación
+ver el log de eventos del backend durante el flujo completo de la aplicación 

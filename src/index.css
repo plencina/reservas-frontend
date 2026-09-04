@@ -195,6 +195,7 @@ button {
   height: 2rem;
   font-family: var(--font-inter);
   padding: .2rem;
+  width: 100%;
 }
 
 .card input[type="checkbox"] {
@@ -207,6 +208,10 @@ button {
 
 .red {
   background: red;
+}
+
+.orange {
+  background: orange;
 }
 
 select {
