@@ -154,7 +154,7 @@ export default function StaffManagementPanel() {
     return (
         <>
             <div className='responsive-column'>
-                <h2 className='padding-b-1'>Personal</h2>
+                <h2 className='padding-b-1'>Equipo de trabajo</h2>
                 <button
                     onClick={() => setShowForm(true)}
                 >

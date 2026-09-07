@@ -12,7 +12,7 @@ export async function apiFetch(endpoint: string, options: RequestInit = {}) {
     };
 
     if (token) {
-        (headers as any)['Authorization'] = `Bearer ${token}`;
+        (headers as Record<string, string>)['Authorization'] = `Bearer ${token}`;
     }
 
     const res = await fetch(`${API_URL}${endpoint}`, {

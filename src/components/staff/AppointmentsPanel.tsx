@@ -4,6 +4,7 @@ import { useToast } from '../../hooks/useToast';
 import { translate } from '../../lib/utils';
 import { type Appointment } from '../../types';
 import { useConfirmationStore } from '../../store/confirmationStore';
+import { sortAppointments } from '../../lib/utils';
 
 export default function AppointmentsPanel() {
     const [appointments, setAppointments] = useState<Appointment[]>([]);
@@ -16,20 +17,21 @@ export default function AppointmentsPanel() {
     const loadAppointments = async (pageNumber: number) => {
 
         try {
-            let length = appointments.length
             setLoading(true);
-            const data = await apiFetch(`/api/staff/appointments?requestNumber=${pageNumber}`);
+            let length = appointments.length
 
+            const data = await apiFetch(`/api/staff/appointments?requestNumber=${pageNumber}`);
             if (Array.isArray(data)) {
                 const map = new Map(appointments.map(b => [b._id, b]))
                 for (let element of data) {
                     map.set(element._id, element)
                 }
+                //const inOrder = sortAppointments(Array.from(map.values()))
                 setAppointments(Array.from(map.values()))
-            }
-            setHasMore(data.length === 10);
-            if (appointments.length === length) addToast('Sin nuevas reservas', 'info')
 
+                setHasMore(data.length === 10);
+                if (appointments.length === length) addToast('Sin nuevas reservas', 'info')
+            }
         } catch (error: any) {
             if (error.message?.includes('No hay más')) {
                 setHasMore(false);
@@ -105,7 +107,7 @@ export default function AppointmentsPanel() {
 
     return (<>
         <div className='flex between'>
-            <h2 className="padding-b-1">Turnos</h2>
+            <h2 className="padding-b-1">Reserva de Agenda</h2>
             <select
                 onChange={(e) => setFilter(e.target.value)}
                 id="filter">

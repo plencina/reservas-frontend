@@ -47,7 +47,7 @@ export function translate({ component, value }: { component: string; value: stri
     return dictionary[component]?.[value] || value;
 }
 
-export function sortAppointments(appointments: any[]) {
+export function sortAppointments(appointments: Appointment[]) {
     return [...appointments].sort((a, b) =>
         getTimestampFromAppointment(a) - getTimestampFromAppointment(b)
     );
@@ -67,22 +67,26 @@ export function parseDate(time: string) {
 }
 
 export function getStatus(appointments: Appointment[]) {
-    let expired = []
-    let pending = []
+    let excluded = []
+    let included = []
+
     for (const element of appointments) {
-        const positive = element.status === 'canceled' || getTimestampFromAppointment(element) < Date.now()
-        if (positive) {
+        if (getTimestampFromAppointment(element) < Date.now()) {
             element.status = 'expired'
-            expired.push(element)
-        } else { pending.push(element) }
+            excluded.push(element)
+        } else if (element.status === 'canceled') {
+            excluded.push(element)
+        } else {
+            included.push(element)
+        }
     }
-    return [expired, pending]
+    return [excluded, included]
 }
 
 export function getHeaderInformation(url: string) {
     switch (url) {
         case '/selector': return {
-            title: 'Reservar Turno',
+            title: 'bienvenido',
             description: 'Elegí tu servicio y horario',
         }
         case "/my-appointment": return {
@@ -120,20 +124,3 @@ export const formatDisplay = (dateStr: string) => {
         month: 'short',
     });
 };
-
-export const scrollTo = (id: string) => {
-    try {
-        const timeOutId = setTimeout(() => {
-            console.log('dentro del timeOut, inicio de la función')
-            const element = document.getElementById(id)
-            element && element.scrollIntoView({ behavior: 'smooth' })
-            console.log(element)
-            clearTimeout(timeOutId)
-            console.log('fin de la función')
-        }, 500)
-    } catch (error) {
-        console.log('error por try/catch')
-        console.log(error)
-    }
-
-}

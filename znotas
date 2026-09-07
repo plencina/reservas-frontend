@@ -17,3 +17,9 @@ login failed to fetch o NetworkError when attempting to fetch resource en /selec
     podria armar un gestor de errores que me avise si pasa algo
 
 ver el log de eventos del backend durante el flujo completo de la aplicación 
+
+en las respuestas 401 mostrar un modal con unica opcion aceptar que lleve a login
+el estado de los turnos los otorga el frontend y eso es de backend, el tema es con el horario del server
+
+ver si los nombres de los estados se renderizan bien y si las listas estan bien por cambiar getStatus de utils
+filtrar por catch y hacer algo con los errores

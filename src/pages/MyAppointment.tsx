@@ -8,9 +8,9 @@ import AppointmentQR from '../components/booking/AppointmentQR';
 
 export default function MyAppointment() {
     const [appointments, setAppointments] = useState<Appointment[]>([]);
+    const { addToast } = useToast();
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
-    const { addToast } = useToast();
 
     // Cargar desde localStorage
     useEffect(() => {
@@ -24,17 +24,19 @@ export default function MyAppointment() {
                 console.error('Error parsing appointments', e);
                 localStorage.removeItem('appointments');
             }
+            finally {
+                setLoading(false);
+            }
         }
-        setLoading(false);
     }, []);
 
     // Actualizar estado de los turnos pendientes
     const updateAppointmentsStatus = async () => {
         try {
-            const [expired_storage, pending_storage] = getStatus(appointments);
+            const [excluded, included] = getStatus(appointments);
 
             const updatedPending: Appointment[] = await Promise.all(
-                pending_storage.map(async (element) => {
+                included.map(async (element) => {
                     try {
                         const data = await apiFetch(`/api/appointments/${element._id}`);
                         return data;
@@ -46,11 +48,11 @@ export default function MyAppointment() {
                 })
             );
             const [expired, pending] = getStatus(updatedPending);
-            const resultList = pending.concat(expired).concat(expired_storage);
-            setAppointments(resultList);
+            const result = pending.concat(expired).concat(excluded);
+            setAppointments(result);
 
             // Actualizar también localStorage
-            localStorage.setItem('appointments', JSON.stringify(resultList));
+            localStorage.setItem('appointments', JSON.stringify(result));
 
             if (pending[0]?.status) {
                 addToast(
@@ -100,7 +102,7 @@ export default function MyAppointment() {
                 />
             ))}
         </> : <>
-            <h2>Sin reservas</h2>
+            <h3>Sin reservas</h3>
             <p>Reservá tu primer turno ahora</p>
         </>}
         <button

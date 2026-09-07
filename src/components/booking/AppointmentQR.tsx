@@ -4,17 +4,16 @@ import { useState } from 'react';
 import { useToast } from '../../hooks/useToast';
 import { useConfirmationStore } from '../../store/confirmationStore';
 import { translate, getTimestampFromAppointment } from '../../lib/utils';
-//import { AiFillCaretUp } from "react-icons/ai";
+import { type Appointment } from '../../types/index';
 
 interface Props {
-    appointment: any;
+    appointment: Appointment;
     deleteThis: (id: string) => void;
 }
 
 export default function AppointmentQR({ appointment, deleteThis }: Props) {
     const { addToast } = useToast();
     const [isCancelling, setIsCancelling] = useState(false);
-
 
     const expired = getTimestampFromAppointment(appointment) < Date.now() ||
         appointment.status === 'expired' ||
@@ -53,8 +52,7 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
         }
     };
 
-
-    const handleCancelClick = () => {
+    const handleCancel = () => {
         useConfirmationStore.getState().open({
             title: "Cancelar turno",
             message: "¿Estás seguro que deseas cancelar esta reserva?",
@@ -69,7 +67,7 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
             deleteThis(appointment._id!)
             window.scrollTo({ behavior: 'smooth', top: 0 });
         } else {
-            handleCancelClick()
+            handleCancel()
         }
     }
 
@@ -89,7 +87,7 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
                     month: 'long',
                 })}</p >
                 <p>Horario -  {appointment.startTime}</p>
-                <p>Momento de creación -  {new Date(appointment.createdAt).toLocaleDateString('es-AR', {
+                <p>Momento de creación -  {new Date(appointment.createdAt!).toLocaleDateString('es-AR', {
                     day: 'numeric',
                     month: 'long',
                     hour: '2-digit',

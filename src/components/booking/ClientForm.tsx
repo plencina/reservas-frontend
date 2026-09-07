@@ -1,10 +1,18 @@
 import { useBookingStore } from '../../store/bookingStore';
 import SubmitButton from '../booking/SubmitButton';
+import { useRef, useEffect } from "react"
 
 export default function ClientForm() {
     const { formData, setFormData } = useBookingStore()
+
+    const ref = useRef<HTMLHeadingElement>(null)
+
+    useEffect(() => {
+        if (ref.current) { ref.current.scrollIntoView({ behavior: 'smooth' }) }
+    }, [ref])
+
     return (<>
-        <h3 className="text-center padding-t-1 padding-b-05" id="form">Completá con tus datos</h3>
+        <h3 ref={ref} className="text-center padding-t-1 padding-b-05" id="form">Completá con tus datos</h3>
         <div className="form">
             <p>Nombre completo</p>
             <input

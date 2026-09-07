@@ -51,6 +51,8 @@ button {
   padding: 1rem;
   min-width: 5rem;
   max-width: 30rem;
+  opacity: 0;
+  animation: appear 1s ease forwards;
 }
 
 .small {
@@ -232,5 +234,11 @@ option {
 @media (max-width: 768px) {
   .responsive {
     width: 100%;
+  }
+}
+
+@keyframes appear {
+  to {
+    opacity: 100;
   }
 }

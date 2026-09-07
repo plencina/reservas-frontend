@@ -128,7 +128,7 @@ export default function ServicesPanel({ currentStaff }: Props) {
             </div>
 
             {showForm && isAdmin && (<div className="card form responsive">
-                <h3>Crear nuevo servicio</h3>
+                <h3>Portafolio de Servicios</h3>
                 <p>Nombre o título</p>
                 <input
                     placeholder="Corte de pelo clásico"
