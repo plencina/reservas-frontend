@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
-import { translate } from '../../lib/utils';
+import { translate, getLegibleDate } from '../../lib/utils';
 import { type Appointment } from '../../types';
 import { useConfirmationStore } from '../../store/confirmationStore';
 import { sortAppointments } from '../../lib/utils';
+
+
 
 export default function AppointmentsPanel() {
     const [appointments, setAppointments] = useState<Appointment[]>([]);
@@ -15,14 +17,15 @@ export default function AppointmentsPanel() {
     const { addToast } = useToast();
 
     const loadAppointments = async (pageNumber: number) => {
-
         try {
             setLoading(true);
             let length = appointments.length
-
             const data = await apiFetch(`/api/staff/appointments?requestNumber=${pageNumber}`);
+            console.log(data)
+
             if (Array.isArray(data)) {
                 const map = new Map(appointments.map(b => [b._id, b]))
+
                 for (let element of data) {
                     map.set(element._id, element)
                 }
@@ -42,13 +45,9 @@ export default function AppointmentsPanel() {
             setLoading(false);
         }
     };
-
     useEffect(() => {
-        loadAppointments(0);
-        console.log('Efecto ejecutado')
-        return () => console.log('Limpieza del efecto')
-    }, []);
-
+        loadAppointments(0)
+    }, [])
     const loadMore = () => {
         const nextPage = page + 1;
         hasMore && setPage(nextPage);
@@ -128,16 +127,13 @@ export default function AppointmentsPanel() {
                         <h3 className="padding-b-1">{app.serviceName}</h3>
                         <p>Cliente - {app.clientName}</p>
                         <p>Teléfono - {app.clientPhone}</p>
-                        <p>Fecha - {new Date(app.date).toLocaleDateString('es-AR', {
-                            weekday: 'long',
-                            day: 'numeric',
-                            month: 'long',
-                        })}</p>
+                        <p>Fecha - {getLegibleDate(app)}</p>
                         <p>Horario - {app.startTime} {Number(app.startTime.slice(0, 2)) > 12 ? 'PM' : 'AM'}</p>
-                        <p>Reserva creada -  {new Date(app.createdAt!).toLocaleDateString('es-AR', {
-                            day: 'numeric',
+                        <p>Reserva creada - {new Date(app.createdAt!).toLocaleDateString('es-AR', {
                             month: 'long',
+                            day: 'numeric'
                         })}</p>
+
                         <p>Profesional electo - {app.staffName}</p>
                         <p>Estado - {translate({ component: 'status', value: app.status })}</p>
                         <div className='flex gap-05 padding-t-1'>

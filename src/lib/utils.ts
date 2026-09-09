@@ -2,17 +2,21 @@
 import { type Appointment } from '../types';
 import { format } from 'date-fns';
 
+export const DAYS = [
+    { key: 'monday', label: 'Lunes' },
+    { key: 'tuesday', label: 'Martes' },
+    { key: 'wednesday', label: 'Miércoles' },
+    { key: 'thursday', label: 'Jueves' },
+    { key: 'friday', label: 'Viernes' },
+    { key: 'saturday', label: 'Sábado' },
+    { key: 'sunday', label: 'Domingo' },
+];
+
 export function calculateEndTime(startTime: string, duration: number): string {
     const [hours, minutes] = startTime.split(':').map(Number);
     const date = new Date(2025, 0, 1, hours, minutes);
     date.setMinutes(date.getMinutes() + duration);
     return format(date, 'HH:mm');
-}
-
-export function getDayName(dateStr: string): string {
-    const date = new Date(dateStr);
-    const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-    return days[date.getDay()];
 }
 
 export function hasOverlap(start1: string, end1: string, start2: string, end2: string): boolean {
@@ -115,7 +119,6 @@ export const generateDates = () => {
     return dates;
 };
 
-
 export const formatDisplay = (dateStr: string) => {
     const date = new Date(dateStr + 'T12:00:00');
     return date.toLocaleDateString('es-AR', {
@@ -124,3 +127,23 @@ export const formatDisplay = (dateStr: string) => {
         month: 'short',
     });
 };
+
+export const getLegibleDate = (app: Appointment) => {
+    const months = [
+        'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+        'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+    ];
+    const [, month, day] = app.date.split('-');
+    return `${getDayName(app.date)}, ${Number(day)} de ${months[Number(month) - 1]}`
+}
+
+export function getDayName(dateStr: string): string {
+    const [_, mm, dd] = dateStr.split('-').map(Number)
+    const date = new Date(2025, 1, 1);
+    date.setMonth(mm)
+    date.setDate(dd)
+    const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    const result = DAYS.filter(element => element.key == days[date.getDay() - 1])
+    if (!result.length) return 'Error interpretando el día'
+    return result[0].label;
+}

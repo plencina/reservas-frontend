@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
 import { LuTimerReset } from "react-icons/lu";
+import { DAYS } from '../../lib/utils';
 
 interface Props {
     currentStaff: any;
@@ -13,16 +14,6 @@ interface Day {
     startAfternoon: string,
     endAfternoon: string,
 }
-
-const DAYS = [
-    { key: 'monday', label: 'Lunes' },
-    { key: 'tuesday', label: 'Martes' },
-    { key: 'wednesday', label: 'Miércoles' },
-    { key: 'thursday', label: 'Jueves' },
-    { key: 'friday', label: 'Viernes' },
-    { key: 'saturday', label: 'Sábado' },
-    { key: 'sunday', label: 'Domingo' },
-];
 
 const TimeRow = ({ k, day, dayPeriod, update, reset }: {
     k: string, day: Day, dayPeriod: 'startMorning' | 'endMorning' | 'startAfternoon' | 'endAfternoon',
@@ -104,7 +95,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
         const schedules = {
             startMorning: "08:00",
             endMorning: "13:00",
-            startAfternoon: "13:00",
+            startAfternoon: "17:00",
             endAfternoon: "21:00"
         }
         updateDay(key, dayPeriod, schedules[dayPeriod])
