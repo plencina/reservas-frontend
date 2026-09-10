@@ -1,5 +1,5 @@
-useTransition averiguar que es en BrowserRouter
-
+//useTransition averiguar que es en BrowserRouter
+/*
 appointmentsPanel.tsx catch de loadAppointments en lugar de includes texto por código de error
     es un error de trycatch q es raro
 
@@ -7,13 +7,13 @@ configurar horario default desde admin panel tipo lo normal de la semana en ese 
 en StaffManagementPanel.tsx en rol podría mapear los rol que provee admin
 
 todos los retornos loading o error que tienen css display container, reemplazar por elemento de carga
-    con las propiedades css de la rubia de instagram en mg - if(loading)
+    con las propiedades css de la rubia de instagram en mg - if (loading)
 definir tipos de toast con colores
 type style sin definir en Modal y en Toast
 
-cliente no puede cancelar reserva
+##############################cliente no puede cancelar reserva
 
-login failed to fetch o NetworkError when attempting to fetch resource en /selector 
+login failed to fetch o NetworkError when attempting to fetch resource en / selector 
     podria armar un gestor de errores que me avise si pasa algo
 
 ver el log de eventos del backend durante el flujo completo de la aplicación 
@@ -23,3 +23,4 @@ el estado de los turnos los otorga el frontend y eso es de backend, el tema es c
 
 ver si los nombres de los estados se renderizan bien y si las listas estan bien por cambiar getStatus de utils
 filtrar por catch y hacer algo con los errores
+*/

@@ -62,14 +62,6 @@ export const getTimestampFromAppointment = (element: Appointment): number => {
     return new Date(element.date).setHours(hh, mm, 0, 0)
 }
 
-export function parseDate(time: string) {
-    const date = new Date(time)
-    return date.toLocaleDateString('es-AR', {
-        month: 'long',
-        day: 'numeric',
-    })
-}
-
 export function getStatus(appointments: Appointment[]) {
     let excluded = []
     let included = []
@@ -119,31 +111,11 @@ export const generateDates = () => {
     return dates;
 };
 
-export const formatDisplay = (dateStr: string) => {
+export const formatDisplay = (dateStr: string, type: 'short' | 'long' = 'short') => {
     const date = new Date(dateStr + 'T12:00:00');
     return date.toLocaleDateString('es-AR', {
-        weekday: 'short',
+        weekday: type,
         day: 'numeric',
-        month: 'short',
+        month: type,
     });
 };
-
-export const getLegibleDate = (app: Appointment) => {
-    const months = [
-        'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-        'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
-    ];
-    const [, month, day] = app.date.split('-');
-    return `${getDayName(app.date)}, ${Number(day)} de ${months[Number(month) - 1]}`
-}
-
-export function getDayName(dateStr: string): string {
-    const [_, mm, dd] = dateStr.split('-').map(Number)
-    const date = new Date(2025, 1, 1);
-    date.setMonth(mm)
-    date.setDate(dd)
-    const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-    const result = DAYS.filter(element => element.key == days[date.getDay() - 1])
-    if (!result.length) return 'Error interpretando el día'
-    return result[0].label;
-}

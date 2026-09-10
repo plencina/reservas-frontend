@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
-import { translate, getLegibleDate } from '../../lib/utils';
+import { translate, formatDisplay } from '../../lib/utils';
 import { type Appointment } from '../../types';
 import { useConfirmationStore } from '../../store/confirmationStore';
 import { sortAppointments } from '../../lib/utils';
-
-
 
 export default function AppointmentsPanel() {
     const [appointments, setAppointments] = useState<Appointment[]>([]);
@@ -21,7 +19,6 @@ export default function AppointmentsPanel() {
             setLoading(true);
             let length = appointments.length
             const data = await apiFetch(`/api/staff/appointments?requestNumber=${pageNumber}`);
-            console.log(data)
 
             if (Array.isArray(data)) {
                 const map = new Map(appointments.map(b => [b._id, b]))
@@ -55,7 +52,6 @@ export default function AppointmentsPanel() {
     };
 
     const updateStatus = async (id: string, status: string) => {
-
         try {
             await apiFetch(`/api/appointments/${id}`, {
                 method: 'PATCH',
@@ -127,7 +123,7 @@ export default function AppointmentsPanel() {
                         <h3 className="padding-b-1">{app.serviceName}</h3>
                         <p>Cliente - {app.clientName}</p>
                         <p>Teléfono - {app.clientPhone}</p>
-                        <p>Fecha - {getLegibleDate(app)}</p>
+                        <p>Fecha - {formatDisplay(app.date, 'long')}</p>
                         <p>Horario - {app.startTime} {Number(app.startTime.slice(0, 2)) > 12 ? 'PM' : 'AM'}</p>
                         <p>Reserva creada - {new Date(app.createdAt!).toLocaleDateString('es-AR', {
                             month: 'long',

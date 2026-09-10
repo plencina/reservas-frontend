@@ -98,4 +98,4 @@ export default function Dashboard() {
             {activeTab === 'staff' && isAdmin && <StaffManagementPanel />}
         </div>
     );
-}   
+}

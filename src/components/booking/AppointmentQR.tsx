@@ -3,7 +3,7 @@ import QRCode from 'react-qr-code';
 import { useState } from 'react';
 import { useToast } from '../../hooks/useToast';
 import { useConfirmationStore } from '../../store/confirmationStore';
-import { translate, getTimestampFromAppointment, getLegibleDate } from '../../lib/utils';
+import { translate, getTimestampFromAppointment, formatDisplay } from '../../lib/utils';
 import { type Appointment } from '../../types/index';
 
 interface Props {
@@ -81,7 +81,7 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
             <div className="padding-t-1 padding-b-1">
                 <p>Barbero/Peluquero - {appointment.staffName}</p>
                 <p>Servicio - {appointment.serviceName}</p>
-                <p>Día - {getLegibleDate(appointment)}</p >
+                <p>Día - {formatDisplay(appointment.date, 'long')}</p >
                 <p>Horario -  {appointment.startTime} {Number(appointment.startTime.split(':')[0]) < 12 ? 'AM' : 'PM'}</p>
                 <p>Momento de creación -  {new Date(appointment.createdAt!).toLocaleDateString('es-AR', {
                     day: 'numeric',
