@@ -7,8 +7,9 @@ export default function ToastContainer() {
     if (!toasts.length) return
     return (<>
         {
-            toasts.length && toasts.map((toast) => (
+            toasts.length && toasts.map((toast, index) => (
                 <Toast
+                    index={index + 1}
                     key={toast.id}
                     id={toast.id}
                     message={toast.message}

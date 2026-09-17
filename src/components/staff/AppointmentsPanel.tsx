@@ -14,7 +14,7 @@ export default function AppointmentsPanel() {
     const [filter, setFilter] = useState('all')
     const { addToast } = useToast();
 
-    const loadAppointments = async (pageNumber: number) => {
+    const loadAppointments = async (pageNumber: number = 0) => {
         try {
             setLoading(true);
             let length = appointments.length
@@ -26,8 +26,8 @@ export default function AppointmentsPanel() {
                 for (let element of data) {
                     map.set(element._id, element)
                 }
-                //const inOrder = sortAppointments(Array.from(map.values()))
-                setAppointments(Array.from(map.values()))
+                const inOrder = sortAppointments(Array.from(map.values()))
+                setAppointments(inOrder)
 
                 setHasMore(data.length === 10);
                 if (appointments.length === length) addToast('Sin nuevas reservas', 'info')
@@ -42,9 +42,11 @@ export default function AppointmentsPanel() {
             setLoading(false);
         }
     };
+
     useEffect(() => {
-        loadAppointments(0)
+        loadAppointments()
     }, [])
+
     const loadMore = () => {
         const nextPage = page + 1;
         hasMore && setPage(nextPage);

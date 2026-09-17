@@ -10,6 +10,7 @@ export default function MyAppointment() {
     const [appointments, setAppointments] = useState<Appointment[]>([]);
     const { addToast } = useToast();
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null)
     const navigate = useNavigate();
 
     // Cargar desde localStorage
@@ -21,6 +22,7 @@ export default function MyAppointment() {
                 const parsed: Appointment[] = JSON.parse(saved);
                 setAppointments(sortAppointments(parsed));
             } catch (e) {
+                setError('Error obteniendo el historial de turnos')
                 console.error('Error parsing appointments', e);
                 localStorage.removeItem('appointments');
             }
@@ -34,7 +36,6 @@ export default function MyAppointment() {
     const updateAppointmentsStatus = async () => {
         try {
             const [excluded, included] = getStatus(appointments);
-
             const updatedPending: Appointment[] = await Promise.all(
                 included.map(async (element) => {
                     try {
@@ -43,7 +44,7 @@ export default function MyAppointment() {
                     } catch (error) {
                         console.log('Error actualizando el estado de la reserva en updateAppointmentsStatus()')
                         console.log(error)
-                        return { ...element, status: 'expired' };
+                        return { ...element, status: 'error' };
                     }
                 })
             );
@@ -84,12 +85,8 @@ export default function MyAppointment() {
         localStorage.setItem('appointments', JSON.stringify(sorted));
     };
 
-    if (loading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center text-white">
-                Cargando tus turnos...
-            </div>
-        );
+    if (loading || error) {
+        return <div className="flex center w-100 "><p>{error ? error : loading ? 'Cargando reserva/s...' : ''}</p></div>;
     }
 
     return (<div className='container flex column responsive center gap-05 padding-b-1'>
@@ -111,4 +108,4 @@ export default function MyAppointment() {
         >{appointments.length > 0 ? 'Hacer otra reserva' : 'Hacer una reserva'}</button>
     </div>
     )
-} 
+}

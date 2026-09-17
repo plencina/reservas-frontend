@@ -2,10 +2,11 @@
 import { useEffect } from 'react';
 import { useToastStore } from '../../store/toastStore';
 
-export default function Toast({ id, message, type }: {
+export default function Toast({ id, message, type, index }: {
     id: number;
     message: string;
-    type: 'success' | 'error' | 'info'
+    type: 'success' | 'error' | 'info',
+    index: number
 }) {
     const { removeToast } = useToastStore()
     useEffect(() => {
@@ -14,8 +15,8 @@ export default function Toast({ id, message, type }: {
     }, [id, removeToast]);
 
     return (
-        <div className={`toast blur w-100 flex center ${type}`}>
+        <div style={{ top: `${index * 4}rem` }} className={`toast blur w-100 flex center ${type}`}>
             <p>{message}</p>
         </div>
     );
-} 
+}  

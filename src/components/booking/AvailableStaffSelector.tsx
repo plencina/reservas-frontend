@@ -1,5 +1,6 @@
 import { useBookingStore } from '../../store/bookingStore';
 import { useAvailability } from '../../hooks/useAvailability';
+import { format } from "date-fns"
 import { type Staff } from '../../types';
 import { useEffect, useRef } from "react"
 
@@ -19,17 +20,10 @@ export default function AvailableStaffSelector() {
         setFormData({ clientName: '', clientPhone: '' })
     }
 
-    if (loading) return <p>Cargando disponibilidad...</p>
-
-    if (error) {
-        return (
-            <div className="flex center column gap-05 w-100">
-                <p>{error}</p>
-                <button onClick={refetch}>
-                    Reintentar
-                </button>
-            </div>
-        );
+    if (loading || error) {
+        return <div className="flex center w-100 "><p>{error ? error : loading ? 'Cargando disponibilidad...' : ''}</p>
+            {error && <button onClick={refetch}> Reintentar </button>}
+        </div>;
     }
 
     if (availableStaff.length === 0) {
@@ -39,26 +33,31 @@ export default function AvailableStaffSelector() {
             </div>
         );
     }
+    const today = new Date(Date.now())
+    const minutes = today.getHours() * 60 + today.getMinutes()
+    const isToday = format(today, 'yyyy-MM-dd') === selectedDate
 
     return (
         <>
             <h3 ref={ref} className="text-center padding-t-1 padding-b-1"
                 id="appointment">Elegí profesional y horario</h3>
+
             {availableStaff.map((staff) => (
                 <div key={staff._id} className="w-100">
                     <p>{staff.name}</p>
                     <p className="padding-b-1">Horarios disponibles:</p>
                     <div className="flex wrap gap-05">
-                        {staff.availableSlots?.map((slot: any) => (
-                            <button
+                        {staff.availableSlots?.map((slot: string) => {
+                            const isAfter = isToday && parseInt(slot.split(':')[0]) * 60 + parseInt(slot.split(':')[1]) < minutes
+                            if (isAfter) return
+                            return <button
                                 key={slot}
                                 className={`${selectedTime === slot && "slotActive"}`}
                                 onClick={() => select(staff, slot)}
                             > {slot}
                             </button>
-                        ))}
+                        })}
                     </div>
-
                 </div>
             ))}
         </>

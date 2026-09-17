@@ -28,7 +28,7 @@ export interface Appointment {
     endTime?: string;
     clientName: string;
     clientPhone: string;
-    status: 'pending' | 'confirmed' | 'canceled' | 'paid' | 'expired';
+    status: 'pending' | 'confirmed' | 'canceled' | 'paid' | 'expired' | 'error';
     createdAt?: Date;
     by?: {
         name?: string;
@@ -57,3 +57,26 @@ export interface BookingState {
     reset: () => void;
 
 }
+
+export interface Configuration {
+    // Configuración general del sistema
+    systemStatus: 'active' | 'maintenance',
+    timezone: string,
+    // Horarios y reglas de turnos
+    defaultSchedule: {
+        workingDays: number[], // 0 domingo, 1 lunes, 2 martes, 3 miercoles, 4 jueves, 5 viernes, 6 sabado
+        startMorning: string,
+        endMorning: string,
+        startAfternoon: string,
+        endAfternoon: string,
+    }
+}
+
+/*
+export interface ErrorLog {
+    route: string,
+    method: string,
+    message: string,
+    timestamp: Date,
+}
+*/

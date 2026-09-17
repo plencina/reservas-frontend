@@ -135,10 +135,9 @@ Administrador
 }
 
 .toast {
+    position: fixed;
     font-size: var(--font-size-1);
     height: 4rem;
-    position: fixed;
-    top: 4rem;
     border-bottom: 1px solid var(--card-border);
 }
 

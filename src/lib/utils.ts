@@ -24,6 +24,7 @@ export function hasOverlap(start1: string, end1: string, start2: string, end2: s
 }
 
 export function translate({ component, value }: { component: string; value: string }) {
+    if (value === 'error') return 'Error obteniendo estado'
     const dictionary: Record<string, Record<string, string>> = {
         status: {
             pending: 'Pendiente',

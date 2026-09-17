@@ -5,7 +5,7 @@ import AppointmentsPanel from '../components/staff/AppointmentsPanel';
 import ServicesPanel from '../components/staff/ServicesPanel';
 import StaffManagementPanel from '../components/staff/StaffManagementPanel';
 import StaffSchedulePanel from '../components/staff/StaffSchedulePanel';
-import styles from './Dashboard.module.css'; // o el path que uses
+import StaffConfigPanel from '../components/staff/StaffConfigPanel'
 
 export default function Dashboard() {
     const [activeTab, setActiveTab] = useState('appointments')
@@ -39,9 +39,7 @@ export default function Dashboard() {
 
     if (!staff) {
         return (
-            <div className={styles.container}>
-                <p>Cargando panel...</p>
-            </div>
+            <p>Cargando panel...</p>
         );
     }
 
@@ -51,7 +49,7 @@ export default function Dashboard() {
         navigate('/login');
     };
 
-    const changeTab = (tab: 'appointments' | 'services' | 'staff' | 'schedule') => {
+    const changeTab = (tab: 'appointments' | 'services' | 'staff' | 'schedule' | 'config') => {
         setActiveTab(tab);
         setIsSidebarOpen(false);
     };
@@ -61,7 +59,7 @@ export default function Dashboard() {
         <div className="flex column container gap-05 padding-b-1">
 
             <div className={`sidebar ${isSidebarOpen && "open"}`}>
-                <LuSquareMenu className={styles.icon}
+                <LuSquareMenu
                     onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                 />
                 <button
@@ -88,6 +86,12 @@ export default function Dashboard() {
                 >
                     Personal
                 </button>
+                <button
+                    className={`${activeTab === 'config' && "active"}`}
+                    onClick={() => changeTab('config')}
+                >
+                    Configuración
+                </button>
                 <button onClick={handleLogout}>
                     Cerrar Sesión
                 </button>
@@ -96,6 +100,7 @@ export default function Dashboard() {
             {activeTab === 'services' && <ServicesPanel currentStaff={staff} />}
             {activeTab === 'schedule' && <StaffSchedulePanel currentStaff={staff} />}
             {activeTab === 'staff' && isAdmin && <StaffManagementPanel />}
+            {activeTab === 'config' && isAdmin && <StaffConfigPanel />}
         </div>
     );
 }

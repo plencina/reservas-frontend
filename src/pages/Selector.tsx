@@ -20,4 +20,4 @@ export default function Selector() {
             {selectedService && selectedDate && selectedStaff && selectedTime && <ClientForm />}
         </div>
     );
-}    
+}       

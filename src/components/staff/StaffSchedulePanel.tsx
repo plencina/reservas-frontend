@@ -90,6 +90,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
         return <div className="container">Cargando horario...</div>;
     }
 
+    // !!! reset horario debe recibir de api pero esta plano
     const resetSchedule = (key: string,
         dayPeriod: 'startMorning' | 'endMorning' | 'startAfternoon' | 'endAfternoon') => {
         const schedules = {

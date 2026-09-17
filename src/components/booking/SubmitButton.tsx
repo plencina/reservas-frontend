@@ -27,7 +27,6 @@ export default function SubmitButton() {
             addToast('Completá nombre y teléfono', 'error');
             return;
         }
-
         setLoading(true);
 
         try {

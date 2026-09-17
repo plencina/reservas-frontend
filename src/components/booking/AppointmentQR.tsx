@@ -5,6 +5,7 @@ import { useToast } from '../../hooks/useToast';
 import { useConfirmationStore } from '../../store/confirmationStore';
 import { translate, getTimestampFromAppointment, formatDisplay } from '../../lib/utils';
 import { type Appointment } from '../../types/index';
+const API_URL = import.meta.env.VITE_API_URL;
 
 interface Props {
     appointment: Appointment;
@@ -32,7 +33,7 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
     const triggerCancel = async () => {
         setIsCancelling(true);
         try {
-            const res = await fetch(`/api/appointments/${appointment._id}`, {
+            const res = await fetch(`${API_URL}/api/appointments/${appointment._id}`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status: 'canceled' })
@@ -43,6 +44,7 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
                 deleteThis(appointment._id!);
                 window.scrollTo({ behavior: 'smooth', top: 0 });
             } else {
+                console.log(res)
                 addToast('No se pudo cancelar el turno', 'error');
             }
         } catch {

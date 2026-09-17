@@ -31,7 +31,7 @@ export default function ServiceSelector() {
     }, []);
 
     if (loading || error) {
-        return <div className="flex center w-100 ">{error ? error : loading ? 'Cargando servicios...' : ''}</div>;
+        return <div className="flex center w-100 "><p>{error ? error : loading ? 'Cargando servicios...' : ''}</p></div>;
     }
     const select = (service: Service) => {
         reset()

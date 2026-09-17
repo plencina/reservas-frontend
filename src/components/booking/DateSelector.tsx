@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react"
 
 export default function DateSelector() {
     const { selectedDate, setDate, setStaff, setTime, setFormData } = useBookingStore();
-    const dates = generateDates(); // 14 días
+    const dates = generateDates(); // 14 días 
     const ref = useRef<HTMLHeadingElement>(null)
 
     useEffect(() => {
