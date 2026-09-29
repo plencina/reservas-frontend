@@ -45,13 +45,11 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
         if (!staffId) return;
 
         const loadSchedule = async () => {
-            console.log('fetch')
             try {
                 setLoading(true);
                 const data = await apiFetch(`/api/staff/${staffId}/schedule`);
                 setSchedule(data.defaultSchedule || data || {});
             } catch (error: any) {
-
                 addToast(error.message || 'Error al cargar horario', 'error');
             } finally {
                 setLoading(false);
@@ -103,14 +101,14 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
     }
 
     return (<>
-        <h2 className="padding-b-1">Cobertura horaria</h2>
+        <h2 className="padding-b-1">Mi Cobertura horaria</h2>
         <div className="flex wrap gap-05">
             {DAYS.map(({ key, label }) => {
                 const day = schedule[key] || {};
                 return (
-                    <div key={key} className="card">
+                    <div key={key} className="card flex column gap-05">
                         <h3>{label}</h3>
-                        <p>Desde (inicio del día)</p>
+                        <p>Horario de inicio (mañana)</p>
                         <TimeRow
                             k={key}
                             day={day}
@@ -118,7 +116,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
                             update={updateDay}
                             reset={resetSchedule}
                         />
-                        <p>Hasta (final de la mañana)</p>
+                        <p>Horario de fin (mañana)</p>
                         <TimeRow
                             k={key}
                             day={day}
@@ -126,7 +124,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
                             update={updateDay}
                             reset={resetSchedule}
                         />
-                        <p>Desde (inicio de la tarde/noche)</p>
+                        <p>Horario de inicio (tarde/noche)</p>
                         <TimeRow
                             k={key}
                             day={day}
@@ -134,7 +132,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
                             update={updateDay}
                             reset={resetSchedule}
                         />
-                        <p>Hasta (final de la tarde/noche)</p>
+                        <p>Horario de fin (tarde/noche)</p>
                         <TimeRow
                             k={key}
                             day={day}

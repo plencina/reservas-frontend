@@ -3,7 +3,6 @@ import { useToast } from '../../hooks/useToast';
 import { useState, useEffect } from "react"
 import { type Configuration } from '../../types';
 
-
 export default function ConfigPanel() {
     const [error, setError] = useState<string | null>(null)
     const [isLoading, setIsLoading] = useState<boolean>(false)
@@ -19,57 +18,50 @@ export default function ConfigPanel() {
     const { addToast } = useToast()
     const days = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
 
-    const saveConfig = async () => {
-        try {
-            const response = await apiFetch('/api/staff/config', {
-                method: 'POST',
-                body: JSON.stringify({ systemStatus, timezone, defaultSchedule })
-            })
-            if (response.success) {
-                addToast('Guardado con éxito', 'success')
-            } else {
-                throw 'Error guardando configuración'
-            }
-
-        } catch (e: any) {
-            console.error(e)
-            addToast(e || 'Error guardando configuración', 'error')
-            setError(e || 'Error guardando la configuración')
-        } finally {
-            setIsLoading(false)
-        }
-    }
-
     useEffect(() => {
         const getConfig = async () => {
             setIsLoading(true)
             try {
-                const data = await apiFetch('/api/staff/config', {
-                    method: 'POST',
-                    body: JSON.stringify({ systemStatus, timezone, defaultSchedule })
-                })
-                if (data.success) {
-                    setSystemStatus(data.systemStatus)
-                    setTimezone(data.timezone)
-                    setDefaultSchedule(data.defaultSchedule)
-                } else {
-                    console.log(data)
-                    throw 'Error obteniendo datos'
-                }
-            } catch (e: any) {
-                console.error(e)
-                addToast(e || 'Error obteniendo datos de configuración', 'error')
+                const data = await apiFetch('/api/staff/config')
+                setSystemStatus(data.systemStatus)
+                setTimezone(data.timezone)
+                setDefaultSchedule(data.defaultSchedule)
+            } catch (error: any) {
+                console.error(error)
+                addToast(error.message || 'Error al cargar configuración', 'error');
             } finally {
-                // loading false
+                setIsLoading(false)
             }
         }
         getConfig()
     }, [])
 
+    const saveConfig = async () => {
+        try {
+            await apiFetch('/api/staff/config', {
+                method: 'PUT',
+                body: JSON.stringify({ systemStatus, timezone, defaultSchedule })
+            })
+            addToast('Guardado con éxito', 'success')
+        } catch (e: any) {
+            console.error(e)
+            addToast(e || 'Error guardando configuración', 'error')
+        } finally {
+            setIsLoading(false)
+        }
+    }
 
     // revisar bien esto y definir con el endpoint
     // agregar el model ErrorLog y definir en que parte es buena practica usar esto
     // observar que el backend tiene la voluntad de presentar los datos que recibe
+
+    const toggleDay = (weekDay: number) => {
+        if (!defaultSchedule.workingDays.includes(weekDay)) {
+            setDefaultSchedule({ ...defaultSchedule, workingDays: [...defaultSchedule.workingDays, weekDay].sort() })
+        } else {
+            setDefaultSchedule({ ...defaultSchedule, workingDays: defaultSchedule.workingDays.filter(e => e !== weekDay) })
+        }
+    }
 
     if (isLoading || error) {
         return <div className="flex center w-100 "><p>{error ? error : isLoading ? 'Cargando configuración...' : ''}</p>
@@ -85,7 +77,8 @@ export default function ConfigPanel() {
             <h3>Días laborales</h3>
             <div className='flex wrap gap-05'>
                 {days.map((day, index) => <button
-                    className={defaultSchedule.workingDays.indexOf(index) ? 'selected' : ''}
+                    onClick={() => toggleDay(index)}
+                    className={`${defaultSchedule.workingDays.includes(index) && 'selected'}`}
                     key={index + 20}>
                     {day}
                 </button>)}

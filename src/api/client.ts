@@ -1,13 +1,17 @@
 const API_URL = import.meta.env.VITE_API_URL;
+const CLIENT_ID = import.meta.env.VITE_CLIENT_ID;
 
 function getToken() {
     return localStorage.getItem('staff-token');
 }
 
 export async function apiFetch(endpoint: string, options: RequestInit = {}) {
+    console.log(API_URL, CLIENT_ID)
+    if (!API_URL || !CLIENT_ID) throw new Error('Error obteniendo variables de entorno')
     const token = getToken();
     const headers: HeadersInit = {
         'Content-Type': 'application/json',
+        'X-Client-ID': CLIENT_ID,
         ...options.headers,
     };
 

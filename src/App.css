@@ -5,10 +5,15 @@
     height: 4rem;
     border-bottom: 1px solid var(--card-border);
     z-index: 2 !important;
+    padding-left: 1rem;
+}
+
+.y-center {
+    align-items: center;
 }
 
 .navbar div h3 {
-    height: calc(var(--font-size-2) + .2rem);
+    height: calc(var(--font-size-2) + .3rem);
     padding: 0;
 }
 
@@ -152,8 +157,6 @@ Administrador
     max-width: 12rem;
 }
 
-.active {}
-
 .icon {
     border: 1px solid var(--gray);
     height: 2rem;
@@ -162,12 +165,19 @@ Administrador
 }
 
 .icon svg {
-    color: var(--accent);
+    color: #444;
     font-size: 1.2rem;
 }
 
 .jbottom {
     align-items: flex-end;
+}
+
+.selected {
+    border-radius: 4px;
+    border: 1px solid #cccc;
+    background: white;
+    color: black;
 }
 
 @media (max-width: 768px) {

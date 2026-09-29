@@ -1,8 +1,8 @@
 /*
-  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-inter: 'Ubuntu';
 */
 :root {
-  --font-inter: 'Ubuntu';
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
   --light: #fffff1;
   --dark: #444;
   --accent: #171717;

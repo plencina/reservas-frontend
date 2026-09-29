@@ -83,7 +83,7 @@ export function getStatus(appointments: Appointment[]) {
 export function getHeaderInformation(url: string) {
     switch (url) {
         case '/selector': return {
-            title: 'bienvenido',
+            title: 'Bienvenido',
             description: 'Elegí tu servicio y horario',
         }
         case "/my-appointment": return {
