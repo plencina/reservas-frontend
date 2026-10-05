@@ -6,7 +6,6 @@ function getToken() {
 }
 
 export async function apiFetch(endpoint: string, options: RequestInit = {}) {
-    console.log(API_URL, CLIENT_ID)
     if (!API_URL || !CLIENT_ID) throw new Error('Error obteniendo variables de entorno')
     const token = getToken();
     const headers: HeadersInit = {

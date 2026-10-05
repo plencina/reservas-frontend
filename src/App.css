@@ -126,24 +126,18 @@ Administrador
 
 .modal {
     position: fixed;
-    top: 0;
-    height: 100vh;
+    top: 4rem;
+    left: 0;
+    height: calc(100vh - 4rem);
     width: 100%;
-    backdrop-filter: blur(5px);
     z-index: 3;
+    overflow-y: scroll;
 }
 
 .modal span {
     padding-top: 1rem;
     display: flex;
     gap: .5rem;
-}
-
-.toast {
-    position: fixed;
-    font-size: var(--font-size-1);
-    height: 4rem;
-    border-bottom: 1px solid var(--card-border);
 }
 
 .responsive-column {
@@ -178,6 +172,16 @@ Administrador
     border: 1px solid #cccc;
     background: white;
     color: black;
+}
+
+.border-top {
+    border-top: 1px solid #cccc;
+}
+
+.info {
+    position: absolute;
+    top: 0;
+    right: 0;
 }
 
 @media (max-width: 768px) {

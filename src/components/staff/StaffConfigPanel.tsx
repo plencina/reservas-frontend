@@ -22,7 +22,7 @@ export default function ConfigPanel() {
         const getConfig = async () => {
             setIsLoading(true)
             try {
-                const data = await apiFetch('/api/staff/config')
+                const data = await apiFetch('/api/config')
                 setSystemStatus(data.systemStatus)
                 setTimezone(data.timezone)
                 setDefaultSchedule(data.defaultSchedule)
@@ -38,7 +38,7 @@ export default function ConfigPanel() {
 
     const saveConfig = async () => {
         try {
-            await apiFetch('/api/staff/config', {
+            await apiFetch('/api/config', {
                 method: 'PUT',
                 body: JSON.stringify({ systemStatus, timezone, defaultSchedule })
             })

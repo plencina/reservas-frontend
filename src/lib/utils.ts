@@ -3,13 +3,13 @@ import { type Appointment } from '../types';
 import { format } from 'date-fns';
 
 export const DAYS = [
+    { key: 'sunday', label: 'Domingo' },
     { key: 'monday', label: 'Lunes' },
     { key: 'tuesday', label: 'Martes' },
     { key: 'wednesday', label: 'Miércoles' },
     { key: 'thursday', label: 'Jueves' },
     { key: 'friday', label: 'Viernes' },
     { key: 'saturday', label: 'Sábado' },
-    { key: 'sunday', label: 'Domingo' },
 ];
 
 export function calculateEndTime(startTime: string, duration: number): string {

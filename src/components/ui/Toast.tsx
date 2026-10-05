@@ -15,8 +15,8 @@ export default function Toast({ id, message, type, index }: {
     }, [id, removeToast]);
 
     return (
-        <div style={{ top: `${index * 4}rem` }} className={`toast blur w-100 flex center ${type}`}>
+        <div style={{ top: `${index * 4}rem` }} className={`toast flex center blur ${type}`}>
             <p>{message}</p>
         </div>
     );
-}  
+}

@@ -38,6 +38,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
     const [schedule, setSchedule] = useState<any>({});
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
+    const [byDefault, setByDefault] = useState()
     const { addToast } = useToast();
     const staffId = currentStaff?.id || currentStaff?._id;
 
@@ -48,7 +49,12 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
             try {
                 setLoading(true);
                 const data = await apiFetch(`/api/staff/${staffId}/schedule`);
-                setSchedule(data.defaultSchedule || data || {});
+                if (data.staffMember) {
+                    setSchedule(data.staffMember)
+                }
+                if (data.byDefault) {
+                    setByDefault(data.byDefault)
+                }
             } catch (error: any) {
                 addToast(error.message || 'Error al cargar horario', 'error');
             } finally {
@@ -92,10 +98,10 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
     const resetSchedule = (key: string,
         dayPeriod: 'startMorning' | 'endMorning' | 'startAfternoon' | 'endAfternoon') => {
         const schedules = {
-            startMorning: "08:00",
-            endMorning: "13:00",
-            startAfternoon: "17:00",
-            endAfternoon: "21:00"
+            startMorning: byDefault?.[dayPeriod] || "08:00",
+            endMorning: byDefault?.[dayPeriod] || "13:00",
+            startAfternoon: byDefault?.[dayPeriod] || "17:00",
+            endAfternoon: byDefault?.[dayPeriod] || "21:00"
         }
         updateDay(key, dayPeriod, schedules[dayPeriod])
     }

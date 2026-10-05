@@ -5,7 +5,7 @@ import { useToast } from '../../hooks/useToast';
 import { useConfirmationStore } from '../../store/confirmationStore';
 import { translate, getTimestampFromAppointment, formatDisplay } from '../../lib/utils';
 import { type Appointment } from '../../types/index';
-const API_URL = import.meta.env.VITE_API_URL;
+import { apiFetch } from '../../api/client';
 
 interface Props {
     appointment: Appointment;
@@ -16,9 +16,9 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
     const { addToast } = useToast();
     const [isCancelling, setIsCancelling] = useState(false);
 
-    const expired = getTimestampFromAppointment(appointment) < Date.now() ||
-        appointment.status === 'expired' ||
-        appointment.status === 'canceled'
+    const expired = appointment.status === 'expired' ||
+        appointment.status === 'canceled' ||
+        getTimestampFromAppointment(appointment) < Date.now()
 
     const qrValue = JSON.stringify({
         appointmentId: appointment._id,
@@ -33,22 +33,15 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
     const triggerCancel = async () => {
         setIsCancelling(true);
         try {
-            const res = await fetch(`${API_URL}/api/appointments/${appointment._id}`, {
+            await apiFetch(`/api/appointments/${appointment._id}`, {
                 method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ status: 'canceled' })
-            });
-
-            if (res.ok) {
-                addToast('Turno cancelado correctamente', 'success');
-                deleteThis(appointment._id!);
-                window.scrollTo({ behavior: 'smooth', top: 0 });
-            } else {
-                console.log(res)
-                addToast('No se pudo cancelar el turno', 'error');
-            }
+            })
+            addToast('Turno cancelado correctamente', 'success');
+            deleteThis(appointment._id!);
+            window.scrollTo({ behavior: 'smooth', top: 0 });
         } catch {
-            addToast('Error de conexión', 'error');
+            addToast('No se pudo cancelar el turno, intente más tarde', 'error');
         } finally {
             setIsCancelling(false);
         }
@@ -73,6 +66,10 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
         }
     }
 
+    const ampm = Number(appointment.startTime.split(':')[0]) < 12 ? 'AM' : 'PM';
+    const durationhs = Number(appointment.endTime?.split(':')[0]) - Number(appointment.startTime?.split(':')[0])
+    const durationmins = Number(appointment.endTime?.split(':')[1]) - Number(appointment.startTime?.split(':')[1])
+
     return (
         <div className="card">
             <h2 className="text-center">{expired ? 'Reserva expirada' : 'The Salon'}</h2>
@@ -81,10 +78,11 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
                 <QRCode value={qrValue} size={260} />
             </div>
             <div className="padding-t-1 padding-b-1">
-                <p>Barbero/Peluquero - {appointment.staffName}</p>
+                <p>Profesional electo - {appointment.staffName}</p>
                 <p>Servicio - {appointment.serviceName}</p>
                 <p>Día - {formatDisplay(appointment.date, 'long')}</p >
-                <p>Horario -  {appointment.startTime} {Number(appointment.startTime.split(':')[0]) < 12 ? 'AM' : 'PM'}</p>
+                <p>Horario -  {appointment.startTime} {ampm} / {appointment.endTime} {ampm}</p>
+                <p>Duración - {`${durationhs && (`${durationhs} hora${durationhs > 1 ? 's' : ''}`)}`}{`${durationmins > 1 ? `, ${durationmins} minutos` : ''}`}</p>
                 <p>Momento de creación -  {new Date(appointment.createdAt!).toLocaleDateString('es-AR', {
                     day: 'numeric',
                     month: 'long',
