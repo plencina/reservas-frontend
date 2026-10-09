@@ -42,6 +42,8 @@ export default function SubmitButton() {
                 serviceDuration: selectedService.duration,
             };
 
+            console.log(payload)
+
             const data = await apiFetch('/api/appointments', {
                 method: 'POST',
                 body: JSON.stringify(payload),

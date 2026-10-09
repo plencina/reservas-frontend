@@ -2,14 +2,16 @@ import { useBookingStore } from '../../store/bookingStore';
 import SubmitButton from '../booking/SubmitButton';
 import { useRef, useEffect } from "react"
 
-export default function ClientForm() {
+export default function ClientForm({ hll }: { hll: number }) {
     const { formData, setFormData } = useBookingStore()
 
     const ref = useRef<HTMLHeadingElement>(null)
 
     useEffect(() => {
-        if (ref.current) { ref.current.scrollIntoView({ behavior: 'smooth' }) }
-    }, [ref])
+        if (ref.current) {
+            window.scrollTo({ top: (ref.current.offsetTop - 16 * 4), behavior: 'smooth' })
+        }
+    }, [ref.current, hll])
 
     return (<>
         <h3 ref={ref} className="text-center padding-t-1 padding-b-05" id="form">Completá con tus datos</h3>

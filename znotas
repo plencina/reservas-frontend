@@ -1,16 +1,11 @@
 //useTransition a lo ultimo podria agregar animaciones
-// appointmentQR tiene el import de la variable de entorno que le quiero preguntar a internet si es buena practica
 /*
 lo principal parece ser generar un log de cualquier error:
     hacer api propia que recibe la informacion de las unidades, aparte de las unidades
-    recibe desde frontend o backend
-    es importante definir si cada instancia tiene su propio frontend y su propio backend o hacer un backend
-    que tenga hasta un límite de instancias, eso es lo más económico
-    para pensar: podria haber identificador por instancia que defina
     filtro por catch para buscar errores
 
-configurar horario default desde admin panel tipo lo normal de la semana en ese local
 en StaffManagementPanel.tsx en rol podría mapear los rol que provee admin
+agregar rol al objeto de configuracion que es un arreglo de texto y esto agregable y eliminable solo por admin
 
 todos los retornos loading o error que tienen css display container, reemplazar por elemento de carga
     con las propiedades css de la rubia de instagram en mg - if (loading)
@@ -20,25 +15,11 @@ type style sin definir en Modal y en Toast
 login failed to fetch o NetworkError when attempting to fetch resource en / selector 
     podria armar un gestor de errores que me avise si pasa algo
 
-ver el log de eventos del backend durante el flujo completo de la aplicación 
-
 en las respuestas 401 mostrar un modal con unica opcion aceptar que lleve a login
-el estado de los turnos los otorga el frontend y eso es de backend, el tema es con el horario del server
 
 ver si los nombres de los estados se renderizan bien y si las listas estan bien por cambiar getStatus de utils
-filtrar por catch y hacer algo con los errores
 
-// !!! reset horario debe recibir de api pero esta plano
-agregar by en dashboard item list
-
-zona horaria medio fruta
-dias laborales medio fruta
 probar errores de red en cada fetch
-by (quien eliminó el turno) en reserva de agenda
-en api/appointments/id, al momento de cancelar el turno desde cliente el server devuelve el objeto completo, esto puede ser util si
-lo actualiza en staff pero sino podria no devolverse porque es informacion del server que el cliente no necesita
-la manera de los botones opcionales por agregar que lo cancelado se pueda volver a pendiente por cancelar por error
-es medio sucio, esto se puede pensar bien y hacer mas limpio
-modal es la clase para hacer un menu aparte o no se porque capaz ese menu frustre al cliente porque tiene muchos botones y opciones
-y agrega responsabilidad y el joven nunca quiere responsabilidad
+
+ver el log de eventos del backend durante el flujo completo de la aplicación 
 */

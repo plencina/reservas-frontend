@@ -53,15 +53,30 @@ export function translate({ component, value }: { component: string; value: stri
 }
 
 export function sortAppointments(appointments: Appointment[]) {
-    return [...appointments].sort((a, b) =>
+    const sortedByTimestamp = [...appointments].sort((a, b) =>
         getTimestampFromAppointment(a) - getTimestampFromAppointment(b)
     );
+    let useless: Appointment[] = []
+    const useful = sortedByTimestamp.filter(element => {
+        if (element.status === 'pending' || element.status === 'confirmed') {
+            return element
+        } else {
+            useless.push(element)
+        }
+    })
+    return useful.concat(useless)
 }
 
-export const getTimestampFromAppointment = (element: Appointment): number => {
-    const [hh, mm] = element.startTime.split(':').map(Number)
-    return new Date(element.date).setHours(hh, mm, 0, 0)
-}
+export const getTimestampFromAppointment = (element: any): number => {
+    const [hh, mm] = element.startTime.split(':').map(Number);
+    const [y, m, d] = element.date.split('-')
+    const date = new Date()
+    date.setFullYear(y)
+    date.setMonth(m)
+    date.setDate(d)
+    date.setHours(hh, mm, 0, 0);
+    return date.getTime()
+};
 
 export function getStatus(appointments: Appointment[]) {
     let excluded = []
@@ -100,14 +115,13 @@ export function getHeaderInformation(url: string) {
 }
 
 export const generateDates = () => {
-    const dates: string[] = [];
+    const dates = [];
     const today = new Date();
-
     for (let i = 0; i < 14; i++) {
         const date = new Date(today);
         date.setDate(today.getDate() + i);
         const formatted = date.toISOString().split('T')[0]; // YYYY-MM-DD
-        dates.push(formatted);
+        dates.push({ formatted, day: date.getDay() });
     }
     return dates;
 };

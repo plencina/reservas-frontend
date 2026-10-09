@@ -4,15 +4,17 @@ import { format } from "date-fns"
 import { type Staff } from '../../types';
 import { useEffect, useRef } from "react"
 
-export default function AvailableStaffSelector() {
+export default function AvailableStaffSelector({ hll }: { hll: number }) {
     const { selectedDate, selectedService, selectedTime, setStaff, setTime, setFormData } = useBookingStore();
     const { availableStaff, loading, error, refetch } = useAvailability(selectedDate!, selectedService?._id!, selectedService?.duration!);
 
     const ref = useRef<HTMLHeadingElement>(null)
 
     useEffect(() => {
-        if (ref.current) { ref.current.scrollIntoView({ behavior: 'smooth' }) }
-    }, [ref])
+        if (ref.current) {
+            window.scrollTo({ top: (ref.current.offsetTop - 16 * 4), behavior: 'smooth' })
+        }
+    }, [ref.current, hll])
 
     const select = (staff: Staff, time: string) => {
         setStaff(staff);
@@ -39,12 +41,11 @@ export default function AvailableStaffSelector() {
 
     return (
         <>
-            <h3 ref={ref} className="text-center padding-t-1 padding-b-1"
+            <h3 ref={ref} className="text-center padding-t-1"
                 id="appointment">Elegí profesional y horario</h3>
-
             {availableStaff.map((staff) => (
                 <div key={staff._id} className="w-100">
-                    <p>{staff.name}</p>
+                    <p className="padding-t-1">{staff.name}</p>
                     <p className="padding-b-1">Horarios disponibles:</p>
                     <div className="flex wrap gap-05">
                         {staff.availableSlots?.map((slot: string) => {

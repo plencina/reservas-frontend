@@ -16,7 +16,7 @@ export default function ConfigPanel() {
         endAfternoon: "21:00",
     })
     const { addToast } = useToast()
-    const days = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
+    const days = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 
     useEffect(() => {
         const getConfig = async () => {
@@ -51,9 +51,7 @@ export default function ConfigPanel() {
         }
     }
 
-    // revisar bien esto y definir con el endpoint
     // agregar el model ErrorLog y definir en que parte es buena practica usar esto
-    // observar que el backend tiene la voluntad de presentar los datos que recibe
 
     const toggleDay = (weekDay: number) => {
         if (!defaultSchedule.workingDays.includes(weekDay)) {

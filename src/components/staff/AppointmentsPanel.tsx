@@ -30,11 +30,10 @@ export default function AppointmentsPanel() {
 
             if (Array.isArray(data)) {
                 const map = new Map(appointments.map(b => [b._id, b]))
-
                 for (let element of data) {
                     map.set(element._id, element)
                 }
-                const inOrder = sortAppointments(Array.from(map.values()))
+                const inOrder = sortAppointments(Array.from(map.values())) as Appointment[]
                 setAppointments(inOrder)
 
                 setHasMore(data.length === 10);
@@ -80,7 +79,6 @@ export default function AppointmentsPanel() {
     };
 
     const deleteAppointment = async (id: string) => {
-
         useConfirmationStore.getState().open({
             title: "Eliminar turno",
             message: "¿Estás seguro? Esta acción no se puede deshacer.",
@@ -105,20 +103,6 @@ export default function AppointmentsPanel() {
 
     if (loading && appointments.length === 0) {
         return <div>Cargando turnos...</div>;
-    }
-
-    const restore = async (app: Appointment) => {
-        try {
-            await apiFetch(`/api/appointments/${app._id}`, {
-                method: 'PATCH',
-                body: JSON.stringify({ status: 'pending' })
-            })
-            addToast('Estado actualizado', 'success')
-            const elements = appointments.map(it => it._id === app._id ? { ...it, status: "pending" as 'pending' } : it)
-            setAppointments(elements)
-        } catch (error) {
-            addToast('Error actualizando estado', 'error')
-        }
     }
 
     const filteredAppointments = appointments
@@ -177,15 +161,15 @@ export default function AppointmentsPanel() {
                                         <h3 className="padding-b-1">Información completa de la reserva</h3>
                                         <p>Fecha de creación: {legibleDate(app.createdAt!)}</p>
                                         <p>Tipo de servicio : {app.serviceName}</p>
+                                        <p>Fecha de la reserva: {app.date}</p>
                                         <p>Horario de la reserva: {app.startTime} - {app.endTime}</p>
                                         <p>Nombre del cliente: {app.clientName}</p>
                                         <p>Teléfono del cliente: {app.clientPhone}</p>
                                         <p>Personal electo: {app.staffName}</p>
-                                        <p>Estado: {app.status}</p>
+                                        <p>Estado: {translate({ component: 'status', value: app.status }).toLocaleLowerCase()}</p>
                                         {
                                             app.by && <>
                                                 <p>Reserva cancelada por: {app.by.name!}</p>
-                                                <p>Rol del staff: {app.by.role}</p>
                                                 <p>Fecha y horario de cancelación: {legibleDate(app.by.moment!)}</p>
                                             </>
                                         }
