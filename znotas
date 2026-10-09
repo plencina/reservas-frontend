@@ -1,5 +1,11 @@
 //useTransition a lo ultimo podria agregar animaciones
 /*
+
+en home get config permite o no booking -> hacer
+hay un monton de fetch que se repiten, los de booking está bien pero los de configuraciones estáticas podria
+acoplarse a algún estado global
+
+
 lo principal parece ser generar un log de cualquier error:
     hacer api propia que recibe la informacion de las unidades, aparte de las unidades
     filtro por catch para buscar errores
@@ -21,5 +27,5 @@ ver si los nombres de los estados se renderizan bien y si las listas estan bien 
 
 probar errores de red en cada fetch
 
-ver el log de eventos del backend durante el flujo completo de la aplicación 
+ver el log de eventos del backend durante el flujo completo de la aplicación
 */

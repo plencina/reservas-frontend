@@ -15,7 +15,7 @@ const legibleDate = (date: string | Date) => new Date(date).toLocaleDateString('
 
 export default function AppointmentsPanel() {
     const [appointments, setAppointments] = useState<Appointment[]>([]);
-    const [options, setOptions] = useState<boolean>(false)
+    const [options, setOptions] = useState<Appointment | null>(null)
     const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(0);
     const [hasMore, setHasMore] = useState(false);
@@ -152,31 +152,32 @@ export default function AppointmentsPanel() {
                                         app.status == 'expired' ? 'Expiró' :
                                             app.status == 'paid' ? 'Cobrado' :
                                                 app.status == 'confirmed' ? 'Confirmado' :
-                                                    'Trabajo realizado'}
+                                                    'Error obteniendo estado'}
                             </button>
+
                             {
                                 options &&
                                 <div className="modal blur flex center">
                                     <div className="card flex column">
                                         <h3 className="padding-b-1">Información completa de la reserva</h3>
-                                        <p>Fecha de creación: {legibleDate(app.createdAt!)}</p>
-                                        <p>Tipo de servicio : {app.serviceName}</p>
-                                        <p>Fecha de la reserva: {app.date}</p>
-                                        <p>Horario de la reserva: {app.startTime} - {app.endTime}</p>
-                                        <p>Nombre del cliente: {app.clientName}</p>
-                                        <p>Teléfono del cliente: {app.clientPhone}</p>
-                                        <p>Personal electo: {app.staffName}</p>
-                                        <p>Estado: {translate({ component: 'status', value: app.status }).toLocaleLowerCase()}</p>
+                                        <p>Fecha de creación: {legibleDate(options.createdAt!)}</p>
+                                        <p>Tipo de servicio : {options.serviceName}</p>
+                                        <p>Fecha de la reserva: {options.date}</p>
+                                        <p>Horario de la reserva: {options.startTime} - {options.endTime}</p>
+                                        <p>Nombre del cliente: {options.clientName}</p>
+                                        <p>Teléfono del cliente: {options.clientPhone}</p>
+                                        <p>Personal electo: {options.staffName}</p>
+                                        <p>Estado: {translate({ component: 'status', value: options.status }).toLocaleLowerCase()}</p>
                                         {
-                                            app.by && <>
-                                                <p>Reserva cancelada por: {app.by.name!}</p>
-                                                <p>Fecha y horario de cancelación: {legibleDate(app.by.moment!)}</p>
+                                            options.by && <>
+                                                <p>Reserva cancelada por: {options.by.name!}</p>
+                                                <p>Fecha y horario de cancelación: {legibleDate(options.by.moment!)}</p>
                                             </>
                                         }
                                         <div className="flex column gap-05 padding-t-1">
-                                            <select value={app.status} name="estado" onChange={(e) => {
-                                                setOptions(false)
+                                            <select value={options.status} name="estado" onChange={(e) => {
                                                 updateStatus(app._id!, e.target.value)
+                                                setOptions(null)
                                             }}>
                                                 <option value="pending">Pendiente</option>
                                                 <option value="confirmed">Confirmado</option>
@@ -185,13 +186,13 @@ export default function AppointmentsPanel() {
                                                 <option value="expired">Expirado</option>
                                             </select>
                                             <button
-                                                onClick={() => setOptions(false)}>Aceptar</button>
+                                                onClick={() => setOptions(null)}>Aceptar</button>
                                         </div>
                                     </div>
                                 </div>
                             }
                             <button
-                                onClick={() => setOptions(true)}
+                                onClick={() => setOptions(app)}
                                 className="info flex column center"
                             >+ info</button>
                             <button
