@@ -14,12 +14,12 @@ export default function ClientForm({ hll }: { hll: number }) {
     }, [ref.current, hll])
 
     return (<>
-        <h3 ref={ref} className="text-center padding-t-1 padding-b-05" id="form">Completá con tus datos</h3>
+        <h3 ref={ref} className="text-center padding-t-1 padding-b-05" id="form">Tu información</h3>
         <div className="form">
             <p>Nombre completo</p>
             <input
                 type="text"
-                placeholder="Rebecca Purple"
+                placeholder="Roberto Carlos"
                 value={formData.clientName}
                 onChange={(e) => setFormData({ clientName: e.target.value })}
                 required
@@ -32,7 +32,7 @@ export default function ClientForm({ hll }: { hll: number }) {
                 onChange={(e) => setFormData({ clientPhone: e.target.value })}
                 required
             />
-            <p>Tus datos se guardan totalmente cifrados</p>
+            <p>Estos datos se guardan cifrados</p>
             <SubmitButton />
         </div>
     </>

@@ -23,7 +23,7 @@ export default function StaffManagementPanel() {
         name: '',
         username: '',
         password: '',
-        role: 'empleado',
+        role: 'staff',
         servicesProvided: [] as string[],
     });
 
@@ -168,14 +168,14 @@ export default function StaffManagementPanel() {
                         <h3>Crear cuenta</h3>
                         <p>Nombre completo</p>
                         <input
-                            placeholder="Rebecca Purple"
+                            placeholder="Roberto Carlos"
                             value={form.name}
                             onChange={(e) => setForm({ ...form, name: e.target.value })}
                             required
                         />
                         <p>Usuario</p>
                         <input
-                            placeholder="rebeccap"
+                            placeholder="rcarlos"
                             value={form.username}
                             onChange={(e) => setForm({ ...form, username: e.target.value })}
                             required
@@ -193,7 +193,7 @@ export default function StaffManagementPanel() {
                             value={form.role}
                             onChange={(e) => setForm({ ...form, role: e.target.value })}
                         >
-                            <option value="empleado">Empleado</option>
+                            <option value="staff">Staff/empleado</option>
                             <option value="admin">Administrador</option>
                         </select>
 

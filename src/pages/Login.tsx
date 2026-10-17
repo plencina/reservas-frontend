@@ -36,7 +36,7 @@ export default function Login() {
     return (
         <div className='container responsive padding-t-1'>
             <div className='card form m-center'>
-                <h3 className='text-center'>The Salon</h3>
+                <h3 className='text-center'>Hermes</h3>
                 <p className="text-center padding-0">Iniciar sesión como personal</p>
                 <p>Usuario</p>
                 <input

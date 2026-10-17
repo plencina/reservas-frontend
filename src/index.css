@@ -3,6 +3,13 @@
 */
 :root {
   --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --font-gloock: 'Gloock', system-ui, -apple-system, sans-serif;
+  --font-1: 'Cinzel';
+  --font-2: 'Bodoni Moda';
+  --font-3: 'Playfair Display';
+
+
   --light: #fffff1;
   --dark: #444;
   --accent: #171717;
@@ -28,7 +35,6 @@
 
 body {
   font-family: var(--font-inter);
-  padding-top: 5rem;
   line-height: 1.6;
 }
 

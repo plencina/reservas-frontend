@@ -34,11 +34,11 @@ export function translate({ component, value }: { component: string; value: stri
             expired: 'Expirado'
         },
         status_toast: {
-            pending: 'Su reserva está pendiente',
-            confirmed: 'Su reserva fué confirmada',
+            pending: 'Reserva pendiente',
+            confirmed: 'Reserva confirmada',
             canceled: 'Reserva cancelada',
             paid: 'Turno finalizado',
-            expired: 'Su reserva expiró'
+            expired: 'Reserva expirada'
         },
         filter: {
             all: 'Todas las reservas',

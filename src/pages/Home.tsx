@@ -1,9 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { SiLinkerd } from 'react-icons/si';
-import { FaArrowRight, FaArrowLeft } from 'react-icons/fa';
 import { BsPaperclip } from 'react-icons/bs';
-import styles from './Home.module.css';
 
 export default function Home() {
     const navigate = useNavigate();
@@ -29,7 +27,7 @@ export default function Home() {
 
     if (redirecting) {
         return (
-            <div className={styles.redirect}>
+            <div className="redirect">
                 <div>
                     <SiLinkerd />
                     <p>Redirigiendo...</p>
@@ -48,50 +46,27 @@ export default function Home() {
     };
 
     return (
-        <main ref={ref} className={styles.main}>
-            {design > 0 && (
-                <span
-                    className={`${styles.arrow} ${styles.arrowLeft}`}
-                    onClick={() => scroll(false)}
-                >
-                    <FaArrowLeft />
-                </span>
-            )}
-
-            {design < 1 && (
-                <span
-                    className={`${styles.arrow} ${styles.arrowRight}`}
-                    onClick={() => scroll(true)}
-                >
-                    <FaArrowRight />
-                </span>
-            )}
-
-            <section className={styles.section}>
-                <div className={styles.left}>
-                    <h1>THE SALON</h1>
-                    <span>
-                        <BsPaperclip className={styles.icon} />
-                        <p>Estética profesional</p>
-                    </span>
-                    <span>
-                        <BsPaperclip className={styles.icon} />
-                        <p>Variedad y calidad</p>
-                    </span>
-                    <span>
-                        <BsPaperclip className={styles.icon} />
-                        <p>Experiencia premium</p>
-                    </span>
-
-                    <Link to="/selector" className={styles.link}>
-                        Reservar turno <b>ahora</b>
+        <main ref={ref} className="main">
+            <section className="section home">
+                <div className="home_information">
+                    <h1>HERMES</h1>
+                    <p>- ESTÉTICA PROFESIONAL -</p>
+                    <Link to="/selector" className="link">
+                        GESTIONAR RESERVA
                     </Link>
                 </div>
-
-                <div className={styles.right}>
-                    <img src="/sculpture.png" alt="The Salon" loading="lazy" />
-                </div>
+                <img className="sculpture" src='/head.png' />
+                <img className="pilar a" src='/columna.png' />
+                <img className="pilar b" src='/columna.png' />
             </section>
         </main>
     );
 }
+
+/*
+                <p>Variedad y calidad</p>
+                <p>Experiencia premium</p>
+                <Link to="/selector" className="link">
+                    Reservar turno <b>ahora</b>
+                </Link>
+*/

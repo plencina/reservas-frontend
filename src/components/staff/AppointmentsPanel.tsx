@@ -162,7 +162,7 @@ export default function AppointmentsPanel() {
                                         <h3 className="padding-b-1">Información completa de la reserva</h3>
                                         <p>Fecha de creación: {legibleDate(options.createdAt!)}</p>
                                         <p>Tipo de servicio : {options.serviceName}</p>
-                                        <p>Fecha de la reserva: {options.date}</p>
+                                        <p>Fecha de la reserva: {legibleDate(options.date)}</p>
                                         <p>Horario de la reserva: {options.startTime} - {options.endTime}</p>
                                         <p>Nombre del cliente: {options.clientName}</p>
                                         <p>Teléfono del cliente: {options.clientPhone}</p>

@@ -107,7 +107,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
     }
 
     return (<>
-        <h2 className="padding-b-1">Mi Cobertura horaria</h2>
+        <h2 className="padding-b-1">Horas laborales</h2>
         <div className="flex wrap gap-05">
             {DAYS.map(({ key, label }) => {
                 const day = schedule[key] || {};
