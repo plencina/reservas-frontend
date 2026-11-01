@@ -57,38 +57,15 @@ button {
   flex: 1;
   padding: 1rem;
   min-width: 5rem;
+  max-height: 3.6rem !important;
   max-width: 30rem;
 }
 
-.small {
-  padding: .5rem 0;
-}
-
-.btn {
-  padding: 0.75rem 1.5rem;
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.btn-primary {
-  background: #171717;
-  color: #fffff1;
-}
-
-.btn-secondary {
-  background: transparent;
-  border: 1px solid #ccc;
-  color: #171717;
-}
-
-/* en uso*/
 .container {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 1rem;
+  padding-top: 5rem;
 }
 
 .column {
@@ -109,6 +86,11 @@ button {
   justify-content: center;
 }
 
+.align-center {
+  align-items: center;
+}
+
+
 .between {
   justify-content: space-between;
 }
@@ -127,6 +109,10 @@ button {
 
 .text-center {
   text-align: center;
+}
+
+.left {
+  left: 0;
 }
 
 .text-left {
@@ -247,6 +233,15 @@ option {
   font-size: 14px;
 }
 
+.max-size {
+  min-height: 100dvh;
+  height: 100dvh;
+  width: 100%;
+}
+
+.relative {
+  position: relative;
+}
 
 @media (max-width: 768px) {
   .responsive {

@@ -91,7 +91,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
     };
 
     if (loading) {
-        return <div className="container">Cargando horario...</div>;
+        return <p>Cargando horario...</p>;
     }
 
     // !!! reset horario debe recibir de api pero esta plano

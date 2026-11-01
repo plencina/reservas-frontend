@@ -6,6 +6,7 @@ import ServicesPanel from '../components/staff/ServicesPanel';
 import StaffManagementPanel from '../components/staff/StaffManagementPanel';
 import StaffSchedulePanel from '../components/staff/StaffSchedulePanel';
 import StaffConfigPanel from '../components/staff/StaffConfigPanel'
+import ServiceStats from '../components/staff/ServiceStats'
 
 export default function Dashboard() {
     const [activeTab, setActiveTab] = useState('appointments')
@@ -37,65 +38,69 @@ export default function Dashboard() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }, [activeTab]);
 
-    if (!staff) {
-        return (
-            <p>Cargando panel...</p>
-        );
-    }
-
     const handleLogout = () => {
         localStorage.removeItem('staff-token');
         localStorage.removeItem('staff');
         navigate('/login');
     };
 
-    const changeTab = (tab: 'appointments' | 'services' | 'staff' | 'schedule' | 'config') => {
+    const changeTab = (tab: 'stats' | 'appointments' | 'services' | 'staff' | 'schedule' | 'config') => {
         setActiveTab(tab);
         setIsSidebarOpen(false);
     };
+
+    useEffect(() => {
+        const footer = document.getElementById('footer')
+        if (!footer) return
+        const intersectionObserver = new IntersectionObserver(([entry]) => {
+            const sidebar = document.getElementById('sidebar')
+            if (entry.isIntersecting) {
+                sidebar!.classList.add('lock')
+            } else {
+                sidebar!.classList.remove('lock')
+            }
+        }, {
+            root: null,
+            threshold: 0
+        })
+        intersectionObserver.observe(footer)
+        return () => {
+            intersectionObserver.disconnect()
+        }
+    }, [])
+
+    if (!staff) {
+        return (
+            <p>Cargando panel...</p>
+        );
+    }
     const isAdmin = staff.role === 'admin';
 
     return (
-        <div className="flex column container gap-05 padding-b-1">
-
-            <div className={`sidebar ${isSidebarOpen && "open"}`}>
-                <LuSquareMenu
-                    onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-                />
-                <button
-                    className={`${activeTab === 'appointments' && "active"}`}
-                    onClick={() => changeTab('appointments')}
-                >
-                    Turnos
+        <div className="container flex column gap-05 padding-b-1 dashboard-container">
+            <LuSquareMenu onClick={() => setIsSidebarOpen(!isSidebarOpen)} />
+            <div className={`sidebar flex column padding-1 ${isSidebarOpen && "open"}`} id="sidebar">
+                <button className={`${activeTab === 'appointments' && "active"}`} onClick={() => changeTab('appointments')}>
+                    Reservas
                 </button>
-                <button
-                    className={`${activeTab === 'services' && "active"}`}
-                    onClick={() => changeTab('services')}
-                >
+                <button className={`${activeTab === 'services' && "active"}`} onClick={() => changeTab('services')}>
                     Servicios
                 </button>
-                <button
-                    className={`${activeTab === 'schedule' && "active"}`}
-                    onClick={() => changeTab('schedule')}
-                >
+                <button className={`${activeTab === 'schedule' && "active"}`} onClick={() => changeTab('schedule')}>
                     Horario laboral
                 </button>
-                <button
-                    className={`${activeTab === 'staff' && "active"}`}
-                    onClick={() => changeTab('staff')}
-                >
+                <button className={`${activeTab === 'staff' && "active"}`} onClick={() => changeTab('staff')} >
                     Personal
                 </button>
-                <button
-                    className={`${activeTab === 'config' && "active"}`}
-                    onClick={() => changeTab('config')}
-                >
+                <button className={`${activeTab === 'stats' && "active"}`} onClick={() => changeTab('stats')} >
+                    Estadísticas
+                </button>
+                <button className={`${activeTab === 'config' && "active"}`} onClick={() => changeTab('config')} >
                     Configuración
                 </button>
-                <button onClick={handleLogout}>
-                    Cerrar Sesión
-                </button>
+                <button onClick={handleLogout}> Cerrar Sesión </button>
             </div>
+            {activeTab === 'stats' && <ServiceStats />}
             {activeTab === 'appointments' && <AppointmentsPanel />}
             {activeTab === 'services' && <ServicesPanel currentStaff={staff} />}
             {activeTab === 'schedule' && <StaffSchedulePanel currentStaff={staff} />}

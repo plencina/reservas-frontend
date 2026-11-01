@@ -113,7 +113,7 @@ export default function ServicesPanel({ currentStaff }: Props) {
     };
 
     if (loading) {
-        return <div className="container">Cargando servicios...</div>;
+        return <p>Cargando servicios...</p>;
     }
 
     return (

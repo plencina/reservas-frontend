@@ -126,9 +126,14 @@ export const generateDates = () => {
     return dates;
 };
 
-export const formatDisplay = (dateStr: string, type: 'short' | 'long' = 'short') => {
-    const date = new Date(dateStr + 'T12:00:00');
-    return date.toLocaleDateString('es-AR', {
+export const formatDisplay = (dateStr: string, type: 'short' | 'long' | 'day' = 'short', l?: boolean) => {
+    const [yy, mm, dd] = dateStr.split('-').map(Number)
+    const date = new Date();
+    date.setFullYear(yy)
+    date.setMonth(mm)
+    date.setDate(dd)
+    if (type == 'day') return date.toLocaleDateString(!l ? 'es-AR' : 'en', { weekday: 'long' });
+    return date.toLocaleDateString(!l ? 'es-AR' : 'en', {
         weekday: type,
         day: 'numeric',
         month: type,

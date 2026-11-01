@@ -148,7 +148,7 @@ export default function StaffManagementPanel() {
     };
 
     if (loading) {
-        return <div className={"container"}>Cargando personal...</div>;
+        return <div className="container">Cargando personal...</div>;
     }
 
     return (

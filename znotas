@@ -42,5 +42,9 @@ ver el log de eventos del backend durante el flujo completo de la aplicación
 
     hacer api propia que recibe la informacion de las unidades, aparte de las unidades
     eliminar las fuentes que son resto
+
+    probar animacion mover izquierda x derecha y
+    entero x y el entero en y tipo scrolltop a la misma vez que left -50% 
 */
 
+eliminar dashboard-container clase

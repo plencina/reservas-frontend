@@ -157,7 +157,7 @@ export default function AppointmentsPanel() {
 
                             {
                                 options &&
-                                <div className="modal blur flex center">
+                                <div className="modal flex center ">
                                     <div className="card flex column">
                                         <h3 className="padding-b-1">Información completa de la reserva</h3>
                                         <p>Fecha de creación: {legibleDate(options.createdAt!)}</p>

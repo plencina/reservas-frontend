@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/client';
 
@@ -8,6 +8,10 @@ export default function Login() {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
+
+    useEffect(() => {
+        scrollTo({ top: 0, behavior: 'smooth' })
+    }, [])
 
     const handleLogin = async () => {
         setLoading(true);
@@ -34,7 +38,7 @@ export default function Login() {
     };
 
     return (
-        <div className='container responsive padding-t-1'>
+        <div className='container responsive'>
             <div className='card form m-center'>
                 <h3 className='text-center'>Hermes</h3>
                 <p className="text-center padding-0">Iniciar sesión como personal</p>
