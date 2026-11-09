@@ -15,7 +15,7 @@ interface Payload {
 export default function StaffManagementPanel() {
     const [staffList, setStaffList] = useState<Staff[]>([]);
     const [services, setServices] = useState<Service[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(true);
     const [showForm, setShowForm] = useState(false);
     const [editingId, setEditingId] = useState<string | null>(null);
 
@@ -31,7 +31,7 @@ export default function StaffManagementPanel() {
 
     const loadData = async () => {
         try {
-            setLoading(true);
+            setIsLoading(true);
             const [staffData, servicesData] = await Promise.all([
                 apiFetch('/api/staff'),
                 apiFetch('/api/services'),
@@ -41,7 +41,7 @@ export default function StaffManagementPanel() {
         } catch (error: any) {
             addToast(error.message || 'Error al cargar datos', 'error');
         } finally {
-            setLoading(false);
+            setIsLoading(false);
         }
     };
 
@@ -147,7 +147,7 @@ export default function StaffManagementPanel() {
         });
     };
 
-    if (loading) {
+    if (isLoading) {
         return <div className="container">Cargando personal...</div>;
     }
 

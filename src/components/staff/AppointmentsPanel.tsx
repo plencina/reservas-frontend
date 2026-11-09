@@ -16,7 +16,7 @@ const legibleDate = (date: string | Date) => new Date(date).toLocaleDateString('
 export default function AppointmentsPanel() {
     const [appointments, setAppointments] = useState<Appointment[]>([]);
     const [options, setOptions] = useState<Appointment | null>(null)
-    const [loading, setLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(true);
     const [page, setPage] = useState(0);
     const [hasMore, setHasMore] = useState(false);
     const [filter, setFilter] = useState('all')
@@ -24,21 +24,18 @@ export default function AppointmentsPanel() {
 
     const loadAppointments = async (pageNumber: number = 0) => {
         try {
-            setLoading(true);
-            let length = appointments.length
+            setIsLoading(true);
             const data = await apiFetch(`/api/staff/appointments?requestNumber=${pageNumber}`);
-
-            if (Array.isArray(data)) {
-                const map = new Map(appointments.map(b => [b._id, b]))
-                for (let element of data) {
-                    map.set(element._id, element)
-                }
-                const inOrder = sortAppointments(Array.from(map.values())) as Appointment[]
-                setAppointments(inOrder)
-
-                setHasMore(data.length === 10);
-                if (appointments.length === length) addToast('Sin nuevas reservas', 'info')
+            setHasMore(data.length === 10);
+            const map = new Map(appointments.map(element => [element._id, element]))
+            for (let element of data) {
+                map.set(element._id, element)
             }
+            const result: Appointment[] = Array.from(map.values())
+            const inOrder = sortAppointments(result)
+            if (appointments.length === result.length) addToast('Sin nuevas reservas', 'info')
+            setAppointments(inOrder)
+
         } catch (error: any) {
             if (error.message?.includes('No hay más')) {
                 setHasMore(false);
@@ -46,7 +43,7 @@ export default function AppointmentsPanel() {
                 addToast(error.message || 'Error al cargar turnos', 'error');
             }
         } finally {
-            setLoading(false);
+            setIsLoading(false);
         }
     };
 
@@ -101,7 +98,7 @@ export default function AppointmentsPanel() {
 
     };
 
-    if (loading && appointments.length === 0) {
+    if (isLoading && appointments.length === 0) {
         return <div>Cargando turnos...</div>;
     }
 
@@ -110,7 +107,7 @@ export default function AppointmentsPanel() {
 
     return (<>
         <div className='flex between'>
-            <h2 className="padding-b-1">Reserva de Agenda</h2>
+            <h2 className="padding-b-1">Reservas</h2>
             <select
                 defaultValue={'all'}
                 onChange={(e) => setFilter(e.target.value)}
@@ -157,7 +154,7 @@ export default function AppointmentsPanel() {
 
                             {
                                 options &&
-                                <div className="modal flex center ">
+                                <div className="modal flex center blur">
                                     <div className="card flex column">
                                         <h3 className="padding-b-1">Información completa de la reserva</h3>
                                         <p>Fecha de creación: {legibleDate(options.createdAt!)}</p>
@@ -183,7 +180,6 @@ export default function AppointmentsPanel() {
                                                 <option value="confirmed">Confirmado</option>
                                                 <option value="paid">Pago/Cobrado</option>
                                                 <option value="canceled">Cancelado</option>
-                                                <option value="expired">Expirado</option>
                                             </select>
                                             <button
                                                 onClick={() => setOptions(null)}>Aceptar</button>
@@ -214,9 +210,9 @@ export default function AppointmentsPanel() {
             </div>
         )}
         <button
-            disabled={loading}
+            disabled={isLoading}
             onClick={loadMore}>
-            {loading ? 'Cargando...' : 'Cargar más'}
+            {isLoading ? 'Cargando...' : 'Cargar más'}
         </button>
     </>);
 }

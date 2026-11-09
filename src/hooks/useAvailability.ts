@@ -4,14 +4,14 @@ import { apiFetch } from '../api/client';
 
 interface UseAvailabilityReturn {
     availableStaff: Staff[];
-    loading: boolean;
+    isLoading: boolean;
     error: string | null;
     refetch: () => void;
 }
 
 export function useAvailability(date: string, serviceId: string, duration: number): UseAvailabilityReturn {
     const [availableStaff, setAvailableStaff] = useState<Staff[]>([]);
-    const [loading, setLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
     const fetchAvailability = useCallback(async () => {
@@ -21,7 +21,7 @@ export function useAvailability(date: string, serviceId: string, duration: numbe
             return;
         }
 
-        setLoading(true);
+        setIsLoading(true);
         setError(null);
 
         try {
@@ -34,7 +34,7 @@ export function useAvailability(date: string, serviceId: string, duration: numbe
             setError(err.message || 'No se pudo cargar la disponibilidad');
             setAvailableStaff([]);
         } finally {
-            setLoading(false);
+            setIsLoading(false);
         }
     }, [date, serviceId, duration]);
 
@@ -44,7 +44,7 @@ export function useAvailability(date: string, serviceId: string, duration: numbe
 
     return {
         availableStaff,
-        loading,
+        isLoading,
         error,
         refetch: fetchAvailability,
     };

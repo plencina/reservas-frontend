@@ -100,12 +100,12 @@ export default function Dashboard() {
                 </button>
                 <button onClick={handleLogout}> Cerrar Sesión </button>
             </div>
-            {activeTab === 'stats' && <ServiceStats />}
             {activeTab === 'appointments' && <AppointmentsPanel />}
             {activeTab === 'services' && <ServicesPanel currentStaff={staff} />}
             {activeTab === 'schedule' && <StaffSchedulePanel currentStaff={staff} />}
             {activeTab === 'staff' && isAdmin && <StaffManagementPanel />}
             {activeTab === 'config' && isAdmin && <StaffConfigPanel />}
+            {activeTab === 'stats' && <ServiceStats />}
         </div>
     );
 }

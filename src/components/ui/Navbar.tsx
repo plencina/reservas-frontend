@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { getHeaderInformation } from "../../lib/utils";
 
 export default function Navbar() {

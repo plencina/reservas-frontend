@@ -11,7 +11,7 @@ interface Props {
 export default function ServicesPanel({ currentStaff }: Props) {
     const { addToast } = useToast();
     const [services, setServices] = useState<Service[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(true);
     const [showForm, setShowForm] = useState(false);
     const [editingId, setEditingId] = useState<string | null>(null);
     const [form, setForm] = useState({
@@ -25,13 +25,13 @@ export default function ServicesPanel({ currentStaff }: Props) {
 
     const loadServices = async () => {
         try {
-            setLoading(true);
+            setIsLoading(true);
             const data = await apiFetch('/api/services');
             setServices(data);
         } catch (error: any) {
             addToast(error.message || 'Error al cargar servicios', 'error');
         } finally {
-            setLoading(false);
+            setIsLoading(false);
         }
     };
 
@@ -112,7 +112,7 @@ export default function ServicesPanel({ currentStaff }: Props) {
         }
     };
 
-    if (loading) {
+    if (isLoading) {
         return <p>Cargando servicios...</p>;
     }
 

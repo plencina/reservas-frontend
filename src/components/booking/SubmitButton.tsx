@@ -6,7 +6,7 @@ import { apiFetch } from '../../api/client';
 import { type Appointment } from '../../types';
 
 export default function SubmitButton() {
-    const [loading, setLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
     const { addToast } = useToast();
     const navigate = useNavigate();
     const { reset,
@@ -27,7 +27,7 @@ export default function SubmitButton() {
             addToast('Completá nombre y teléfono', 'error');
             return;
         }
-        setLoading(true);
+        setIsLoading(true);
 
         try {
             const payload = {
@@ -64,10 +64,10 @@ export default function SubmitButton() {
             console.error(error);
             addToast(error.message || 'Error al crear la reserva', 'error');
         } finally {
-            setLoading(false);
+            setIsLoading(false);
         }
     };
     return <button
-        disabled={loading}
+        disabled={isLoading}
         onClick={handleSubmit}>Confirmar reserva</button>
 }

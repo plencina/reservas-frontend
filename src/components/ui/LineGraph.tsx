@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react"
+import { useState, useEffect } from "react"
 import { nanoid } from "nanoid"
 
 interface Value {
@@ -13,19 +13,21 @@ const Line = ({ value, index }: { value: number, index: number }) => {
     </div>
 }
 
-export default function LineGraph({ values }: { values: Value[] }) {
+export default function LineGraph({ values, title }: { values: Value[], title: string }) {
     const [unit, setUnit] = useState<number>(0)
     const max = values.map(element => element.quantity).sort().reverse()[0]
     const height = 16 * 5
     useEffect(() => {
         setUnit(height / max)
     }, [])
-    return <>
+    return <div className="card graph gap-05 data-graph">
+        <h3>{title}</h3>
         <div className="linegraph">
             {values.map((element, index) => <Line key={nanoid()} value={unit * element.quantity} index={index} />)}
         </div>
-        <div className="references">
+        <p className="ref">Referencias</p>
+        <div>
             {values.map((element, index) => <span key={nanoid()}><p>{index + 1} = {element.name} ( {element.quantity} )</p></span>)}
         </div>
-    </>
-} 
+    </div>
+}

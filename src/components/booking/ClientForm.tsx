@@ -14,7 +14,7 @@ export default function ClientForm({ hll }: { hll: number }) {
     }, [ref.current, hll])
 
     return (<>
-        <h3 ref={ref} className="text-center padding-t-1 padding-b-05" id="form">Tu información</h3>
+        <h3 ref={ref} className="text-center padding-t-1 padding-b-05" id="form">Tus datos </h3>
         <div className="form">
             <p>Nombre completo</p>
             <input

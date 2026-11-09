@@ -1,7 +1,8 @@
 import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
 import { useState, useEffect } from "react"
-import { type Configuration } from '../../types';
+
+//import { type Configuration } from '../../types';
 
 export default function ConfigPanel() {
     const [error, setError] = useState<string | null>(null)
@@ -16,7 +17,7 @@ export default function ConfigPanel() {
         endAfternoon: "21:00",
     })
     const { addToast } = useToast()
-    const days = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
+    const days = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
 
     useEffect(() => {
         const getConfig = async () => {
@@ -27,6 +28,9 @@ export default function ConfigPanel() {
                 setTimezone(data.timezone)
                 setDefaultSchedule(data.defaultSchedule)
             } catch (error: any) {
+                // !!! hk si no hay objeto de configuracion podria usar uno por defecto en lugar de hacer render del texto error
+                // esto ni idea cuando lo leo estoy en otro tema hahaha
+                setError(error.message || 'Error obteniendo la configuración')
                 console.error(error)
                 addToast(error.message || 'Error al cargar configuración', 'error');
             } finally {

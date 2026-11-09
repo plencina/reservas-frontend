@@ -1,15 +1,12 @@
 import { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { SiLinkerd } from 'react-icons/si';
-import { BsPaperclip } from 'react-icons/bs';
+//import { BsPaperclip } from 'react-icons/bs';
 
 export default function Home() {
     const navigate = useNavigate();
     const [redirecting, setRedirecting] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
-
-    // delete this
-    const [design, setDesign] = useState(0);
 
     // Redirección automática si ya tiene turnos
     useEffect(() => {
@@ -38,14 +35,17 @@ export default function Home() {
         );
     }
 
-    const scroll = (forward: boolean) => {
-        if (!ref.current) return;
-        setDesign((prev) => (forward ? prev + 1 : prev - 1));
-        ref.current.scrollBy({
-            left: forward ? window.innerWidth : -window.innerWidth,
-            behavior: 'smooth',
-        });
-    };
+    /*
+        const [design, setDesign] = useState(0);
+    
+        const scroll = (forward: boolean) => {
+            if (!ref.current) return;
+            setDesign((prev) => (forward ? prev + 1 : prev - 1));
+            ref.current.scrollBy({
+                left: forward ? window.innerWidth : -window.innerWidth,
+                behavior: 'smooth',
+            });
+        };
 
     interface state {
         elements: number[]
@@ -71,6 +71,7 @@ export default function Home() {
         const id = setInterval(resetAnimation, 1000)
         setIntervalId(id)
     }
+            */
 
     return (
         <main ref={ref}>

@@ -26,6 +26,7 @@ export async function apiFetch(endpoint: string, options: RequestInit = {}) {
     const data = await res.json().catch(() => ({}));
 
     if (!res.ok) {
+        if (data.error === 'Token inválido o expirado') window.location.href = "/login?token=expired"
         throw new Error(data.message || data.error || 'Error en la petición');
     }
     return data;

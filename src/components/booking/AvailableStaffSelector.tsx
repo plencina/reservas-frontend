@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react"
 
 export default function AvailableStaffSelector({ hll }: { hll: number }) {
     const { selectedDate, selectedService, selectedTime, setStaff, setTime, setFormData } = useBookingStore();
-    const { availableStaff, loading, error, refetch } = useAvailability(selectedDate!, selectedService?._id!, selectedService?.duration!);
+    const { availableStaff, isLoading, error, refetch } = useAvailability(selectedDate!, selectedService?._id!, selectedService?.duration!);
 
     const ref = useRef<HTMLHeadingElement>(null)
 
@@ -22,9 +22,9 @@ export default function AvailableStaffSelector({ hll }: { hll: number }) {
         setFormData({ clientName: '', clientPhone: '' })
     }
 
-    if (loading || error) {
-        return <div className="flex center w-100 "><p>{error ? error : loading ? 'Cargando disponibilidad...' : ''}</p>
-            {error && <button onClick={refetch}> Reintentar </button>}
+    if (isLoading || error) {
+        return <div className="flex center w-100 "><p>{error ? error : isLoading ? 'Cargando disponibilidad...' : ''}</p>
+            {error && <button onClick={refetch}>Reintentar</button>}
         </div>;
     }
 

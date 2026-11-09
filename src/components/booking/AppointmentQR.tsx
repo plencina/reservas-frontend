@@ -17,9 +17,10 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
     const [isCancelling, setIsCancelling] = useState(false);
 
     const expired = appointment.status === 'expired' ||
-        appointment.status === 'canceled' ||
         getTimestampFromAppointment(appointment) < Date.now()
     const paid = appointment.status === 'paid'
+    const canceled = appointment.status === 'canceled'
+    const error = appointment.status === 'error'
 
     const qrValue = JSON.stringify({
         appointmentId: appointment._id,
@@ -59,7 +60,7 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
     };
 
     const cancelOrDelete = () => {
-        if (expired || paid) {
+        if (expired || paid || canceled || error) {
             deleteThis(appointment._id!)
             window.scrollTo({ behavior: 'smooth', top: 0 });
         } else {
@@ -90,12 +91,12 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
                     hour: '2-digit',
                     minute: '2-digit'
                 })}</p>
-                <p>Estado - {translate({ component: 'status', value: appointment.status })}</p>
+                <p>Estado - {error ? 'Cancelado por staff' : translate({ component: 'status', value: appointment.status })}</p>
             </div>
             <button
                 disabled={isCancelling}
                 onClick={cancelOrDelete}
-            >{(expired || paid) ? 'Eliminar ticket' : isCancelling ? 'Cancelando' : 'Cancelar reserva'}</button>
+            >{(expired || paid || error) ? 'Eliminar ticket' : isCancelling ? 'Cancelando' : 'Cancelar reserva'}</button>
         </div>
     );
 }

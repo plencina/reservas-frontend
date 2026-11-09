@@ -72,7 +72,7 @@ export const getTimestampFromAppointment = (element: any): number => {
     const [y, m, d] = element.date.split('-')
     const date = new Date()
     date.setFullYear(y)
-    date.setMonth(m)
+    date.setMonth(m - 1)
     date.setDate(d)
     date.setHours(hh, mm, 0, 0);
     return date.getTime()
@@ -83,10 +83,9 @@ export function getStatus(appointments: Appointment[]) {
     let included = []
 
     for (const element of appointments) {
-        if (getTimestampFromAppointment(element) < Date.now()) {
-            element.status = 'expired'
-            excluded.push(element)
-        } else if (element.status === 'canceled') {
+        const expired = getTimestampFromAppointment(element) < Date.now()
+        if (expired) element.status = 'expired'
+        if (element.status === 'canceled' || element.status == 'expired') {
             excluded.push(element)
         } else {
             included.push(element)
@@ -130,7 +129,7 @@ export const formatDisplay = (dateStr: string, type: 'short' | 'long' | 'day' = 
     const [yy, mm, dd] = dateStr.split('-').map(Number)
     const date = new Date();
     date.setFullYear(yy)
-    date.setMonth(mm)
+    date.setMonth(mm - 1)
     date.setDate(dd)
     if (type == 'day') return date.toLocaleDateString(!l ? 'es-AR' : 'en', { weekday: 'long' });
     return date.toLocaleDateString(!l ? 'es-AR' : 'en', {

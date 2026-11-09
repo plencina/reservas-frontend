@@ -61,6 +61,10 @@ button {
   max-width: 30rem;
 }
 
+button:hover {
+  cursor: pointer;
+}
+
 .container {
   max-width: 1280px;
   margin: 0 auto;

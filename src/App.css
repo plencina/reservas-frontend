@@ -135,16 +135,12 @@
     max-width: 12rem;
 }
 
-.icon {
-    border: 1px solid var(--gray);
+.reset {
+    font-size: .9rem;
+    padding: .5rem;
     height: 2rem;
-    width: 3rem;
-    border-radius: 3px;
-}
-
-.icon svg {
-    color: #444;
-    font-size: 1.2rem;
+    border-radius: 4px;
+    border: 1px solid #999999;
 }
 
 .selected {
@@ -272,16 +268,6 @@
     animation: swift 5s linear forwards;
 }
 
-@keyframes swift {
-    0% {
-        left: -5%;
-    }
-
-    100% {
-        left: 100%
-    }
-}
-
 .elements {
     background-color: black;
     display: grid;
@@ -362,7 +348,6 @@
 .grid-item img {}
 
 .linegraph {
-    border: solid 1px #ccc;
     padding: 1rem;
     padding-bottom: .2rem;
     display: flex;
@@ -370,7 +355,7 @@
     justify-content: flex-start;
     align-items: flex-end;
     width: min-content;
-    min-width: 30rem;
+
 }
 
 .graph-column {
@@ -394,11 +379,67 @@
     gap: .5rem;
 }
 
+.stats {
+    justify-content: center !important;
+    height: min-content !important;
+    max-height: 5rem !important;
+}
+
 /* colores que quedaron
 #BFBDC3 
 #142537
 #041527;
 */
+
+.service-selector button {
+    width: 100%;
+}
+
+.date-selector {
+    min-height: 5rem;
+}
+
+.ref {
+    border-bottom: 1px solid #cccc;
+    padding-bottom: .2rem;
+    margin-top: 2rem;
+}
+
+.square-graph {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem;
+    padding: .5rem;
+}
+
+.sqtest {
+    min-height: 3rem;
+    min-width: 4rem;
+    border: 1px solid #cccc;
+    display: flex;
+    position: relative;
+}
+
+.sqtest p {
+    position: absolute;
+}
+
+.sqtest p:first-of-type {
+    font-size: .7rem;
+    left: .2rem;
+    top: 0;
+}
+
+en el componente nuevo squaregraph en la funcion falta que carga los valores reales con el método que está en la función que genera fechas para el render de booking obtener la manera que da este tipo: 25-04-19 agregar eso al objeto y filtrar por ahi con sumar el contador @keyframes swift {
+    0% {
+        left: -5%;
+    }
+
+    100% {
+        left: 100%
+    }
+}
 
 @media (max-width: 768px) {
     .sidebar {

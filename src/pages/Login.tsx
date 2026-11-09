@@ -1,20 +1,26 @@
 import { useState, useEffect } from 'react';
+import { useSearchParams } from "react-router-dom";
 import { useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/client';
+import { useToast } from '../hooks/useToast';
 
 export default function Login() {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
-    const [loading, setLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
+    const [searchParams, _] = useSearchParams()
+    const { addToast } = useToast()
 
     useEffect(() => {
         scrollTo({ top: 0, behavior: 'smooth' })
+        const tokenExpired = searchParams.get("token")
+        if (tokenExpired) addToast('Token inválido o expirado, iniciar sesión')
     }, [])
 
     const handleLogin = async () => {
-        setLoading(true);
+        setIsLoading(true);
         setError('');
         try {
             const data = await apiFetch('/api/auth/login', {
@@ -23,7 +29,7 @@ export default function Login() {
             });
 
             if (data.success && data.token) {
-                // Guardamos el token y la info del staff
+                // guardar datos en local storage
                 localStorage.setItem('staff-token', data.token);
                 localStorage.setItem('staff', JSON.stringify(data.staff));
                 navigate('/dashboard');
@@ -33,7 +39,7 @@ export default function Login() {
         } catch (err: any) {
             setError(err.message || 'Error de conexión');
         } finally {
-            setLoading(false);
+            setIsLoading(false);
         }
     };
 
@@ -63,8 +69,8 @@ export default function Login() {
                 {error && <p>{error}</p>}
                 <button
                     onClick={handleLogin}
-                    disabled={loading}>
-                    {loading ? 'Ingresando' : 'Ingresar'}
+                    disabled={isLoading}>
+                    {isLoading ? 'Ingresando' : 'Ingresar'}
                 </button>
             </div >
         </div>

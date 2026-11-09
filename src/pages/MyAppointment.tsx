@@ -9,31 +9,12 @@ import AppointmentQR from '../components/booking/AppointmentQR';
 export default function MyAppointment() {
     const [appointments, setAppointments] = useState<Appointment[]>([]);
     const { addToast } = useToast();
-    const [loading, setLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null)
     const navigate = useNavigate();
 
-    // Cargar desde localStorage
-    useEffect(() => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        const saved = localStorage.getItem('appointments');
-        if (saved) {
-            try {
-                const parsed: Appointment[] = JSON.parse(saved);
-                setAppointments(sortAppointments(parsed));
-            } catch (e) {
-                setError('Error obteniendo el historial de turnos')
-                console.error('Error parsing appointments', e);
-                localStorage.removeItem('appointments');
-            }
-            finally {
-                setLoading(false);
-            }
-        }
-    }, []);
-
-    // Actualizar estado de los turnos pendientes
-    const updateAppointmentsStatus = async () => {
+    // Actualizar estado de los turnos pendientes    
+    const updateAppointmentsStatus = async (appointments: Appointment[]) => {
         try {
             const [excluded, included] = getStatus(appointments);
             const updatedPending: Appointment[] = await Promise.all(
@@ -54,15 +35,11 @@ export default function MyAppointment() {
 
             // Actualizar también localStorage
             localStorage.setItem('appointments', JSON.stringify(result));
-
             if (pending[0]?.status) {
-                addToast(
-                    translate({
-                        component: 'status_toast',
-                        value: pending[0].status,
-                    }),
-                    'info'
-                );
+                addToast(translate({
+                    component: 'status_toast',
+                    value: pending[0].status,
+                }), 'info');
             }
         } catch (error) {
             console.log("Error en updateAppointmentsStatus()")
@@ -70,11 +47,26 @@ export default function MyAppointment() {
         }
     };
 
+    // Cargar desde localStorage
     useEffect(() => {
-        if (appointments.length > 0) {
-            updateAppointmentsStatus();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const saved = localStorage.getItem('appointments');
+        if (saved) {
+            try {
+                const parsed: Appointment[] = JSON.parse(saved);
+                const sorted = sortAppointments(parsed)
+                setAppointments(sorted);
+                updateAppointmentsStatus(sorted)
+            } catch (e) {
+                setError('Error obteniendo el historial de turnos')
+                console.error('Error parsing appointments', e);
+                localStorage.removeItem('appointments');
+            }
+            finally {
+                setIsLoading(false);
+            }
         }
-    }, [appointments.length]);
+    }, []);
 
     const goToNewBooking = () => navigate('/selector');
 
@@ -85,8 +77,8 @@ export default function MyAppointment() {
         localStorage.setItem('appointments', JSON.stringify(sorted));
     };
 
-    if (loading || error) {
-        return <div className="flex center w-100 "><p>{error ? error : loading ? 'Cargando reserva/s...' : ''}</p></div>;
+    if (isLoading || error) {
+        return <div className="flex center w-100 "><p>{error ? error : isLoading ? 'Cargando reserva/s...' : ''}</p></div>;
     }
 
     return (<div className='container flex column responsive center gap-05 padding-b-1'>
@@ -99,7 +91,7 @@ export default function MyAppointment() {
                 />
             ))}
         </> : <>
-            <h3>Sin reservas</h3>
+            <h2>Sin reservas</h2>
             <p>Reservá tu primer turno ahora</p>
         </>}
         <button

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
 import { LuTimerReset } from "react-icons/lu";
+import { LiaHourglassStartSolid } from "react-icons/lia";
 import { DAYS } from '../../lib/utils';
 
 interface Props {
@@ -27,16 +28,15 @@ const TimeRow = ({ k, day, dayPeriod, update, reset }: {
             onChange={(e) => update(k, dayPeriod, e.target.value)}
             value={day[dayPeriod] || ''}
         />
-        <div
-            className="icon flex center"
-            onClick={() => reset(k, dayPeriod)}>
-            <LuTimerReset />
-        </div>
+        <button
+            className="reset"
+            onClick={() => reset(k, dayPeriod)}
+        >Reiniciar</button>
     </div >
 
 export default function StaffSchedulePanel({ currentStaff }: Props) {
     const [schedule, setSchedule] = useState<any>({});
-    const [loading, setLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [byDefault, setByDefault] = useState()
     const { addToast } = useToast();
@@ -47,7 +47,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
 
         const loadSchedule = async () => {
             try {
-                setLoading(true);
+                setIsLoading(true);
                 const data = await apiFetch(`/api/staff/${staffId}/schedule`);
                 if (data.staffMember) {
                     setSchedule(data.staffMember)
@@ -58,7 +58,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
             } catch (error: any) {
                 addToast(error.message || 'Error al cargar horario', 'error');
             } finally {
-                setLoading(false);
+                setIsLoading(false);
             }
         };
 
@@ -90,7 +90,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
         }
     };
 
-    if (loading) {
+    if (isLoading) {
         return <p>Cargando horario...</p>;
     }
 
