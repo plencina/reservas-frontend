@@ -4,12 +4,6 @@
 :root {
   --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
 
-  --font-gloock: 'Gloock', system-ui, -apple-system, sans-serif;
-  --font-1: 'Cinzel';
-  --font-2: 'Bodoni Moda';
-  --font-3: 'Playfair Display';
-
-
   --light: #fffff1;
   --dark: #444;
   --accent: #171717;
@@ -36,6 +30,11 @@
 body {
   font-family: var(--font-inter);
   line-height: 1.6;
+
+  position: relative;
+  background-image: url("/black-paper.png");
+  object-fit: cover;
+  border: 100px solid black;
 }
 
 * {
@@ -59,6 +58,10 @@ button {
   min-width: 5rem;
   max-height: 3.6rem !important;
   max-width: 30rem;
+}
+
+button:disabled {
+  color: black;
 }
 
 button:hover {
@@ -183,6 +186,8 @@ button:hover {
   border-bottom: 1px solid var(--card-border);
   width: 100%;
   z-index: 7;
+  color: white;
+  border: none;
 }
 
 .card {
@@ -198,6 +203,10 @@ button:hover {
   max-width: 30rem;
   position: relative;
   z-index: 1;
+
+  background: black;
+  border-radius: 0;
+  color: white;
 }
 
 .card input[type="time"] {

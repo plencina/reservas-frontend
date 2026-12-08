@@ -2,6 +2,7 @@ import { useBookingStore } from '../../store/bookingStore';
 import { generateDates, formatDisplay } from '../../lib/utils';
 import { useState, useEffect, useRef } from "react"
 import { apiFetch } from "../../api/client"
+import Loading from '../ui/Loading';
 
 interface _ {
     formatted: string
@@ -13,6 +14,7 @@ export default function DateSelector({ hll }: { hll: number }) {
     const [error, setError] = useState(false)
     const { selectedDate, setDate, setStaff, setTime, setFormData } = useBookingStore();
     const [workingDates, setWorkingDates] = useState<string[]>([])
+    const [inactive, setInactive] = useState<boolean>(false)
     const ref = useRef<HTMLHeadingElement>(null)
 
     useEffect(() => {
@@ -39,6 +41,8 @@ export default function DateSelector({ hll }: { hll: number }) {
         let result: string[] = []
         try {
             const configurationObject = await apiFetch('/api/config')
+            // esto esta medio feo y podría avisar si está en mantenimiento
+            if (configurationObject.systemStatus === 'inactive') setInactive(true)
             result = filterDays(configurationObject.defaultSchedule.workingDays, dates)
         } catch (err: any) {
             setError(err || err.message || 'Error obteniendo los días laborales')
@@ -49,11 +53,16 @@ export default function DateSelector({ hll }: { hll: number }) {
     }
 
     if (isLoading || error) {
-        return <div className="flex center w-100 "><p>{error ? error : isLoading ? 'Cargando configuración...' : ''}</p>
-        </div>;
+        if (isLoading) return <Loading />
+        if (error) return
+        return <p className="flex center w-100 ">{error}</p>;
     }
-    return (<>
-        <h3 ref={ref} className="text-center padding-t-1 padding-b-1" id="date">Elegí la fecha</h3>
+    if (inactive) {
+        return <p className='w-100 center red text-center padding-t-1 padding-b-1'>El servicio está inactivo</p>
+    }
+
+    return (<div className='card-test'>
+        <h3 ref={ref} className="text-center padding-t-1 padding-b-1" id="date">Día seleccionado</h3>
         <div className='flex wrap gap-05'>
             {workingDates.map((date) => (
                 <button
@@ -65,5 +74,5 @@ export default function DateSelector({ hll }: { hll: number }) {
                 </button>
             ))}
         </div>
-    </>);
+    </div>);
 }

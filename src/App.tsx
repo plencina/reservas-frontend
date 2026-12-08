@@ -8,7 +8,6 @@ import Navbar from './components/ui/Navbar';
 import Footer from './components/ui/Footer';
 import ToastContainer from './components/ui/ToastContainer';
 import Confirmation from './components/ui/Confirmation';
-import Observer from './pages/Observer'
 import "./App.css"
 
 function App() {
@@ -23,7 +22,6 @@ function App() {
         <Route path="/my-appointment" element={<MyAppointment />} />
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/observer" element={<Observer />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Footer />

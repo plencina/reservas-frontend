@@ -80,7 +80,7 @@ export default function AppointmentQR({ appointment, deleteThis }: Props) {
                 <QRCode value={qrValue} size={260} />
             </div>
             <div className="padding-t-1 padding-b-1">
-                <p>Profesional electo - {appointment.staffName}</p>
+                <p>Personal electo - {appointment.staffName}</p>
                 <p>Servicio - {appointment.serviceName}</p>
                 <p>Día - {formatDisplay(appointment.date, 'long')}</p >
                 <p>Horario -  {appointment.startTime} {ampm} / {appointment.endTime} {ampm}</p>

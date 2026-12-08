@@ -8,8 +8,8 @@ interface Value {
 
 const Line = ({ value, index }: { value: number, index: number }) => {
     return <div className="graph-column">
-        <div style={{ height: value + 'px' }} className="graph-line"></div>
-        <p>{index + 1}</p>
+        <div className="graph-line" style={{ height: value + 'px' }}></div>
+        <p className="font-small">{index + 1}</p>
     </div>
 }
 
@@ -17,17 +17,22 @@ export default function LineGraph({ values, title }: { values: Value[], title: s
     const [unit, setUnit] = useState<number>(0)
     const max = values.map(element => element.quantity).sort().reverse()[0]
     const height = 16 * 5
+
     useEffect(() => {
         setUnit(height / max)
     }, [])
-    return <div className="card graph gap-05 data-graph">
-        <h3>{title}</h3>
+
+    return <div className="card gap-05 line-graph">
+        <h3 className="padding-b-1">{title}</h3>
         <div className="linegraph">
             {values.map((element, index) => <Line key={nanoid()} value={unit * element.quantity} index={index} />)}
         </div>
         <p className="ref">Referencias</p>
         <div>
-            {values.map((element, index) => <span key={nanoid()}><p>{index + 1} = {element.name} ( {element.quantity} )</p></span>)}
+            {values.map((element, index) => <div className="flex" key={nanoid()}>
+                <p className="resume-number">{(index + 1).toString().padStart(2, '0')}</p>
+                <p>{element.name} ( {element.quantity} )</p>
+            </div>)}
         </div>
     </div>
 }

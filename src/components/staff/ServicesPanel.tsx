@@ -3,12 +3,15 @@ import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
 import { type Service } from '../../types';
 import { useConfirmationStore } from '../../store/confirmationStore';
+import Loading from '../ui/Loading';
+import Changes from '../ui/Changes';
 
 interface Props {
     currentStaff: any;
 }
 
 export default function ServicesPanel({ currentStaff }: Props) {
+    const [changes, setChanges] = useState(false)
     const { addToast } = useToast();
     const [services, setServices] = useState<Service[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -43,22 +46,20 @@ export default function ServicesPanel({ currentStaff }: Props) {
         setForm({ name: '', description: '', price: '', duration: '45' });
         setEditingId(null);
         setShowForm(false);
+        setChanges(false)
     };
 
     const handleSubmit = async () => {
-
         if (!form.name || !form.price || !form.duration) {
             addToast('Completá los campos obligatorios', 'error');
             return;
         }
-
         const payload = {
             name: form.name.trim(),
             description: form.description.trim() || undefined,
             price: Number(form.price),
             duration: Number(form.duration),
         };
-
         try {
             if (editingId) {
                 await apiFetch(`/api/services/${editingId}`, {
@@ -73,8 +74,8 @@ export default function ServicesPanel({ currentStaff }: Props) {
                 });
                 addToast('Servicio creado', 'success');
             }
-
             resetForm();
+            setChanges(false)
             loadServices();
         } catch (error: any) {
             addToast(error.message || 'Error al guardar', 'error');
@@ -112,8 +113,13 @@ export default function ServicesPanel({ currentStaff }: Props) {
         }
     };
 
+    const inputEvent = (key: string, value: string) => {
+        setForm({ ...form, [key]: value })
+        editingId && setChanges(true)
+    }
+
     if (isLoading) {
-        return <p>Cargando servicios...</p>;
+        return <Loading />;
     }
 
     return (
@@ -127,27 +133,27 @@ export default function ServicesPanel({ currentStaff }: Props) {
                 )}
             </div>
 
-            {showForm && isAdmin && (<div className="card form responsive">
-                <h3>Portafolio de Servicios</h3>
+            {showForm && isAdmin && (<div className="card form responsive add-service">
+                <h3>Nuevo servicio</h3>
                 <p>Nombre o título</p>
                 <input
                     placeholder="Corte de pelo clásico"
                     value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    onChange={(e) => inputEvent('name', e.target.value)}
                     required
                 />
                 <p>Descripción</p>
                 <textarea
                     placeholder="Equilibrar la barba para estar más presentable. El servicio se hace con máquina y afeitadora. Incluye espuma y cosméticos."
                     value={form.description}
-                    onChange={(e) => setForm({ ...form, description: e.target.value })}
+                    onChange={(e) => inputEvent('description', e.target.value)}
                 />
                 <p>Precio</p>
                 <input
                     type="number"
                     placeholder="10000"
                     value={form.price}
-                    onChange={(e) => setForm({ ...form, price: e.target.value })}
+                    onChange={(e) => inputEvent('price', e.target.value)}
                     required
                 />
                 <p>Duración</p>
@@ -155,9 +161,10 @@ export default function ServicesPanel({ currentStaff }: Props) {
                     type="number"
                     placeholder="Por defecto 45 minutos"
                     value={form.duration}
-                    onChange={(e) => setForm({ ...form, duration: e.target.value })}
+                    onChange={(e) => inputEvent('duration', e.target.value)}
                     required
                 />
+                {changes && <p className="changes-text">Hay cambios sin guardar</p>}
                 <div className="flex padding-t-1 gap-05">
                     <button
                         onClick={handleSubmit}

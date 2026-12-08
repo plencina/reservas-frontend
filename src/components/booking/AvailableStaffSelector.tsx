@@ -40,9 +40,9 @@ export default function AvailableStaffSelector({ hll }: { hll: number }) {
     const isToday = format(today, 'yyyy-MM-dd') === selectedDate
 
     return (
-        <>
+        <div className='card-test'>
             <h3 ref={ref} className="text-center padding-t-1"
-                id="appointment">Elegí profesional y horario</h3>
+                id="appointment">Personal seleccionado</h3>
             {availableStaff.map((staff) => (
                 <div key={staff._id} className="w-100">
                     <p className="padding-t-1">{staff.name}</p>
@@ -61,6 +61,6 @@ export default function AvailableStaffSelector({ hll }: { hll: number }) {
                     </div>
                 </div>
             ))}
-        </>
+        </div>
     );
 }

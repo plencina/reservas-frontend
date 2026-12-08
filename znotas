@@ -1,50 +1,46 @@
 //useTransition a lo ultimo podria agregar animaciones
+
 /*
 
-
-
-
-
-
-
-en home get config permite o no booking -> hacer
-hay un monton de fetch que se repiten, los de booking está bien pero los de configuraciones estáticas podria
- 
-
-
-
-
-
-
-
-acoplarse a algún estado global
-
-lo principal parece ser generar un log de cualquier error:
-    filtro por catch para buscar errores
-
-agregar rol al objeto de configuracion que es un arreglo de texto y esto agregable y eliminable solo por admin
- 
-todos los retornos loading o error que tienen css display container, reemplazar por elemento de carga
-    con las propiedades css de la rubia de instagram en mg - if (loading)
-definir tipos de toast con colores
-type style sin definir en Modal y en Toast
-
 login failed to fetch o NetworkError when attempting to fetch resource en / selector 
-    podria armar un gestor de errores que me avise si pasa algo
 
-en las respuestas 401 mostrar un modal con unica opcion aceptar que lleve a login
-
-ver si los nombres de los estados se renderizan bien y si las listas estan bien por cambiar getStatus de utils
-
-probar errores de red en cada fetch
-
-ver el log de eventos del backend durante el flujo completo de la aplicación
-
-    hacer api propia que recibe la informacion de las unidades, aparte de las unidades
-    eliminar las fuentes que son resto
-
-    probar animacion mover izquierda x derecha y
-    entero x y el entero en y tipo scrolltop a la misma vez que left -50% 
-*/
-observer eliminarlo a la mierda
+hacer api propia que recibe la informacion de las unidades, aparte de las unidades
 eliminar dashboard-container clase
+
+stats no funcional me parece que la de personal
+
+todos los estados a null despues de que el componente termina el ciclo de vida
+probar errores de red en cada fetch
+ver el log de eventos del backend durante el flujo completo de la aplicación
+sinceramente un estado global es lo mejor
+sinceramente esto es con websocket
+validar antes de cualquier evento el estado del servidor
+el servicio está inactivo es buena idea que haga scroll buscar igual por control + f global
+rol staff
+error log
+
+
+
+ */
+ 
+ 
+ error obteniendo estado y cancelar reserva
+
+eliminar ticket hace fetch de nuevo y esta mal, le puede dar a entender al cliente que hizo una reserva
+
+cuando trae documentos nuevos aunque hay un documento nuevo alerta "sin nuevas reservas"
+en panel de staff
+("sin nuevas reservas" dos veces despues de login)
+
+mostrar los documentos en staff hace fetch varias veces
+
+comprueba si es expirado dos veces
+en render main y en card
+(esto me parece que lo resolvi)
+
+en card qr:
+Estado - Error obteniendo estado
+es medio raro
+
+
+si staff marca expirado no hay vuelta atras para el cliente

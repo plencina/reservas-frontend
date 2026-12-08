@@ -3,9 +3,10 @@
     top: 0;
     left: 0;
     height: 4rem;
-    border-bottom: 1px solid var(--card-border);
     padding-left: 1rem;
     z-index: 2;
+    color: #cccccc;
+    background: black;
 }
 
 .navbar div h3 {
@@ -20,7 +21,6 @@
     top: 4.2rem;
     left: 0;
     position: fixed;
-    border-right: 1px solid var(--card-border);
 }
 
 .lock {
@@ -54,20 +54,26 @@
 }
 
 .footer {
-    height: 15rem;
+    height: 25rem;
     position: relative;
-    background-color: white;
+    gap: 2rem;
+    color: black;
 }
 
-.footer h3 {}
+.footer a {
+    color: black;
+}
 
 .form {
     width: 100%;
-    margin-bottom: 10rem;
 }
 
 .form p {
     padding: .5rem 0;
+}
+
+.client-form {
+    width: 100%;
 }
 
 .form textarea {
@@ -173,6 +179,7 @@
     height: 100%;
     width: 100%;
     opacity: .7;
+    z-index: -1;
 }
 
 .home_information {
@@ -189,19 +196,18 @@
     font-family: var(--font-inter);
     font-size: 5rem;
     font-weight: 900;
-    color: #171717;
-    color: black;
     z-index: 1;
     letter-spacing: 2px;
+    text-shadow: 3px 3px #303030;
 }
 
 .home_information p {
-    color: #333;
     z-index: 2;
     width: 100%;
     text-align: center;
-    margin-top: -2rem;
+    margin-top: -3rem;
     font-weight: 600;
+    padding: 1rem 0;
 }
 
 .sculpture {
@@ -214,23 +220,17 @@
 
 .link {
     font-weight: 500;
-    padding: .2rem;
     font-size: 15px;
     color: #ccc;
     display: flex;
     justify-content: center;
     align-items: center;
     text-decoration: none;
-    flex: 1;
     width: 200%;
-    background-color: #222;
     background: black;
-    box-shadow: 4px 4px #131313;
+    box-shadow: 3px 3px #303030;
     transition: all .2s ease;
-}
-
-.link:hover {
-    box-shadow: 0px 0px 50px lightgoldenrodyellow;
+    height: 3rem;
 }
 
 .marquee {
@@ -269,7 +269,6 @@
 }
 
 .elements {
-    background-color: black;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
     grid-template-rows: 1fr 1fr 1fr;
@@ -280,6 +279,7 @@
 .grid-item {
     background-color: black;
     border: 1px solid #333;
+    border: 9px solid black;
     color: #fffff1;
     display: flex;
     flex-direction: column;
@@ -295,24 +295,15 @@
     content: '';
     height: 2rem;
     width: 2rem;
-    border-left: 1px solid #171717;
-    border-bottom: 1px solid #171717;
     position: absolute;
     bottom: .4rem;
     left: .4rem;
 }
 
-.grid-item:hover {
-    box-shadow: 1px 1px 20px rgba(255, 255, 255, .12);
-    cursor: pointer;
-    z-index: 99;
-    transform: scale(1.01);
-}
-
 .grid-item h3 {
     border-bottom: 1px solid #333;
     width: 100%;
-    padding-bottom: .25rem;
+    padding-bottom: .5rem;
 }
 
 .grid-item p {
@@ -354,8 +345,7 @@
     gap: .5rem;
     justify-content: flex-start;
     align-items: flex-end;
-    width: min-content;
-
+    width: 100%;
 }
 
 .graph-column {
@@ -364,25 +354,24 @@
     gap: .2rem;
     align-items: center;
     justify-content: flex-end;
+    width: 100%;
     height: 100%;
 }
 
 .graph-line {
-    background-color: black;
-    width: 2rem;
+    border: 1px solid #666;
+    background-color: #ddd;
+    width: 100%;
+    animation: nice .5s ease forwards;
 }
 
-.references {}
-
-.references span {
-    display: flex;
-    gap: .5rem;
+.font-small {
+    font-size: .7rem;
 }
 
-.stats {
-    justify-content: center !important;
-    height: min-content !important;
-    max-height: 5rem !important;
+.btnp {
+    text-align: center;
+    min-width: 5.5rem;
 }
 
 /* colores que quedaron
@@ -390,6 +379,19 @@
 #142537
 #041527;
 */
+
+.service-selector {
+    background-color: black;
+    color: white;
+    padding: 2rem;
+}
+
+.card-test {
+    background-color: black;
+    color: white;
+    padding: 2rem;
+    width: 100%;
+}
 
 .service-selector button {
     width: 100%;
@@ -413,7 +415,7 @@
     padding: .5rem;
 }
 
-.sqtest {
+.squaregraph {
     min-height: 3rem;
     min-width: 4rem;
     border: 1px solid #cccc;
@@ -421,17 +423,76 @@
     position: relative;
 }
 
-.sqtest p {
+.squaregraph p {
     position: absolute;
 }
 
-.sqtest p:first-of-type {
-    font-size: .7rem;
+.squaregraph p:first-of-type {
     left: .2rem;
     top: 0;
 }
 
-en el componente nuevo squaregraph en la funcion falta que carga los valores reales con el método que está en la función que genera fechas para el render de booking obtener la manera que da este tipo: 25-04-19 agregar eso al objeto y filtrar por ahi con sumar el contador @keyframes swift {
+.resume-number {
+    width: 2rem;
+}
+
+.loading-top {
+    width: 100%;
+    height: 3rem;
+    background: #ccc;
+    border-radius: 18px;
+    margin-bottom: .5rem;
+}
+
+.loading-bottom {
+    width: 100%;
+    height: 5rem;
+    background: #ccc;
+    border-radius: 18px;
+}
+
+.container-stats {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.resume {
+    max-height: 10rem;
+}
+
+.line-graph {
+    justify-content: flex-start !important;
+}
+
+.changes {
+    position: fixed;
+    top: 4rem;
+    right: 0;
+    z-index: 9;
+}
+
+.changes-text {
+    background: red;
+    text-align: center;
+    padding: .2rem 0;
+    margin-top: .2rem;
+    color: white;
+    font-weight: 500;
+}
+
+.add-service {
+    min-width: 30rem !important;
+}
+
+.signature {
+    position: absolute;
+    bottom: 0;
+    right: 1rem;
+    font-size: 14px;
+}
+
+@keyframes swift {
     0% {
         left: -5%;
     }

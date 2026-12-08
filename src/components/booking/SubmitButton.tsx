@@ -69,5 +69,5 @@ export default function SubmitButton() {
     };
     return <button
         disabled={isLoading}
-        onClick={handleSubmit}>Confirmar reserva</button>
+        onClick={handleSubmit}>Registrar reserva</button>
 }

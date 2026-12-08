@@ -3,6 +3,7 @@ import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
 import { type Staff, type Service } from '../../types';
 import { useConfirmationStore } from '../../store/confirmationStore';
+import Loading from '../ui/Loading';
 
 interface Payload {
     name: string,
@@ -17,6 +18,7 @@ export default function StaffManagementPanel() {
     const [services, setServices] = useState<Service[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [showForm, setShowForm] = useState(false);
+    const [changes, setChanges] = useState(false)
     const [editingId, setEditingId] = useState<string | null>(null);
 
     const [form, setForm] = useState({
@@ -59,6 +61,7 @@ export default function StaffManagementPanel() {
         });
         setEditingId(null);
         setShowForm(false);
+        setChanges(false)
     };
 
     const handleSubmit = async () => {
@@ -86,6 +89,7 @@ export default function StaffManagementPanel() {
                     body: JSON.stringify(payload),
                 });
                 addToast('Personal actualizado', 'success');
+                window.scrollTo({ top: 0, behavior: 'smooth' })
             } else {
                 await apiFetch('/api/staff', {
                     method: 'POST',
@@ -136,6 +140,7 @@ export default function StaffManagementPanel() {
     };
 
     const toggleService = (serviceId: string) => {
+        editingId && setChanges(true)
         setForm((prev) => {
             const exists = prev.servicesProvided.includes(serviceId);
             return {
@@ -147,8 +152,11 @@ export default function StaffManagementPanel() {
         });
     };
 
-    if (isLoading) {
-        return <div className="container">Cargando personal...</div>;
+    if (isLoading) <Loading />
+
+    const inputEvent = (key: string, value: string) => {
+        editingId && setChanges(true)
+        setForm({ ...form, [key]: value })
     }
 
     return (
@@ -170,14 +178,14 @@ export default function StaffManagementPanel() {
                         <input
                             placeholder="Roberto Carlos"
                             value={form.name}
-                            onChange={(e) => setForm({ ...form, name: e.target.value })}
+                            onChange={(e) => inputEvent('name', e.target.value)}
                             required
                         />
                         <p>Usuario</p>
                         <input
                             placeholder="rcarlos"
                             value={form.username}
-                            onChange={(e) => setForm({ ...form, username: e.target.value })}
+                            onChange={(e) => inputEvent('username', e.target.value)}
                             required
                         />
                         <p>Contraseña</p>
@@ -185,13 +193,13 @@ export default function StaffManagementPanel() {
                             type="password"
                             placeholder={editingId ? 'Nueva contraseña (opcional)' : '************'}
                             value={form.password}
-                            onChange={(e) => setForm({ ...form, password: e.target.value })}
+                            onChange={(e) => inputEvent('password', e.target.value)}
                             required={!editingId}
                         />
                         <p>Rol</p>
                         <select
                             value={form.role}
-                            onChange={(e) => setForm({ ...form, role: e.target.value })}
+                            onChange={(e) => inputEvent('role', e.target.value)}
                         >
                             <option value="staff">Staff/empleado</option>
                             <option value="admin">Administrador</option>
@@ -208,6 +216,7 @@ export default function StaffManagementPanel() {
                                 <p>{service.name}</p>
                             </div>
                         ))}
+                        {changes && <p className="changes-text">Hay cambios sin guardar</p>}
                         <div className="flex padding-t-1 gap-05">
                             <button onClick={handleSubmit}>
                                 {editingId ? 'Guardar cambios' : 'Crear personal'}

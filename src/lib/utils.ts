@@ -1,6 +1,7 @@
 // lib/utils.ts
 import { type Appointment } from '../types';
 import { format } from 'date-fns';
+import { nanoid } from "nanoid"
 
 export const DAYS = [
     { key: 'sunday', label: 'Domingo' },
@@ -124,6 +125,28 @@ export const generateDates = () => {
     }
     return dates;
 };
+
+export const generateDatesMonth = () => {
+    let days = []
+    const date = new Date(Date.now())
+    const month = date.getMonth()
+    date.setDate(1)
+    date.setHours(0, 0, 0, 0)
+
+    for (let i = 1; i <= 31; i++) {
+        const formatted = date.toISOString().split('T')[0]; // YYYY-MM-DD
+        days.push({
+            id: nanoid(),
+            i: i,
+            qt: 0,
+            date: formatted
+        })
+        date.setDate(date.getDate() + 1)
+        if (date.getMonth() != month) break;
+    }
+
+    return days
+}
 
 export const formatDisplay = (dateStr: string, type: 'short' | 'long' | 'day' = 'short', l?: boolean) => {
     const [yy, mm, dd] = dateStr.split('-').map(Number)

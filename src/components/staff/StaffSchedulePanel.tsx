@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../../api/client';
 import { useToast } from '../../hooks/useToast';
-import { LuTimerReset } from "react-icons/lu";
-import { LiaHourglassStartSolid } from "react-icons/lia";
+import Changes from '../ui/Changes';
 import { DAYS } from '../../lib/utils';
+import Loading from '../ui/Loading';
 
 interface Props {
     currentStaff: any;
@@ -40,32 +40,33 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
     const [saving, setSaving] = useState(false);
     const [byDefault, setByDefault] = useState()
     const { addToast } = useToast();
+    const [changes, setChanges] = useState(false)
     const staffId = currentStaff?.id || currentStaff?._id;
+
+    const loadSchedule = async () => {
+        try {
+            setIsLoading(true);
+            const data = await apiFetch(`/api/staff/${staffId}/schedule`);
+            if (data.staffMember) {
+                setSchedule(data.staffMember)
+            }
+            if (data.byDefault) {
+                setByDefault(data.byDefault)
+            }
+        } catch (error: any) {
+            addToast(error.message || 'Error al cargar horario', 'error');
+        } finally {
+            setIsLoading(false);
+        }
+    };
 
     useEffect(() => {
         if (!staffId) return;
-
-        const loadSchedule = async () => {
-            try {
-                setIsLoading(true);
-                const data = await apiFetch(`/api/staff/${staffId}/schedule`);
-                if (data.staffMember) {
-                    setSchedule(data.staffMember)
-                }
-                if (data.byDefault) {
-                    setByDefault(data.byDefault)
-                }
-            } catch (error: any) {
-                addToast(error.message || 'Error al cargar horario', 'error');
-            } finally {
-                setIsLoading(false);
-            }
-        };
-
         loadSchedule();
     }, [staffId]);
 
     const updateDay = (day: string, field: string, value: string) => {
+        setChanges(true)
         setSchedule((prev: any) => ({
             ...prev,
             [day]: {
@@ -82,6 +83,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
                 method: 'PUT',
                 body: JSON.stringify({ defaultSchedule: schedule }),
             });
+            setChanges(false)
             addToast('Horario guardado correctamente', 'success');
         } catch (error: any) {
             addToast(error.message || 'Error al guardar horario', 'error');
@@ -90,9 +92,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
         }
     };
 
-    if (isLoading) {
-        return <p>Cargando horario...</p>;
-    }
+    if (isLoading) return <Loading />
 
     // !!! reset horario debe recibir de api pero esta plano
     const resetSchedule = (key: string,
@@ -107,7 +107,8 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
     }
 
     return (<>
-        <h2 className="padding-b-1">Horas laborales</h2>
+        {changes && <Changes />}
+        <h2 className="padding-b-1">Horario laboral</h2>
         <div className="flex wrap gap-05">
             {DAYS.map(({ key, label }) => {
                 const day = schedule[key] || {};
@@ -153,7 +154,7 @@ export default function StaffSchedulePanel({ currentStaff }: Props) {
         <button
             disabled={saving}
             onClick={handleSave}>
-            {saving ? 'Guardando...' : 'Guardar horario'}
+            {saving ? 'Guardando...' : 'Guardar cambios'}
         </button>
     </>);
 }

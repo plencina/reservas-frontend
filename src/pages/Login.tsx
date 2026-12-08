@@ -51,7 +51,7 @@ export default function Login() {
                 <p>Usuario</p>
                 <input
                     type="text"
-                    placeholder="barbero-leonardo"
+                    placeholder="admin"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     required

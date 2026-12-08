@@ -8,8 +8,9 @@ export default function Home() {
     const [redirecting, setRedirecting] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
 
-    // Redirección automática si ya tiene turnos
+    // Redirección automática si ya tiene turnos y no viene del footer
     useEffect(() => {
+        if (window.location.search.includes('home')) return
         const saved = localStorage.getItem('appointments');
         if (saved) {
             try {
@@ -35,60 +36,16 @@ export default function Home() {
         );
     }
 
-    /*
-        const [design, setDesign] = useState(0);
-    
-        const scroll = (forward: boolean) => {
-            if (!ref.current) return;
-            setDesign((prev) => (forward ? prev + 1 : prev - 1));
-            ref.current.scrollBy({
-                left: forward ? window.innerWidth : -window.innerWidth,
-                behavior: 'smooth',
-            });
-        };
-
-    interface state {
-        elements: number[]
-        count: number
-    }
-
-    const [apiResponse, setApiResponse] = useState<state>({
-        elements: [1, 2, 3, 4, 5, 6, 7, 8],
-        count: 0
-    });
-    const [intervalId, setIntervalId] = useState<number>()
-
-    const fake = () => {
-        const resetAnimation = () => {
-            setApiResponse((state) => {
-                const element = document.getElementById(state.count.toString())
-                const next = document.getElementById((state.count == state.elements.length - 1 ? 0 : state.count + 1).toString())
-                element?.classList.add('swift')
-                next?.classList.remove('swift')
-                return { ...state, count: state.count === state.elements.length - 1 ? 0 : state.count + 1 }
-            })
-        }
-        const id = setInterval(resetAnimation, 1000)
-        setIntervalId(id)
-    }
-            */
-
     return (
         <main ref={ref}>
-            <section className="home max-size flex center textured relative">
+            <section className="home max-size flex center relative">
                 <div className="home_information">
                     <h1>HERMES</h1>
                     <p>- ESTÉTICA PROFESIONAL -</p>
                     <Link to="/selector" className="link"> GESTIONAR RESERVA </Link>
                 </div>
                 <img className="sculpture" src='/head.png' />
-                {
-                    /*
-                    <button style={{ position: 'fixed', top: '4rem', zIndex: 99 }} onClick={!intervalId ? fake : () => {
-                    clearInterval(intervalId)
-                }}>nice? {intervalId}</button>
-                    */
-                }
+
             </section>
             <section className="max-size elements">
                 <div className="grid-item ">

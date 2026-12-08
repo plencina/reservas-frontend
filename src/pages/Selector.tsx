@@ -13,7 +13,7 @@ export default function Selector() {
     }, []);
 
     return (
-        <div className="container flex column gap-05 responsive center padding-b-1  ">
+        <div className="container flex column gap-05 responsive center padding-b-1 selector">
             <ServiceSelector />
             {selectedService && <DateSelector hll={Math.random()} />}
             {selectedService && selectedDate && <AvailableStaffSelector hll={Math.random()} />}

@@ -5,6 +5,7 @@ import { translate, formatDisplay } from '../../lib/utils';
 import { type Appointment } from '../../types';
 import { useConfirmationStore } from '../../store/confirmationStore';
 import { sortAppointments } from '../../lib/utils';
+import Loading from '../../components/ui/Loading'
 
 const legibleDate = (date: string | Date) => new Date(date).toLocaleDateString('es-AR', {
     month: 'long',
@@ -98,9 +99,9 @@ export default function AppointmentsPanel() {
 
     };
 
-    if (isLoading && appointments.length === 0) {
-        return <div>Cargando turnos...</div>;
-    }
+
+    if (isLoading && appointments.length === 0) return <Loading />
+
 
     const filteredAppointments = appointments
         .filter(element => filter === 'all' || element.status === filter)
@@ -126,12 +127,12 @@ export default function AppointmentsPanel() {
             <div className="flex wrap gap-05">
                 {filteredAppointments.map((app) => (
                     <div key={app._id} className="card j-top">
-                        <h3 className="padding-b-1">{app.serviceName}</h3>
+                        <h3 className='padding-b-1'>{app.serviceName}</h3>
                         <p>Cliente - {app.clientName}</p>
                         <p>Teléfono - {app.clientPhone}</p>
                         <p>Fecha - {formatDisplay(app.date, 'long')}</p>
                         <p>Horario - {app.startTime} {Number(app.startTime.slice(0, 2)) > 12 ? 'PM' : 'AM'}</p>
-                        <p>Profesional electo - {app.staffName}</p>
+                        <p>Personal electo - {app.staffName}</p>
                         <p>Estado - {translate({ component: 'status', value: app.status })}</p>
 
                         <div className='flex gap-05 padding-t-1'>

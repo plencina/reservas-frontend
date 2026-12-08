@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { useBookingStore } from '../../store/bookingStore';
 import { apiFetch } from '../../api/client';
 import { type Service } from '../../types';
+import Loading from '../ui/Loading';
 
 export default function ServiceSelector() {
     const { selectedService, setService, reset } = useBookingStore();
@@ -33,15 +34,17 @@ export default function ServiceSelector() {
     }, []);
 
     if (isLoading || error) {
-        return <div className="flex center w-100 "><p>{error ? error : isLoading ? 'Cargando servicios...' : ''}</p></div>;
+        if (isLoading) return <Loading />
+        if (error) return
+        return <p className="flex center w-100 ">{error}</p>;
     }
+
     const select = (service: Service) => {
         reset()
         setService(service)
     }
     return (
         <>
-            <h3 ref={ref} className="text-center">Elegí el servicio</h3>
             {services.map((service) => (
                 <div key={service._id} className="service-selector flex column center gap-05 padding-t-1">
                     <h5 className="padding-b-05">{service.name}</h5>
