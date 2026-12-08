@@ -10,7 +10,9 @@ export default function Home() {
 
     // Redirección automática si ya tiene turnos y no viene del footer
     useEffect(() => {
-        if (window.location.search.includes('home')) return
+        if (window.location.search.includes('home')) {
+            alert('buy - close in buy haha home toy - HT niceee bro omg looool')
+        }
         const saved = localStorage.getItem('appointments');
         if (saved) {
             try {
